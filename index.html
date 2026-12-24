@@ -154,6 +154,20 @@ button.mrow{width:100%;background:none;border:0;border-top:1px solid #2a241c;tex
 .btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}.btiles div{display:flex;flex-direction:column;gap:2px}.btiles b{font-size:24px;color:var(--ember);font-family:"DungGeunMo","Noto Sans KR",sans-serif}
 .pens{display:flex;flex-direction:column;gap:6px;margin-top:12px}.pen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid #5b2a20;border-radius:6px;background:#2a120c55}.pen .tag{color:#e3a08a}.pen .tag{justify-self:start}.pen.ok{border-color:var(--rust);background:none}.pen.ok .tag{color:var(--ember)}
 .sks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#cine{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#000;opacity:0;transition:opacity 1s;overflow:hidden}#cine.on{opacity:1}
+.cn-in{position:relative;text-align:center;padding:24px;max-width:640px}
+.cn-in>*{opacity:0;animation:cnup 2.2s ease-in-out forwards}
+.cn-lv{font-size:13px;letter-spacing:.6em;color:var(--cc);animation-delay:.4s!important}
+.cn-t{font-size:clamp(34px,8vw,64px);font-weight:700;margin:10px 0 14px;background:linear-gradient(180deg,#fff3d6,var(--cc) 70%,#7a2a08);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--cc) 60%,transparent)) drop-shadow(0 2px 0 #000);animation:cnup 3s ease-in-out .6s forwards!important;letter-spacing:.08em}
+.cn-l{font-size:14px;color:#cdbfa8;line-height:1.7;animation-delay:2.4s!important}
+.cn-sk{font-size:22px;margin-top:14px;color:#ffd27a;text-shadow:0 0 14px var(--cc);animation-delay:3.6s!important}
+.cn-e{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:12px;font-size:13.5px;color:#e8dcc6;animation-delay:4.4s!important}.cn-e b{color:#ffd27a}
+.cn-p{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-top:22px;font-size:24px;animation-delay:5.2s!important}.cn-p .small{font-size:13px;color:#a8998a}.cn-p i{font-style:normal;color:var(--cc)}
+.cn-pb{font-size:40px;color:#ffd27a;text-shadow:0 0 20px var(--cc)}
+.cn-u{font-size:13px;color:#a8998a;margin-top:6px;animation-delay:7.2s!important}
+.cn-b{display:flex;justify-content:center;gap:10px;margin-top:24px;animation-delay:7.8s!important}
+@keyframes cnup{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.cn-in>*{animation-duration:.01s!important}}
 .skslot.awk{position:relative;border:1px solid #e3a446;background:linear-gradient(135deg,#2a1708,#160f09 55%,#2b1206);box-shadow:0 0 0 1px #e3a44633,0 0 18px #ff7a2a55,inset 0 0 22px #ff6a1a22;animation:awkglow 2.4s ease-in-out infinite}
 .skslot.awk b{background:linear-gradient(90deg,#ffd27a,#ff7a3a,#ffd27a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:awkshine 3s linear infinite;font-size:16px}
 .awkb{position:absolute;top:8px;right:10px;font-size:11px;padding:1px 7px;border-radius:9px;background:#ff7a2a;color:#1a0d05;font-weight:700;letter-spacing:.05em;box-shadow:0 0 10px #ff7a2a}
@@ -905,12 +919,12 @@ const equipped=(B,id)=>B.basic===id||B.ult===id||B.main.includes(id)||B.sub.incl
 function addM(M,o,f){for(const k in o)M[k]=(M[k]||0)+o[k]*(f??1)}
 /* ══ 성장 펌핑 — Lv.50 궁극기 각성 · Lv.80 성흔 ══ */
 const AWK_LV=50,SIG_LV=80;let AWKOFF=false;
-const AWK={cf:70,ultCost:15,dmg:25};
+const AWK={cf:10,ultCost:0,dmg:30,fin:1.18};
 const SIGS=[
- {id:'ruin',n:'파멸의 성흔',c:'#e05a3a',d:'모든 피해 +90%, 치명타 피해 +60%',mod:{dmg:90,critDmg:60},fin:1.35},
- {id:'gale',n:'질풍의 성흔',c:'#8fd48a',d:'공격 속도 +50%, 치명타 확률 +15%, 모든 피해 +30%',mod:{aspd:50,crit:15,dmg:30},fin:1.45},
- {id:'pyre',n:'잿불의 성흔',c:'#e3a446',d:'궁극형 피해 +150%, 궁극형 잿불 소모 -25%, 모든 피해 +30%',mod:{ultDmg:150,ultCost:25,dmg:30},fin:1.2},
- {id:'bulwark',n:'불굴의 성흔',c:'#8fb8d4',d:'최대 체력 +150%, 방어력 +150%, 모든 피해 +65%',mod:{hpPct:150,defPct:150,dmg:65},fin:1.7}];
+ {id:'ruin',n:'파멸의 성흔',c:'#e05a3a',d:'모든 피해 +60%, 치명타 피해 +50%',mod:{dmg:60,critDmg:50},fin:1.4},
+ {id:'gale',n:'질풍의 성흔',c:'#8fd48a',d:'공격 속도 +40%, 치명타 확률 +12%, 모든 피해 +20%',mod:{aspd:40,crit:12,dmg:20},fin:1.4},
+ {id:'pyre',n:'잿불의 성흔',c:'#e3a446',d:'궁극형 피해 +50%, 궁극형 잿불 소모 -10%, 모든 피해 +20%',mod:{ultDmg:50,ultCost:10,dmg:20},fin:1.36},
+ {id:'bulwark',n:'불굴의 성흔',c:'#8fb8d4',d:'최대 체력 +150%, 방어력 +150%, 모든 피해 +20%',mod:{hpPct:150,defPct:150,dmg:20},fin:1.25}];
 const SIG=Object.fromEntries(SIGS.map(x=>[x.id,x]));
 const sigOn=()=>PUMP()&&!AWKOFF&&S.lv>=SIG_LV&&S.sig&&SIG[S.sig]?SIG[S.sig]:null;
 const PUMP=()=>!BETA;
@@ -922,7 +936,26 @@ function sigModal(){const b0=(()=>{const k=S.sig;S.sig=null;const p=stats().powe
 function sigPick(id){if(S.lv<SIG_LV||!SIG[id])return;const k=S.sig;S.sig=null;const a=stats().power;S.sig=id;const b=stats().power;save();closeM();renderAll();SFX.play('lvup');
  modal(`<div class="story awkst"><span class="small amb">성흔을 새겼다</span><h2 style="color:${SIG[id].c}">✦ ${SIG[id].n}</h2><p class="small">${SIG[id].d}</p><div class="big">전투력 ${fmt(a)} → ${fmt(b)}</div><p class="small mut">+${Math.round((b/a-1)*100)}% — 가방의 성흔 칸에서 언제든 바꿀 수 있다.</p><div class="acts"><button class="btn pri" data-act="close">확인</button></div></div>`)}
 function awkShow(){AWKOFF=true;const a=stats().power;AWKOFF=false;const b=stats().power,k=SK[S.build.ult];SFX.play('lvup');
- modal(`<div class="story awkst"><span class="small amb">Lv.${AWK_LV} 달성</span><h2>궁극기 각성</h2><p class="lore">잿불이 몸 안에서 터져 나온다. 오래 다듬어 온 일격이 다른 무언가가 되었다.</p>${k?`<p style="margin:10px 0 0"><b class="amb" style="font-size:18px">각성 · ${esc(k.n)}</b></p>`:''}<p class="small">궁극형 계수 +${AWK.cf}% · 잿불 소모 -${AWK.ultCost}% · 모든 피해 +${AWK.dmg}%</p><div class="big">전투력 ${fmt(a)} → ${fmt(b)}</div><p class="small mut">+${Math.round((b/a-1)*100)}% — 어떤 궁극형을 끼워도 각성한 채로 쓴다.</p><div class="acts"><button class="btn pri" data-act="gogate" data-arg="build">빌드에서 보기</button><button class="btn" data-act="close">닫기</button></div></div>`,true)}
+ modal(`<div class="story awkst"><span class="small amb">Lv.${AWK_LV} 달성</span><h2>궁극기 각성</h2><p class="lore">잿불이 몸 안에서 터져 나온다. 오래 다듬어 온 일격이 다른 무언가가 되었다.</p>${k?`<p style="margin:10px 0 0"><b class="amb" style="font-size:18px">각성 · ${esc(k.n)}</b></p>`:''}<p class="small">궁극형 계수 +${AWK.cf}% · 모든 피해 +${AWK.dmg}% · 최종 피해 ×${AWK.fin}</p><div class="big">전투력 ${fmt(a)} → ${fmt(b)}</div><p class="small mut">+${Math.round((b/a-1)*100)}% — 어떤 궁극형을 끼워도 각성한 채로 쓴다.</p><div class="acts"><button class="btn pri" data-act="gogate" data-arg="build">빌드에서 보기</button><button class="btn" data-act="close">닫기</button></div></div>`,true)}
+/* 웅장한 각성 연출 — 50 · 80이 되는 순간 (오프라인 중이었어도 돌아오면 한 번) */
+function pumpCheck(){if(!PUMP()||(window.__NOPATCH&&!window.__CINE)||!GAMEON||document.hidden||document.getElementById('cine')||$('#mb').classList.contains('open'))return;
+ if(S.lv>=AWK_LV&&!S.pk50){S.pk50=1;save();pumpCine(50);return}if(S.lv>=SIG_LV&&!S.pk80){S.pk80=1;save();pumpCine(80)}}
+function pumpCine(L){const aw=L===50;let a,b;if(aw){AWKOFF=true;a=stats().power;AWKOFF=false;b=stats().power}else{const k=S.sig;S.sig=null;a=stats().power;const best=SIGS.map(x=>{S.sig=x.id;return stats().power}).sort((x,y)=>y-x)[0];S.sig=k;b=best}
+ const u=SK[S.build.ult],c=aw?'#ff7a2a':'#e3a446';try{SFX.play('lvup');setTimeout(()=>SFX.play('win'),900)}catch(e){}
+ const el=document.createElement('div');el.id='cine';el.style.setProperty('--cc',c);
+ el.innerHTML=`<div class="cn-in">
+  <div class="cn-lv">LEVEL ${L}</div>
+  <div class="cn-t">${aw?'궁 극 기 &nbsp;각 성':'성 흔 의 &nbsp;각 인'}</div>
+  <div class="cn-l">${aw?'잿불이 몸 안에서 터져 나온다. 오래 다듬어 온 일격이 다른 무언가가 되었다.':'검은 해가 이름을 묻는다. 세력도 서약도 상관없다. 그대의 살에 새길 표식 하나를 고르라.'}</div>
+  ${aw&&u?`<div class="cn-sk">각성 · ${esc(u.n)}</div>`:''}
+  <div class="cn-e">${aw?`<span>궁극형 계수 <b>+${AWK.cf}%</b></span><span>최종 피해 <b>×${AWK.fin}</b></span><span>모든 피해 <b>+${AWK.dmg}%</b></span>`:SIGS.map(x=>`<span style="color:${x.c}">✦ ${x.n}</span>`).join('')}</div>
+  <div class="cn-p"><span class="small">전투력</span><b id="cnpa">${fmt(a)}</b><i>→</i><b id="cnpb" class="cn-pb">${fmt(a)}</b></div>
+  <div class="cn-u">${aw?`+${Math.round((b/a-1)*100)}% — 어떤 궁극형을 끼워도 각성한 채로 싸운다`:`성흔을 새기면 최대 +${Math.round((b/a-1)*100)}% — 가방 장착 장비 아래 성흔 칸`}</div>
+  <div class="cn-b">${aw?'<button class="btn pri" data-act="cinego" data-arg="build">각성한 궁극기 보기</button>':'<button class="btn pri" data-act="cinego" data-arg="sig">성흔 새기러 가기</button>'}<button class="btn" data-act="cinego" data-arg="">닫기</button></div></div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+
+ setTimeout(()=>{const e=document.getElementById('cnpb');if(!e)return;const t0=performance.now(),D=1800;const st=t=>{const k=Math.min(1,(t-t0)/D),v=a+(b-a)*(1-Math.pow(1-k,3));e.textContent=fmt(Math.round(v));if(k<1)requestAnimationFrame(st);else e.classList.add('done')};requestAnimationFrame(st)},6000)}
+function cineGo(t){const el=document.getElementById('cine');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),400)}if(t==='build')go('build');else if(t==='sig'){btab='eq';go('bag');setTimeout(sigModal,450)}}
 function pumpMods(M,B){if(awkOn()&&B&&B.ult&&SK[B.ult]){M['cf:'+B.ult]=(M['cf:'+B.ult]||0)+AWK.cf;M.ultCost=(M.ultCost||0)+AWK.ultCost;M.dmg=(M.dmg||0)+AWK.dmg}
  if(sigOn()){const m=SIG[S.sig].mod;for(const k in m)M[k]=(M[k]||0)+m[k]}}
 function buildMods(B){const M={},P={},src=[];
@@ -991,7 +1024,7 @@ function stats(B){const own=!B;B=B||S.build;const key=own?JSON.stringify([S.lv,S
  const M=buildMods(B),s={atk:10+S.lv*3,def:5+S.lv*2,hp:100+S.lv*20,crit:5,gold:0,drop:0};
  for(const k in S.eq){const it=S.eq[k];if(!it||!SLOT[it.slot])continue;const st=SLOT[it.slot].st;if(FLAT.includes(st))s[st]+=mainv(it)}
  s.atk=Math.round(s.atk*(1+(M.atkPct||0)/100));s.def=Math.round(s.def*(1+(M.defPct||0)/100));s.hp=Math.round(s.hp*(1+(M.hpPct||0)/100)*(1-Math.min(80,M.maxHp||0)/100));s.crit=Math.min(95,s.crit+(M.crit||0));s.gold+=M.gold||0;s.drop+=M.drop||0;
- Object.assign(s,sim(s,M,B));s.dps*=cbal()*((x=>x?x.fin:1)(sigOn()));s.M=M;s.power=Math.round(.95*Math.pow(s.dps*3.2,.6)*Math.pow(s.tough,.4)*PKL(S.lv));
+ Object.assign(s,sim(s,M,B));s.dps*=cbal()*((x=>x?x.fin:1)(sigOn()))*(awkOn()?AWK.fin:1);s.M=M;s.power=Math.round(.95*Math.pow(s.dps*3.2,.6)*Math.pow(s.tough,.4)*PKL(S.lv));
  if(own)stC={k:key,v:s};return s}
 function slotsN(B){const M=buildMods(B||S.build);return{main:2+(M.mainSlot||0),sub:2+(M.subSlot||0)}}
 function fixSlots(){const B=S.build,n=slotsN();for(const t of ['main','sub']){while(B[t].length<n[t])B[t].push(null);if(B[t].length>n[t])B[t]=B[t].slice(0,n[t])}}
@@ -1046,7 +1079,7 @@ function autoSkills(){const B=S.build,opts=t=>SKILLS.filter(k=>allowed(k.id,t)).
 let askT=0;const autoSkSoon=()=>{if(S.skAuto===false)return;clearTimeout(askT);askT=setTimeout(()=>{const p0=stats().power;autoSkills();if(stats().power!==p0){save();renderHeader();if(tab==='build')render()}},400)};
 function buildView(){fixSlots();if(!ND[selNode]||(ND[selNode].k==='start'&&selNode!==ROOT()))selNode=ROOT();const s=stats(),B=S.build,p=ptsInfo(),pr=penaltyRows(s);
  const tile=(n,v,sub)=>`<div><span class="small mut">${n}</span><b>${v}</b>${sub?`<span class="small mut">${sub}</span>`:''}</div>`;
- const slot=(t,i)=>{const id=t==='basic'||t==='ult'?B[t]:B[t][i],k=SK[id],aw=t==='ult'&&k&&awkOn();return `<button class="skslot${aw?' awk':''}" data-act="skslot" data-arg="${t}:${i}">${aw?'<span class="awkb">각성</span>':''}${k?`<span class="small mut">${STYPE[t]}${aw?' · 각성':''}</span><b>${aw?'각성 · ':''}${k.n}</b>${aw?`<span class="small amb">각성 효과 — 궁극형 계수 +${AWK.cf}% · 잿불 소모 -${AWK.ultCost}% · 모든 피해 +${AWK.dmg}%</span>`:''}<span>${tagChip(k.tag)}${k.cd?` <span class="small mut">${k.cd}초</span>`:''}</span><span class="small mut">${k.d}</span>${ldText(k)?`<span class="small amb">${ldText(k)}</span>`:''}`:`<span class="small mut">${STYPE[t]}</span><b class="mut">비어 있음</b><span class="small mut">눌러서 선택</span>`}</button>`};
+ const slot=(t,i)=>{const id=t==='basic'||t==='ult'?B[t]:B[t][i],k=SK[id],aw=t==='ult'&&k&&awkOn();return `<button class="skslot${aw?' awk':''}" data-act="skslot" data-arg="${t}:${i}">${aw?'<span class="awkb">각성</span>':''}${k?`<span class="small mut">${STYPE[t]}${aw?' · 각성':''}</span><b>${aw?'각성 · ':''}${k.n}</b>${aw?`<span class="small amb">각성 효과 — 궁극형 계수 +${AWK.cf}% · 모든 피해 +${AWK.dmg}% · 최종 피해 ×${AWK.fin}</span>`:''}<span>${tagChip(k.tag)}${k.cd?` <span class="small mut">${k.cd}초</span>`:''}</span><span class="small mut">${k.d}</span>${ldText(k)?`<span class="small amb">${ldText(k)}</span>`:''}`:`<span class="small mut">${STYPE[t]}</span><b class="mut">비어 있음</b><span class="small mut">눌러서 선택</span>`}</button>`};
  return `<h2 style="font-size:24px;margin-bottom:4px">빌드 — 스킬 · 특성 · 노드 · 장비</h2><p class="small mut" style="margin:0 0 14px">네 가지가 하나로 맞물린다. 30초 전투를 계산해 전투력이 정해진다. 패널티가 있는 선택은 다른 곳에서 보완한다.</p>
 <section class="panel box"><div class="btiles">${tile('전투력',fmt(s.power))}${tile('초당 피해',fmt(s.dps))}${tile('생존 시간',s.survive>=60?'60초+':Math.round(s.survive)+'초','적 공격 기준')}${tile('연계 발동',s.links+'회','30초 동안')}${tile('궁극형 주기',s.ultEvery?s.ultEvery.toFixed(1)+'초':'—')}${tile('노드 포인트',p.left+' / '+p.total)}</div>
 <p class="small" style="margin:12px 0 0">직업 보정 — ${JOB[S.cls].n}: ${JOB[S.cls].md}${S.adv?` · ${ADV[S.adv].n}: ${ADV[S.adv].md}`:` <span class="mut">(Lv.${ADV_LV}에 전직)</span>`}${(c=>Math.abs(c-1)>.005?` · <span title="직업마다 같은 장비에서 비슷한 전투력이 나오도록 맞추는 보정 (장비 수준에 따라 조금씩 바뀐다)">직업 공명 피해 ×${c.toFixed(2)}</span>`:'')(cbal())}${curFac()?`<br>세력 — <span style="color:${curFac().c}">${curFac().n}</span>: ${curFac().perk} <span style="color:#e3a08a">/ ${curFac().cost}</span>`:''}</p>
@@ -1668,7 +1701,7 @@ function roleH(full){partyS();const C=myCaps();
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d&&d.pslot!=null){partyS();S.party[+d.pslot]=e.target.value||null;RODC={};save();render()}if(d&&d.ptac){const [id,i,k,f]=d.ptac.split(':');const pt=ptacOf(id,+i);const v=e.target.value;if(f==='j'){pt[+k]=v===''?null:{j:+v,c:'',R:{}}}else if(pt[+k]){const t=pt[+k];if(f==='c')t.c=v;else{const m=f.match(/^(tm|fm)(\d)$/);if(m){const w=+m[2];t.R[w]=t.R[w]||{tm:'',fm:''};t.R[w][m[1]]=v}}}RODC={};save();render()}});
 
 /* Lv.50 각성 · Lv.80 성흔으로 100레벨 전투력이 약 1.8배가 되므로 100 이후 콘텐츠 요구치도 같은 비율로 올린다 */
-const PUMPK=BETA?1:1.8;RAIDS.forEach(R=>R.ph.forEach(p=>p.rec=Math.round(p.rec*PUMPK)));
+const PUMPK=BETA?1:1.7;RAIDS.forEach(R=>R.ph.forEach(p=>p.rec=Math.round(p.rec*PUMPK)));
 const RAID=Object.fromEntries(RAIDS.map(r=>[r.id,r]));
 const RTGT={r1:[3,10,18],r2:[28,38,48,60]};
 RAIDS.forEach(r=>{r.ph.forEach((p,i)=>{const k=`${r.id}p${i}`;MONS[p.n]={k,s:p.s,d:p.t+'.',boss:1};IMAGE_CONFIG['mon-'+k]=`art/game/mon-${k}.png`;IMAGE_CONFIG['scene-'+k]=`art/game/scene/mon-${k}.webp`;IMG_LABEL['mon-'+k]='레이드 보스: '+p.n;IMG_LABEL['scene-'+k]='레이드 보스 그림: '+p.n});IMAGE_CONFIG['raid-'+r.id]=`art/game/raid-${r.id}.webp`;IMG_LABEL['raid-'+r.id]='레이드 배경: '+r.n});
@@ -2048,6 +2081,10 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:17,d:'12월 24일 밤 ⑮',L:['휴대폰 화면 상단에 <b>확률 · 등급 정보</b>와 <b>업적 · 칭호</b> 버튼이 보이게 했다']},
+ {v:16,s:1,d:'12월 24일 밤 ⑭',L:['<b>각성 · 성흔 밸런스 조정</b> — 직업마다 오르는 폭을 비슷하게 맞췄다 (각성 약 +18%, 성흔 약 +45%)','각성: 궁극형 계수 +10% · 모든 피해 +30% · 최종 피해 ×1.18','성흔: 파멸 · 질풍 ×1.4, 잿불 ×1.36 (궁극형 특화), 불굴 ×1.25 (생존 특화)','100 이후 레이드 · 재료 던전 요구 전투력 보정을 ×1.8 → ×1.7로 맞췄다']},
+ {v:15,s:1,d:'12월 24일 밤 ⑬',L:['각성 연출을 다듬었다 — 검은 화면 위로 문구가 천천히 떠오른다']},
+ {v:14,s:1,d:'12월 24일 밤 ⑫',L:['Lv.50 · Lv.80이 되는 순간 <b>각성 연출</b>이 화면 가득 펼쳐진다 (이미 넘은 방랑자도 다음 접속 때 한 번)']},
  {v:13,d:'12월 24일 밤 ⑪',L:['<b>전선 보스는 레벨과 상관없이</b> 전투력만 넘으면 쓰러뜨린다','<b>새 장비 표시</b> — 새로 얻은 장비가 있으면 가방 탭에 개수가 뜨고, 가방에서 NEW 표시로 보인다 (가방을 나가면 사라진다)']},
  {v:12,s:1,d:'12월 24일 밤 ⑩',L:['<b>Lv.50 궁극기 각성</b> — 궁극형이 각성해 빌드 칸이 빛나고, 궁극형 계수 +70% · 잿불 소모 -15% · 모든 피해 +25% (전투력 약 +20~30%)','<b>Lv.80 성흔 칸</b> — 가방 장착 장비 아래 새 칸. 세력과 상관없이 성흔 4종 중 하나를 새겨 전투력 약 +45~60%, 언제든 무료로 바꿀 수 있다','100 이후 레이드 · 재료 던전 요구 전투력도 그만큼 함께 올렸다']},
  {v:11,d:'12월 24일 밤 ⑨',L:['<b>전직 초기화 무료</b> — 가방 → 전직의 제단에서 「서약 되돌리기」로 언제든 공짜로 다른 전직을 고를 수 있다']},
@@ -2080,7 +2117,7 @@ function lockedView(t){const k=TABGATE[t],g=GATE.find(x=>x.k===k),pct=Math.min(1
  ${L.length?`<p class="small amb" style="margin:0 0 6px">열리면 할 수 있는 것</p><ul class="lkl">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  <p class="small mut" style="margin:12px 0 10px">지금 할 일 — ${goalTxt()}</p><button class="btn pri" data-act="goal">다음 목표로</button></section>`}
 function gateUp(a,b,quiet){const g=GATE.filter(x=>x.lv>a&&x.lv<=b);if(!g.length)return g;g.forEach(x=>sys(`새로운 길이 열렸다 — ${x.n}`));
- if(!quiet&&g.some(x=>x.k==='awk')){setTimeout(awkShow,400);renderTabs(true);return g}
+ if(g.some(x=>x.k==='awk'||x.k==='sig')){renderTabs(true);return g}
  if(!quiet)setTimeout(()=>modal(`<div class="story"><span class="small amb">Lv.${b} 달성</span><h2>새로운 길이 열렸다</h2>${g.map(x=>`<div class="gup"><p style="margin:0"><b class="amb">${x.n}</b><br><span class="small">${x.d}</span></p>${x.k==='raid'&&S.bossW<BOSSI?'':`<button class="btn pri sm" data-act="gogate" data-arg="${GTAB[x.k]}">바로 가기</button>`}</div>`).join('')}<div class="acts"><button class="btn" data-act="close">나중에</button></div></div>`),400);renderTabs(true);return g}
 const gateBtns=g=>g.length?`<div class="acts" style="margin:6px 0 0">${[...new Set(g.map(x=>GTAB[x.k]))].map(t=>`<button class="btn sm" data-act="gogate" data-arg="${t}">${TABS.find(x=>x[0]===t)[1]} 열기</button>`).join('')}</div>`:'';
 /* ══════════ 저장 안전장치 ══════════ */
@@ -2786,7 +2823,7 @@ function marketTick(){let ch=false;
  if(Math.random()<.35){S.market.splice(Math.floor(Math.random()*S.market.length),1);S.market.push(mkListing());if(tab==='market'&&!document.activeElement?.closest('#view'))ch=true}
  if(ch&&tab==='market'){const m=$('#mine');if(m)m.innerHTML=mineH()}}
 
-function tick(){if(document.hidden)return;if(Date.now()-S.last>=60e3){offline();save();renderHeader();render();return}tickN++;ensure();asvFlush();if(tickN%2===0)autoBoss();if(tickN%5===1)phRec();if(!S.ach)achInit();if(tickN%3===0)achCheck();if(tutCheck()&&!$('#mb').classList.contains('open'))render();if(tickN%100===0)backup('2시간마다',false);S.daily.hunt+=3/60;const res=huntStep();if(dsess&&dsess.z===res.zone){dsess.streak=res.k?(dsess.streak||0)+res.k:0;dsess.best=Math.max(dsess.best||0,dsess.streak);dsess.kills+=res.k;dsess.gold+=res.gold;dsess.stone+=res.stone;dsess.shard+=res.shard;dsess.items+=res.items.length}if(tab==='dungeon'&&dview===res.zone){battle(res);const d=$('#dsess');if(d)d.innerHTML=sessH(res.zone);const hb=$('#bhud');if(hb)hb.innerHTML=bhudH(res.zone)}if(tickN%2===0)marketTick();if(tickN%20===0&&!rAnim&&S.rauto){const R=RAIDS.find(R=>S.rauto[R.id]&&raidOpen(R.id)&&!weekDone(R.id)&&S.rd[R.id].lastFail!==today());if(R)raidRun(R.id,true)}if(Math.random()<.3)npcChat();save();renderHeader();
+function tick(){if(document.hidden)return;if(Date.now()-S.last>=60e3){offline();save();renderHeader();render();return}tickN++;ensure();asvFlush();if(tickN%2===0)autoBoss();if(tickN%2===1)pumpCheck();if(tickN%5===1)phRec();if(!S.ach)achInit();if(tickN%3===0)achCheck();if(tutCheck()&&!$('#mb').classList.contains('open'))render();if(tickN%100===0)backup('2시간마다',false);S.daily.hunt+=3/60;const res=huntStep();if(dsess&&dsess.z===res.zone){dsess.streak=res.k?(dsess.streak||0)+res.k:0;dsess.best=Math.max(dsess.best||0,dsess.streak);dsess.kills+=res.k;dsess.gold+=res.gold;dsess.stone+=res.stone;dsess.shard+=res.shard;dsess.items+=res.items.length}if(tab==='dungeon'&&dview===res.zone){battle(res);const d=$('#dsess');if(d)d.innerHTML=sessH(res.zone);const hb=$('#bhud');if(hb)hb.innerHTML=bhudH(res.zone)}if(tickN%2===0)marketTick();if(tickN%20===0&&!rAnim&&S.rauto){const R=RAIDS.find(R=>S.rauto[R.id]&&raidOpen(R.id)&&!weekDone(R.id)&&S.rd[R.id].lastFail!==today());if(R)raidRun(R.id,true)}if(Math.random()<.3)npcChat();save();renderHeader();
  renderTabs();if(tab==='home'){const gl=$('#goal');if(gl)gl.innerHTML=goalH();const q=$('#quests'),h=$('#huntbox');if(q)q.innerHTML=questsH();if(h)h.innerHTML=huntH();['dungeon','forge','raid','quest'].forEach(i=>{const e=$('#qs-'+i);if(e)e.textContent=qstat(i)})}
   if(tab==='guild'){const g=$('#gcon');if(g)g.innerHTML=gconH();const w=$('#gwbox');if(w)w.innerHTML=gwH()}}
 
@@ -2915,7 +2952,7 @@ btab:a=>{btab=a;render()},matop:a=>{matOpen=matOpen===a?null:a;render()},bfil:a=
 pilall:()=>{pilOpen=!pilOpen;const b=$('#pilbox');if(b)b.innerHTML=pilH()},
  more:()=>moreSheet(), moret:a=>{closeM();go(a)},
  fxmode:a=>{S.fxMode=a;save();settings('base')},
- fbopen:()=>fbModal(), sigopen:()=>sigModal(), sigpick:a=>sigPick(a), awkshow:()=>awkShow(), fbsend:()=>fbSend(), rptopen:()=>rptOpen(), rptf:a=>{RPTF=a;rptDraw()}, rptdone:a=>rptDone(a), rptdel:a=>rptDel(a), rptcode:a=>{const x=RPT.find(r=>r.id===a);if(x)copyAny(x.code)}, fbkind:a=>{fbKind=a;const t=$('#fbt');if(t)S.fbDraft=t.value;fbModal()}, fbcopy:async()=>copyAny(await fbText()), fbshare:async()=>{const t=await fbText();try{await navigator.share({title:'잿더미의 서약 의견',text:t})}catch(e){}}, sndtest:()=>SFX.test(),
+ fbopen:()=>fbModal(), sigopen:()=>sigModal(), cinego:a=>cineGo(a), sigpick:a=>sigPick(a), awkshow:()=>awkShow(), fbsend:()=>fbSend(), rptopen:()=>rptOpen(), rptf:a=>{RPTF=a;rptDraw()}, rptdone:a=>rptDone(a), rptdel:a=>rptDel(a), rptcode:a=>{const x=RPT.find(r=>r.id===a);if(x)copyAny(x.code)}, fbkind:a=>{fbKind=a;const t=$('#fbt');if(t)S.fbDraft=t.value;fbModal()}, fbcopy:async()=>copyAny(await fbText()), fbshare:async()=>{const t=await fbText();try{await navigator.share({title:'잿더미의 서약 의견',text:t})}catch(e){}}, sndtest:()=>SFX.test(),
  skauto:()=>{const p0=stats().power;autoSkills();S.skAuto=true;save();renderAll();const d=stats().power-p0;toast(d>0?`추천 스킬로 맞췄다 — 전투력 +${fmt(d)}`:'이미 가장 강한 조합이다 — 앞으로도 자동으로 맞춘다')},
  trpick:a=>{const [i,id]=a.split(':');S.skAuto=false;S.build.traits[+i]=id||null;save();closeM();renderAll()},
  node:a=>{if(!ND[a])return;if(NF.on){if(selNode===a&&!S.build.nodes.includes(a)&&nodeAvail(a)&&ptsInfo().left>=ND[a].c){A.nbuy(a);selNode=a;nfRefresh();return}selNode=a;nfRefresh();return}const m=document.querySelector('.nmap'),sl=m?m.scrollLeft:0,st=m?m.scrollTop:0;selNode=a;render();const m2=document.querySelector('.nmap');if(m2){m2.scrollLeft=sl;m2.scrollTop=st}}, nzoom:a=>{a=+a;if(!a){selNode=ROOT();nZoom=Math.max(nZoom,1.6)}else nZoom=Math.max(1,Math.min(3,nZoom+(a>0?.6:-.6)));nScrollReq=true;render()},
@@ -3212,12 +3249,13 @@ nav#tabs .tmore{display:none}
 @media(max-width:700px){
  body{font-size:15px}
  /* 상단: 로고 + 우편 · 설정 / 한 줄 정보 / 수색 상태 */
- header .hd{display:grid!important;grid-template-columns:1fr auto auto;grid-template-areas:"logo mail set" "stat stat stat" "hunt hunt hunt";gap:6px 8px!important;padding:10px 14px 8px!important;align-items:center}
+ header .hd{display:grid!important;grid-template-columns:1fr auto auto auto auto;grid-template-areas:"logo info ach mail set" "stat stat stat stat stat" "hunt hunt hunt hunt hunt";gap:6px 6px!important;padding:10px 14px 8px!important;align-items:center}
  header .logo{grid-area:logo}#mailbtn{grid-area:mail}#setbtn{grid-area:set}
- #infobtn,#achbtn{display:none!important}
+ #infobtn{grid-area:info}#achbtn{grid-area:ach}
+ header .logo{min-width:0}
  #logo img{height:34px!important;margin:-2px 0!important}
  .logo small{display:none}
- header .btn.icon{width:42px;min-height:40px;height:40px}
+ header .btn.icon{width:38px;min-height:38px;height:38px;padding:0}
  header .stat{grid-area:stat;order:0!important;display:flex!important;flex-wrap:wrap;justify-content:center!important;align-items:center;gap:2px 12px!important;font-size:14.5px!important;padding-top:8px;border-top:1px solid var(--line)}
  header .stat .r1,header .stat .r2{display:contents}
  header .stat .r1>span:nth-of-type(1){display:none}

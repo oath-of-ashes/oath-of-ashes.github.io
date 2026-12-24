@@ -1962,7 +1962,7 @@ async function adminOpen(){modal(`<h2>관리자 — 모험가 명부</h2><p clas
  const on=L.filter(x=>now-x.t<180000),day=L.filter(x=>now-x.t<86400000);
  $('#admst').innerHTML=`<b class="amb">지금 접속 중 ${on.length}명</b> · 오늘(24시간) ${day.length}명 · 전체 ${L.length}명 <button class="btn sm" data-act="adminopen">새로고침</button> <span class="mut">(${esc(u.email||'')})</span>`;
  $('#admbox').innerHTML=`<table class="tnote"><tr><th>이름</th><th>직업</th><th>Lv</th><th>전투력</th><th>진행</th><th>마지막 접속</th></tr>${L.map(x=>`<tr class="${now-x.t<180000?'best':''}"><td>${now-x.t<180000?'🟢 ':''}${esc(x.name||'?')}</td><td>${esc(x.job||'')}</td><td>${x.lv||0}</td><td>${fmt(x.pw||0)}</td><td>${esc(x.zone||'')}</td><td>${x.t?fbAgo(now-x.t):'-'}</td></tr>`).join('')}</table>`}
- catch(e){const m=String(e&&e.code||e);$('#admst').textContent=/permission/.test(m)?'이 계정은 관리자로 등록되어 있지 않다.':'불러오지 못했다 — '+m}}
+ catch(e){const m=String(e&&e.code||e),cu=FB&&FB.auth.currentUser;$('#admst').innerHTML=(/permission/.test(m)?'이 계정은 관리자로 등록되어 있지 않다.':'불러오지 못했다 — '+esc(m))+(cu?`<br><span class="small mut">로그인한 계정 — ${esc(cu.email||'(이메일 없음)')} · 이메일 인증 ${cu.emailVerified?'됨':'안 됨'} · UID ${esc(cu.uid)}</span> <button class="btn sm" data-act="admlogin">다른 계정으로 로그인</button>`:'')}}
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH=[

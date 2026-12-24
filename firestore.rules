@@ -6,7 +6,7 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email == 'ADMIN_EMAIL'
-        && request.auth.token.email_verified == true;
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
     // 접속 기록 — 각자 자기 문서만 쓰고, 정해진 칸만 허용

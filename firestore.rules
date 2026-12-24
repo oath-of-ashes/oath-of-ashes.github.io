@@ -29,6 +29,21 @@ service cloud.firestore {
         && request.auth.token.email != null;
     }
 
+    // 받은 의견 — 누구나 자기 이름으로 보내고, 관리자만 읽고 처리한다
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid','kind','text','info','code','name','lv','ver','t','done'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string && request.resource.data.text.size() <= 4000
+        && request.resource.data.info is string && request.resource.data.info.size() <= 3000
+        && request.resource.data.code is string && request.resource.data.code.size() <= 200000
+        && request.resource.data.kind is string && request.resource.data.kind.size() <= 20
+        && request.resource.data.t == request.time
+        && request.resource.data.done == false;
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']);
+    }
+
     // 그 밖의 모든 것은 막는다
     match /{document=**} {
       allow read, write: if false;

@@ -688,6 +688,9 @@ function noteDrop(it){achDrop(it);if(!it||!S.resx)return;const r=resOf(it);if(r&
  if(it.aw)sys(`잿불이 타오른다. ${S.name}님이 각성한 장비 「${it.name}」을(를) 얻었다.`);else if(it.grade<4&&[it.o,...it.inj].filter(l=>l&&l.t===4).length>=2)sys(`${S.name}님이 Ⅴ단계 두 줄 장비 「${it.name}」을(를) 얻었다.`)}
 const ZLV=ZONES.map(z=>z.post?[100,100]:[Math.max(1,z.lv[0]-2),z.lv[1]]);
 const zoneLv=i=>ri(ZLV[i][0],ZLV[i][1]);
+/* 레벨보다 깊은 층에서 사냥하면 — 경험치를 더 주어 레벨이 따라붙게 하고, 장비는 지금 레벨에 끼울 수 있게 떨어뜨린다 */
+const expCatch=i=>{const z=ZONES[i];if(!z||z.post||S.lv>=100)return 1;const gap=z.lv[0]-S.lv;return gap>0?Math.min(6,1+.3*gap):1};
+const dropLv=i=>Math.max(1,Math.min(zoneLv(i),S.lv));
 function addGear(M,k,v){if(k==='dot'){M.burnPow=(M.burnPow||0)+v;M.bleedPow=(M.bleedPow||0)+v}else if(k==='loot'){M.gold=(M.gold||0)+v;M.drop=(M.drop||0)+v}else M[k]=(M[k]||0)+v}
 const eqEmpty=()=>Object.fromEntries(SLOTS.map(s=>[s.k,null]));
 function starterGear(){const eq=eqEmpty();eq.weapon=mkItem(1,0,'weapon');eq.chest=mkItem(1,0,'chest');eq.helm=mkItem(1,0,'helm');eq.boots=mkItem(1,0,'boots');return{eq,inv:[mkItem(1,1,'ring'),mkItem(1,1,'gloves'),mkItem(1,0,'cloak'),mkItem(3,2,'neck')]}}
@@ -2081,6 +2084,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:19,d:'12월 24일 밤 ⑰',L:['<b>레벨보다 깊은 층에서 사냥하면</b> 경험치를 더 받는다 — 층의 시작 레벨보다 낮은 만큼 1레벨당 +30% (최대 6배)','깊은 층에서 떨어지는 장비는 <b>지금 레벨에 끼울 수 있는 레벨</b>로 나온다 (레벨이 따라붙으면 원래대로)']},
  {v:18,d:'12월 24일 밤 ⑯',L:['던전에서 <b>시간당 골드 옆에 시간당 경험치</b>도 함께 보인다']},
  {v:17,d:'12월 24일 밤 ⑮',L:['휴대폰 화면 상단에 <b>확률 · 등급 정보</b>와 <b>업적 · 칭호</b> 버튼이 보이게 했다']},
  {v:16,s:1,d:'12월 24일 밤 ⑭',L:['<b>각성 · 성흔 밸런스 조정</b> — 직업마다 오르는 폭을 비슷하게 맞췄다 (각성 약 +18%, 성흔 약 +45%)','각성: 궁극형 계수 +10% · 모든 피해 +30% · 최종 피해 ×1.18','성흔: 파멸 · 질풍 ×1.4, 잿불 ×1.36 (궁극형 특화), 불굴 ×1.25 (생존 특화)','100 이후 레이드 · 재료 던전 요구 전투력 보정을 ×1.8 → ×1.7로 맞췄다']},
@@ -2341,7 +2345,7 @@ function rtH(id,i,s){const ef=rtElem(id,i),rr=rtReq(id,i,s),T=RTR[id][i];return 
 function traitChips(i){const T=ZTR[i]||ZTR[0],w=elemShare();const c=[];for(const t in T.res)c.push(`<span class="trc res${w[t]>.15?' hit':''}">${TAGN[t]} 저항 ${T.res[t]}%</span>`);for(const t in T.weak)c.push(`<span class="trc weak${w[t]>.15?' hit':''}">${TAGN[t]} 약점 +${T.weak[t]}%</span>`);return `<span class="trcs">${c.join('')}</span>`}
 
 const zeff=i=>Math.max(.15,Math.min(1.6,effPow(i,false)/ZONES[i].rec));
-function rates(i){const s=stats(),z=ZONES[i],kh=1200*zeff(i);return{kh,xh:kh*z.exp*TX('exp')*(S.lv<60?1.5:1),gh:kh*z.gold*(1+s.gold/100),sh:kh*DR(i).st,ph:kh*DR(i).sh,ih:kh*.01*(1+s.drop/100)}}
+function rates(i){const s=stats(),z=ZONES[i],kh=1200*zeff(i);return{kh,xh:kh*z.exp*expCatch(i)*TX('exp')*(S.lv<60?1.5:1),gh:kh*z.gold*(1+s.gold/100),sh:kh*DR(i).st,ph:kh*DR(i).sh,ih:kh*.01*(1+s.drop/100)}}
 V.dungeon=()=>dview===null?dungeonList():dungeonRoom(dview);
 function zcard(z,i,s){const e=zeff(i),open=zoneOpen(i),need=z.post?'Lv.100 · 검은 해의 문턱 토벌 후':`${ZONES[i-1]?ZONES[i-1].boss.n+' 토벌 후':''}`;
  return `<div class="panel zcard zt${i} ${i===S.zone?'on':''}${open?'':' lk'}"><div class="zb">${zbg(i)}${i===S.zone?'<span class="tag">수색 중</span>':''}${z.boss&&i<S.bossW?'<span class="tag done">토벌 완료</span>':''}</div><div class="zi"><span class="f">${z.f} · ${z.post?'Lv.100':'Lv.'+z.lv[0]+'~'+z.lv[1]} · 권장 ${fmt(z.rec)}</span><h3>${z.n}</h3><span class="small mut zd">${z.d}</span>
@@ -2548,10 +2552,10 @@ function npcChat(){const ch=pick(['all','all','trade','trade','guild','party','w
 function huntStep(){const z=ZONES[S.zone],s=stats(),eff=Math.max(.15,Math.min(1.6,s.power/z.rec)),mon=pick(z.mon),res={zone:S.zone,mon,k:0,gold:0,stone:0,shard:0,items:[]};
  const k=eff>=1?1+(Math.random()<eff-1?1:0):(Math.random()<eff?1:0);res.k=k;
  if(!k){dlog(`${mon}에게 밀려 물러섰다. 전열을 가다듬는다.`,'warn');return res}
- for(let i=0;i<k;i++){const g=Math.round(z.gold*rnd(.8,1.2)*(1+s.gold/100)*TX('res'));S.gold+=g;res.gold+=g;addExp(z.exp);S.kills++;S.daily.kills++;S.gw.my++;let ex='';const zi=S.zone;
+ for(let i=0;i<k;i++){const g=Math.round(z.gold*rnd(.8,1.2)*(1+s.gold/100)*TX('res'));S.gold+=g;res.gold+=g;addExp(z.exp*expCatch(S.zone));S.kills++;S.daily.kills++;S.gw.my++;let ex='';const zi=S.zone;
   {const n=rollN(DR(zi).st*TX('res'));if(n){S.stone+=n;res.stone+=n;ex+=' · 강화석 '+n}}{const n=rollN(DR(zi).sh*(1+eco('shard')/100)*TX('res'));if(n){S.shard+=n;res.shard+=n;ex+=' · 영혼 파편 '+n}}
   {const n=rollN(DR(zi).es*TX('res'));if(n){S.ess+=n;ex+=' · 잿빛 정수 '+n}}
-  for(let dn=rollN(.01*(1+s.drop/100)*TX('drop'));dn>0;dn--){const it=mkItem(zoneLv(zi),rollGrade(zi));if(asvWill(it)){codexAdd(it);noteDrop(it);asvBuf.push(it);S.daily.loot++;ex+=` · ${nm(it)} (자동 분해)`;continue}const ok=addItem(it);res.items.push(it);S.daily.loot++;ex+=` · ${nm(it)}${ok===true?'':ok?' (가방이 가득 차 우편함으로)':' (가방·우편함이 가득 차 분해)'}`;if(it.grade>=3)sys(`${S.name}님이 ${RAR[it.grade].t} 등급 「${iname(it)}」을(를) 손에 넣었다.`)}
+  for(let dn=rollN(.01*(1+s.drop/100)*TX('drop'));dn>0;dn--){const it=mkItem(dropLv(zi),rollGrade(zi));if(asvWill(it)){codexAdd(it);noteDrop(it);asvBuf.push(it);S.daily.loot++;ex+=` · ${nm(it)} (자동 분해)`;continue}const ok=addItem(it);res.items.push(it);S.daily.loot++;ex+=` · ${nm(it)}${ok===true?'':ok?' (가방이 가득 차 우편함으로)':' (가방·우편함이 가득 차 분해)'}`;if(it.grade>=3)sys(`${S.name}님이 ${RAR[it.grade].t} 등급 「${iname(it)}」을(를) 손에 넣었다.`)}
   dlog(`${jo(mon,'을','를')} 쓰러뜨렸다. +${fmt(g)} G${ex}`,ex.includes('inm')?'good':'')}
  return res}
 let GAMEON=false;
@@ -2562,8 +2566,8 @@ function offline(){const now=Date.now(),el=Math.min(now-S.last,TX('off')*3600e3)
  const z0=ZONES[S.zone],lvo=S.lv,T={kills:0,gold:0,st:0,sh:0,es:0,ni:0},got=[],bosses=[];let salv=0,mailed=0,eqn=0,left=el;
  while(left>0){const dt=Math.min(left,3600e3);left-=dt;const zi=S.zone,z=ZONES[zi],s=stats(),eff=Math.max(.15,Math.min(1.6,s.power/z.rec)),k=Math.round(Math.floor(dt/3000)*eff);
   const tr=TX('res'),g=Math.round(k*z.gold*(1+s.gold/100)*tr),st=Math.round(k*DR(zi).st*tr),sh=Math.round(k*DR(zi).sh*(1+eco('shard')/100)*tr),es=Math.round(k*DR(zi).es*tr),ni=Math.round(k*.01*(1+s.drop/100)*TX('drop'));
-  S.gold+=g;S.stone+=st;S.shard+=sh;S.ess+=es;T.kills+=k;T.gold+=g;T.st+=st;T.sh+=sh;T.es+=es;T.ni+=ni;addExp(k*z.exp,true);
-  for(let i=0;i<ni;i++){const it=mkItem(zoneLv(zi),rollGrade(zi));if(autoEquip(it)){eqn++;got.push(it);continue}if(asvWill(it)){codexAdd(it);noteDrop(it);asvBuf.push(it);salv++;continue}const ok=addItem(it,'심연 수색대','오프라인 수색 전리품');if(ok){got.push(it);if(ok==='mail')mailed++}else salv++}
+  S.gold+=g;S.stone+=st;S.shard+=sh;S.ess+=es;T.kills+=k;T.gold+=g;T.st+=st;T.sh+=sh;T.es+=es;T.ni+=ni;addExp(k*z.exp*expCatch(zi),true);
+  for(let i=0;i<ni;i++){const it=mkItem(dropLv(zi),rollGrade(zi));if(autoEquip(it)){eqn++;got.push(it);continue}if(asvWill(it)){codexAdd(it);noteDrop(it);asvBuf.push(it);salv++;continue}const ok=addItem(it,'심연 수색대','오프라인 수색 전리품');if(ok){got.push(it);if(ok==='mail')mailed++}else salv++}
   const bi=S.bossW;if(bi<BOSSI&&S.zone===bi&&bossReady(bi)&&effPow(bi,true)>=bossP(bi)){bossWin(bi);bosses.push(ZONES[bi])}}
  const ar=S.rauto?autoRaids(true):[];
  S.kills+=T.kills;S.daily.kills+=T.kills;S.gw.my+=T.kills;S.daily.hunt+=el/60000;S.daily.loot+=T.ni;const up=S.lv-lvo,z=ZONES[S.zone],cap=S.lv>=lvCap()&&S.lv<100;

@@ -1952,7 +1952,7 @@ const FBV='10.12.2',FBU=m=>`https://www.gstatic.com/firebasejs/${FBV}/firebase-$
 let FB=null,FBT=null;
 async function fbLoad(){if(FB)return FB;const [A,U,F]=await Promise.all([import(FBU('app')),import(FBU('auth')),import(FBU('firestore'))]);const app=A.initializeApp(FBCFG);FB={A,U,F,app,auth:U.getAuth(app),db:F.getFirestore(app)};return FB}
 function fbInfo(){let pw=0;try{pw=Math.round(stats().power)}catch(e){}return{name:String(S.name||'').slice(0,24),job:String(S.adv?(ADVS.find(a=>a.id===S.adv)||{}).n||S.adv:jobName(S.cls)).slice(0,24),lv:S.lv|0,pw,zone:String((ZONES[S.zone]||{}).f||'').slice(0,40),ver:String(GAME_VER)}}
-async function fbBeat(){try{const f=await fbLoad();const u=f.auth.currentUser;if(!u||document.hidden)return;const ref=f.F.doc(f.db,'players',u.uid);const d={...fbInfo(),last:f.F.serverTimestamp()};if(!S.fbFirst){d.first=f.F.serverTimestamp();S.fbFirst=1;save()}await f.F.setDoc(ref,d,{merge:true})}catch(e){}}
+async function fbBeat(){try{const f=await fbLoad();const u=f.auth.currentUser;if(!u||document.hidden)return;const ref=f.F.doc(f.db,'players',u.uid);const d={...fbInfo(),last:f.F.serverTimestamp()};const nf=S.fbFirst!==u.uid;if(nf)d.first=f.F.serverTimestamp();await f.F.setDoc(ref,d,{merge:true});if(nf){S.fbFirst=u.uid;save()}}catch(e){}}
 async function fbStart(){if(!BETA||FBT)return;try{const f=await fbLoad();if(!f.auth.currentUser)await f.U.signInAnonymously(f.auth);fbBeat();FBT=setInterval(fbBeat,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fbBeat()})}catch(e){}}
 /* 관리자 명부 */
 const fbAgo=ms=>{const m=Math.floor(ms/60000);return m<1?'방금':m<60?`${m}분 전`:m<1440?`${Math.floor(m/60)}시간 전`:`${Math.floor(m/1440)}일 전`};

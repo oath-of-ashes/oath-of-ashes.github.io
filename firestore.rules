@@ -44,6 +44,27 @@ service cloud.firestore {
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done']);
     }
 
+    // 쿠폰 — 관리자만 만들고 고친다. 플레이어는 번호를 알 때만 한 장씩 읽는다 (목록은 못 본다)
+    match /coupons/{code} {
+      allow get: if request.auth != null;
+      allow list, create, update, delete: if isAdmin();
+
+      // 쓴 기록 — 계정마다 한 번만 만들 수 있다 (다시 쓰기 · 지우기 불가)
+      match /used/{uid} {
+        allow get: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+        allow list, delete: if isAdmin();
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['t','name'])
+          && request.resource.data.t == request.time
+          && request.resource.data.name is string && request.resource.data.name.size() <= 24
+          && get(/databases/$(database)/documents/coupons/$(code)).data.on == true
+          && (get(/databases/$(database)/documents/coupons/$(code)).data.exp == 0
+              || get(/databases/$(database)/documents/coupons/$(code)).data.exp > request.time.toMillis())
+          && (get(/databases/$(database)/documents/coupons/$(code)).data.g != true
+              || request.auth.token.email != null);
+      }
+    }
+
     // 그 밖의 모든 것은 막는다
     match /{document=**} {
       allow read, write: if false;

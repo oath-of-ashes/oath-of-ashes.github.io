@@ -260,7 +260,7 @@ nav button.tlk{opacity:.55}nav button small{font-size:10.5px;margin-left:4px;col
 .tstb{background:none;border:1px solid var(--amb);color:var(--amb);border-radius:999px;padding:1px 8px;font:inherit;font-size:12px;cursor:pointer}
 @media(max-width:640px){.tstp,.tstg{grid-template-columns:minmax(0,1fr)}}
 .cmpsum{background:#14120f;border:1px solid #2a241c;border-radius:8px;padding:10px 12px;margin:0 0 10px}.cmpsum.good{border-color:#4d7a3a}.cmpsum.bad{border-color:#7a3a2e}.cmpsum.good b{color:#9be27a}.cmpsum.bad b{color:#ff8a6a}.cmpd{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}.cmpd .up{color:#9be27a}.cmpd .dn{color:#ff8a6a}
-.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cmpl{display:block;margin:0 0 4px}.cmp .tip{height:100%}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cmpl{display:inline-block;margin:0 0 6px;padding:2px 9px;border-radius:10px;border:1px solid currentColor;background:#14110d;position:relative;z-index:1;font-size:12px}.cmp>div{min-width:0}.cmp>div+div{margin-top:4px}@media(max-width:700px){.cmp>div+div{margin-top:16px;padding-top:12px;border-top:1px dashed #3a3024}}.cmp .tip{height:100%}
 @media(max-width:640px){.cmp{grid-template-columns:minmax(0,1fr)}}
 .jtag{display:inline-block;font-size:11px;line-height:1.5;padding:0 6px;border-radius:999px;border:1px solid #5a5248;color:var(--mut);vertical-align:1px}.jtag.mine{border-color:#4d7a3a;color:#9be27a}
 .goal{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#0d0b09d9;border:1px solid var(--amb);border-radius:8px;padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer}.goal .small{color:var(--amb);white-space:nowrap}.goal b{flex:1;font-weight:600;font-size:14.5px}.gar{color:var(--amb)}
@@ -2267,6 +2267,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:37,d:'12월 25일 새벽 ⑬',L:['휴대폰 장비 비교 「옵션 전체 보기」에서 <b>「지금 착용 중」 표시가 위 칸 테두리에 겹치던 문제</b> — 칸 사이를 띄우고 꼬리표로 바꿨다']},
  {v:36,d:'12월 25일 새벽 ⑫',L:['<b>글꼴 선택</b> — 설정 → 기본 → 글꼴에서 「둥근모꼴(기본)」과 「이야기 굵은체」 중에 고를 수 있다 (기기마다 따로)']},
  {v:35,d:'12월 25일 새벽 ⑪',L:['<b>전직하면 전투력이 떨어지던 문제</b> — 궁수 · 성직자(그리고 전사 · 도적 일부)는 전직 전 기본 직업 보정이 너무 높아 전직하면 오히려 약해졌다. 기본 직업 보정을 낮춰 이제 전직하면 평균 +8% 이상 오른다 (전직 후 전투력은 그대로)']},
  {v:34,d:'12월 25일 새벽 ⑩',L:['Lv.100 이후 <b>「추천 노드 찍기」가 눌리지 않던 문제</b>를 고쳤다','휴대폰 노드 창에서 <b>노드가 잘 안 눌리던 문제</b> — 손가락이 살짝 움직여도 탭으로 인식하고, 손가락에서 가장 가까운 노드를 넉넉한 범위 안에서 고른다']},

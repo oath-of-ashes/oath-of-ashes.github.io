@@ -1980,7 +1980,7 @@ async function csSync(after){if(!BETA)return;try{const c=await csGet();if(!c){aw
  else await csUp(true)}catch(e){CS.err=String(e&&e.code||e)}}
 async function csLink(){try{const f=await fbLoad();if(f.auth.authStateReady)await f.auth.authStateReady();const u=f.auth.currentUser,P=new f.U.GoogleAuthProvider();
  if(u&&u.isAnonymous){try{await f.U.linkWithPopup(u,P)}catch(e){if(e&&e.code==='auth/credential-already-in-use'){await f.U.signInWithPopup(f.auth,P)}else throw e}}else await f.U.signInWithPopup(f.auth,P);
- fbBeat(true);settings('save');await csSync(true)}catch(e){toast('연결하지 못했다 — '+(e&&e.code||e))}}
+ try{await f.auth.currentUser.getIdToken(true)}catch(e){}fbBeat(true);settings('save');await csSync(true)}catch(e){toast('연결하지 못했다 — '+(e&&e.code||e))}}
 async function csOut(){try{const f=await fbLoad();await csUp(true);await f.U.signOut(f.auth);await f.U.signInAnonymously(f.auth);CS.last='';settings('save');toast('구글 계정 연결을 끊었다. 이 기기 기록은 그대로 남는다.')}catch(e){toast('끊지 못했다 — '+(e&&e.code||e))}}
 function csH(){if(!BETA)return '';const u=csUser();
  return `<fieldset><legend>☁ 클라우드 저장 — 기기를 바꿔도 이어서</legend>${u?`<p class="small" style="margin:0 0 8px">연결됨 — <b>${esc(u.email||'')}</b><br><span class="mut">2분마다, 그리고 화면을 떠날 때 자동으로 올린다. 마지막으로 올린 때 — ${CS.t?fbAgo(Date.now()-CS.t):'아직 없음'}${CS.err?` · <span class="bad">오류 ${esc(CS.err)}</span>`:''}</span></p><div class="acts"><button class="btn pri" data-act="csup">지금 올리기</button><button class="btn" data-act="cspull">클라우드 기록 확인</button><button class="btn" data-act="csout">연결 끊기</button></div>`

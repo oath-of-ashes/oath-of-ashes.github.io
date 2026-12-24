@@ -178,6 +178,10 @@ button.mrow{width:100%;background:none;border:0;border-top:1px solid #2a241c;tex
 .shbox select{background:#14110d;color:inherit;border:1px solid var(--line2);border-radius:6px;padding:4px 6px;font:inherit}
 .shsil.img{background:none}.shsil.img img{filter:none!important;opacity:1}.shico{display:inline-block;width:24px;height:24px;vertical-align:-7px;margin-right:4px}.shico img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .shv.bgi{background-size:cover;background-position:center;border-radius:10px;padding:14px 8px;border:1px solid #3a2a20}.shsh.img>img{filter:none!important;border-radius:50%;box-shadow:0 0 14px #a0101088}
+.rkbox .xpb{height:8px}.rkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media(min-width:900px){.rkg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rkc{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-left:3px solid var(--rc);border-radius:8px;background:#14110d}.rkbar{height:5px;background:#2a241c;border-radius:3px;overflow:hidden}.rkbar i{display:block;height:100%;background:var(--rc)}
+.xpb.rk i{background:linear-gradient(90deg,#b0484a,#e3a446)}
+.echo{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #2a241c;margin-top:8px}.echo.dn{opacity:.55}.etw{display:inline-block;margin:4px 4px 2px 0;padding:1px 8px;border-radius:10px;font-size:12px;background:#3a1612;color:#f0a090;border:1px solid #6a2a20}
 .bqin{width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 12px;background:#14110d;color:inherit;border:1px solid var(--line2);border-radius:8px;font:inherit}
 .ncode textarea{width:100%;box-sizing:border-box;min-height:90px;background:#14110d;color:inherit;border:1px solid var(--line2);border-radius:8px;padding:8px;font:12px monospace;word-break:break-all}
 .shlog{margin:10px 0 0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#120f0c}.shlog summary{cursor:pointer;color:var(--amb)}.shlog>div{padding:5px 0;border-top:1px solid #2a241c;line-height:1.5}.shlog>div:first-of-type{border-top:0}
@@ -986,7 +990,7 @@ function buildMods(B){const M={},P={},src=[];
  B.nodes.forEach(n=>{const x=ND[n];if(!x)return;if(x.k==='spec'){const si=specInfo(x);if(si&&equipped(B,si.sid))addM(M,si.mod);return}
   if(x.oath){const sk=oathSk();if(sk&&equipped(B,sk))addM(M,SK[sk].t==='ult'?{['cf:'+sk]:40,['ec:'+sk]:15}:{['cf:'+sk]:40,['cd:'+sk]:20});return}addM(M,x.mod||{});addM(P,x.pen||{})});
  addM(M,codexMod());const uqSeen=new Set();for(const k in S.eq){const it=S.eq[k];if(!it||!SLOT[it.slot])continue;const st=SLOT[it.slot].st;if(!FLAT.includes(st))addGear(M,st,mainv(it));if(it.o)addGear(M,it.o.k,it.o.v);it.inj.forEach(o=>{if(o)addGear(M,o.k,o.v)});if(it.uq&&UNQ[it.uq]&&!uqSeen.has(it.uq)){uqSeen.add(it.uq);const um=UNQ[it.uq].mod;if(uqAmp(it)){const a={};for(const k in um)a[k]=['burnOnUlt','penaltyHalf','subSlot','mainSlot'].includes(k)?um[k]:+(um[k]*1.5).toFixed(1);addM(M,a)}else addM(M,um)}addM(M,classMod(it,uqSeen));const rs=resOf(it);if(rs&&!uqSeen.has('r:'+rs.key)){uqSeen.add('r:'+rs.key);addM(M,resMod(rs))}}
- if(P.maxHp&&M.pactHalf)P.maxHp*=.5;const half=M.penaltyHalf?.5:1;addM(M,P,half);const pr=JOB[S.cls].tags;if(M.prim)pr.forEach(t=>M[t]=(M[t]||0)+M.prim);if(M.offPrim)Object.keys(TAGN).filter(t=>!pr.includes(t)).forEach(t=>M[t]=(M[t]||0)+M.offPrim);M._P=P;M._half=half;pumpMods(M,B);return M}
+ if(P.maxHp&&M.pactHalf)P.maxHp*=.5;const half=M.penaltyHalf?.5:1;addM(M,P,half);const pr=JOB[S.cls].tags;if(M.prim)pr.forEach(t=>M[t]=(M[t]||0)+M.prim);if(M.offPrim)Object.keys(TAGN).filter(t=>!pr.includes(t)).forEach(t=>M[t]=(M[t]||0)+M.offPrim);M._P=P;M._half=half;pumpMods(M,B);rankMods(M);return M}
 
 /* 잿불 획득 · 궁극형 피해는 많이 쌓을수록 덜 오른다 (40%까지는 그대로, 넘는 몫은 일부만) */
 const EEF=E=>E<=40?E:40+(E-40)*.35,UEF=U=>U<=40?U:40+(U-40)*.6;
@@ -1042,11 +1046,11 @@ let CBAL={"warrior": 1.0, "archer": 1.305, "rogue": 1.204, "mage": 2.008, "palad
 let stC={k:'',v:null};
 /* 추천 스킬(빈 칸 없이 채운 빌드)을 기준으로 전투력 눈금을 맞춘다 — 예전 수치는 두 번째 칸이 빈 기본 스킬 기준이었다 */
 const PKL=lv=>lv<=40?.51:Math.min(.63,.51+(lv-40)/60*.12);
-function stats(B){const own=!B;B=B||S.build;const key=own?JSON.stringify([S.lv,S.cls,S.adv,B,S.eq,(S.codex||[]).length,S.sig||'',AWKOFF]):'';if(own&&stC.k===key)return stC.v;
+function stats(B){const own=!B;B=B||S.build;const key=own?JSON.stringify([S.lv,S.cls,S.adv,B,S.eq,(S.codex||[]).length,S.sig||'',AWKOFF,S.rk&&S.rk.b]):'';if(own&&stC.k===key)return stC.v;
  const M=buildMods(B),s={atk:10+S.lv*3,def:5+S.lv*2,hp:100+S.lv*20,crit:5,gold:0,drop:0};
  for(const k in S.eq){const it=S.eq[k];if(!it||!SLOT[it.slot])continue;const st=SLOT[it.slot].st;if(FLAT.includes(st))s[st]+=mainv(it)}
  s.atk=Math.round(s.atk*(1+(M.atkPct||0)/100));s.def=Math.round(s.def*(1+(M.defPct||0)/100));s.hp=Math.round(s.hp*(1+(M.hpPct||0)/100)*(1-Math.min(80,M.maxHp||0)/100));s.crit=Math.min(95,s.crit+(M.crit||0));s.gold+=M.gold||0;s.drop+=M.drop||0;
- Object.assign(s,sim(s,M,B));s.dps*=cbal()*((x=>x?x.fin:1)(sigOn()))*(awkOn()?AWK.fin:1);s.M=M;s.power=Math.round(.95*Math.pow(s.dps*3.2,.6)*Math.pow(s.tough,.4)*PKL(S.lv));
+ Object.assign(s,sim(s,M,B));s.dps*=cbal()*((x=>x?x.fin:1)(sigOn()))*(awkOn()?AWK.fin:1);if(S.rk&&!BETA&&own!==null){const b=S.rk.b;s.dps*=1+.004*(b.atk||0);s.tough*=1+.006*(b.def||0)}s.M=M;s.power=Math.round(.95*Math.pow(s.dps*3.2,.6)*Math.pow(s.tough,.4)*PKL(S.lv));
  if(own)stC={k:key,v:s};return s}
 function slotsN(B){const M=buildMods(B||S.build);return{main:2+(M.mainSlot||0),sub:2+(M.subSlot||0)}}
 function fixSlots(){const B=S.build,n=slotsN();for(const t of ['main','sub']){while(B[t].length<n[t])B[t].push(null);if(B[t].length>n[t])B[t]=B[t].slice(0,n[t])}}
@@ -1071,8 +1075,15 @@ const tagChip=t=>`<span class="tag" style="color:${TAGC[t]}">${TAGN[t]}</span>`;
 
 
 /* ── 추천 노드: 전투력이 가장 많이 오르는 길을 포인트당 효율로 고른다 ── */
-const recTarget=()=>S.bossW<BOSSI?Math.round(bossP(S.bossW)*1.1):0;
+const recTarget=()=>S.bossW<BOSSI?Math.round(bossP(S.bossW)*1.1):Infinity;
+/* 본업 기믹 노드(✦) — 그 기믹 단계가 Ⅲ 미만이면 추천에서 우선한다 */
+function gimPath(){const m=myMain();if(!m)return;const B=S.build;for(const c of CKEYS){if(capRole(c)!==m)continue;let cl=0;try{cl=myCaps()[c].lv}catch(e){}if(cl>=1)continue;
+ const own=new Set(B.nodes),dist={},par={},q=[];own.forEach(n=>{dist[n]=0;q.push(n)});let best=null;
+ for(let h=0;h<q.length;h++){const a=q[h];for(const b of ADJ[a]||[]){if(b in dist||ND[b].k==='start')continue;dist[b]=dist[a]+(ND[b].c||0);par[b]=a;q.push(b)}}
+ for(const id in NP){if(NP[id].c!==c||own.has(id)||!(id in dist))continue;if(dist[id]>ptsInfo().left)continue;if(!best||dist[id]<dist[best])best=id}
+ if(best){const path=[];let x=best;while(!own.has(x)){path.push(x);x=par[x]}B.nodes=B.nodes.concat(path.reverse());fixSlots()}}}
 function recNodes(dry){const B=S.build,keep=B.nodes.slice(),picked=[],tg=recTarget();let guard=0;stC={k:'',v:null};const p0=stats().power;
+ if(tg===Infinity){const n0=B.nodes.length;gimPath();autoNodesAll();picked.push(...B.nodes.slice(n0));if(S.skAuto!==false)autoSkills();stC={k:'',v:null};const p1=stats().power;if(dry){B.nodes=keep;fixSlots();if(S.skAuto!==false)autoSkills();stC={k:'',v:null}}return{picked,gain:p1-p0}}
  while(tg&&ptsInfo().left>0&&guard++<300){stC={k:'',v:null};const pb=stats().power;if(pb>=tg)break;let best=null;
   for(const n of NODES){if(!nodeAvail(n.id)||n.c>ptsInfo().left||!['stat','fix','start'].includes(n.k))continue;B.nodes.push(n.id);stC={k:'',v:null};const d=stats().power-pb;B.nodes.pop();const sc=d/n.c;if(!best||sc>best.sc)best={id:n.id,sc}}
   if(!best||best.sc<=0)break;B.nodes.push(best.id);picked.push(best.id);fixSlots()}
@@ -1106,7 +1117,7 @@ function buildView(){fixSlots();if(!ND[selNode]||(ND[selNode].k==='start'&&selNo
 <section class="panel box"><div class="btiles">${tile('전투력',fmt(s.power))}${tile('초당 피해',fmt(s.dps))}${tile('생존 시간',s.survive>=60?'60초+':Math.round(s.survive)+'초','적 공격 기준')}${tile('연계 발동',s.links+'회','30초 동안')}${tile('궁극형 주기',s.ultEvery?s.ultEvery.toFixed(1)+'초':'—')}${tile('노드 포인트',p.left+' / '+p.total)}</div>
 <p class="small" style="margin:12px 0 0">직업 보정 — ${JOB[S.cls].n}: ${JOB[S.cls].md}${S.adv?` · ${ADV[S.adv].n}: ${ADV[S.adv].md}`:` <span class="mut">(Lv.${ADV_LV}에 전직)</span>`}${(c=>Math.abs(c-1)>.005?` · <span title="직업마다 같은 장비에서 비슷한 전투력이 나오도록 맞추는 보정 (장비 수준에 따라 조금씩 바뀐다)">직업 공명 피해 ×${c.toFixed(2)}</span>`:'')(cbal())}${curFac()?`<br>세력 — <span style="color:${curFac().c}">${curFac().n}</span>: ${curFac().perk} <span style="color:#e3a08a">/ ${curFac().cost}</span>`:''}</p>
 ${pr.length?`<div class="pens">${pr.map(([a,b,ok])=>`<div class="pen ${ok?'ok':''}"><span>${a}</span><span class="small mut">보완: ${b}</span><span class="tag">${ok?'보완됨':'보완 필요'}</span></div>`).join('')}</div>`:''}</section>
-<div class="two"><section class="panel box"><div class="nhead"><h2>스킬</h2><span class="small mut">${S.skAuto===false?'직접 고른 스킬':'추천 스킬 자동 장착 중'}</span><button class="btn sm" data-act="skauto">추천 스킬로 맞추기</button></div><div class="sks">${slot('basic',0)}${B.main.map((_,i)=>slot('main',i)).join('')}${B.sub.map((_,i)=>slot('sub',i)).join('')}${slot('ult',0)}</div>
+${rankH()}<div class="two"><section class="panel box"><div class="nhead"><h2>스킬</h2><span class="small mut">${S.skAuto===false?'직접 고른 스킬':'추천 스킬 자동 장착 중'}</span><button class="btn sm" data-act="skauto">추천 스킬로 맞추기</button></div><div class="sks">${slot('basic',0)}${B.main.map((_,i)=>slot('main',i)).join('')}${B.sub.map((_,i)=>slot('sub',i)).join('')}${slot('ult',0)}</div>
 <p class="small mut" style="margin:10px 0 0">${JOB[S.cls].n} 스킬 ${['basic','main','sub','ult'].reduce((a,t)=>a+POOL[S.cls][t].length,0)}종${S.adv?` + ${ADV[S.adv].n} 전용 1종`:''} · 주 속성 ${JOB[S.cls].tags.map(t=>TAGN[t]).join(' · ')}. 기본형이 잿불을 모으고, 잿불 100이 차면 궁극형이 나간다. 서브형이 표식 · 화상 · 냉기를 깔면 메인형과 궁극형의 연계가 열린다.</p></section>
 <section class="panel box"><h2>특성</h2><div class="sks">${B.traits.map((t,i)=>{const x=TR[t],lock=S.lv<TSLOT[i];return `<button class="skslot" data-act="trslot" data-arg="${i}" ${lock?'disabled':''}><span class="small mut">특성 ${i+1}${lock?` — Lv.${TSLOT[i]}에 열림`:''}</span>${x?`<b>${x.n}</b><span class="small">${x.d}</span>${x.pd?`<span class="small" style="color:#e3a08a">대가 · ${x.pd}</span>`:''}`:`<b class="mut">${lock?'잠김':'비어 있음'}</b>`}</button>`}).join('')}</div>
 <h2 style="margin-top:18px">장비가 더하는 것</h2><p class="small mut" style="margin:0">장착 ${Object.values(S.eq).filter(Boolean).length} / ${SLOTS.length}부위. 퍼센트 부위와 접두사 · 접미사 · 고유효과 · 특수효과가 이 빌드 계산에 그대로 들어간다. 같은 특수효과는 한 번만 적용된다.</p>
@@ -1241,7 +1252,7 @@ let NEEDK=0.8;let EFA=.02,EFP=2.2,EFL=40;const EF=lv=>lv>=EFL?1:EFA+(1-EFA)*Math
 const need=lv=>Math.max(20,Math.round(NEEDK*ZONES[Math.min(9,Math.floor((lv-1)/10))].exp*(60+5.6*lv)*EF(lv)));
 const DR=i=>i>=10?{st:.02,sh:.012,es:.006}:{st:.03+.003*i,sh:.012+.003*i,es:.006+.001*i};
 const lvCap=()=>S.bossW>=BOSSI?100:Math.min(100,ZONES[S.bossW].lv[1]);
-function addExp(x,quiet){x*=TX('exp')*(S.lv<100?LVB:1);const lv0=S.lv;S.exp+=x;let up=0;if(S.lv>=100)S.exp=0;while(S.lv<lvCap()&&S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;up++}if(S.lv>=lvCap()&&S.lv<100)S.exp=Math.min(S.exp,need(S.lv));if(up){autoSkSoon();autoNodesSoon()}if(up&&!quiet){sys(`${S.name}의 힘이 깊어졌다. Lv.${S.lv} 달성.`);toast(`레벨이 올랐다 — Lv.${S.lv}`);SFX.play('lvup');gateUp(lv0,S.lv,false)}if(S.lv>=100&&S.bossW>=BOSSI&&!S.t100)S.t100=Date.now();return up}
+function addExp(x,quiet){x*=TX('exp')*(S.lv<100?LVB:1);const lv0=S.lv;if(S.lv>=100&&!BETA){const ru=rankGain(x);if(ru&&!quiet){toast(`잿불 계급 ${S.rk.r} — 포인트 +${ru}`);sys(`${S.name}의 잿불 계급이 ${S.rk.r}이 되었다.`)}return 0}S.exp+=x;let up=0;if(S.lv>=100)S.exp=0;while(S.lv<lvCap()&&S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;up++}if(S.lv>=lvCap()&&S.lv<100)S.exp=Math.min(S.exp,need(S.lv));if(up){autoSkSoon();autoNodesSoon()}if(up&&!quiet){sys(`${S.name}의 힘이 깊어졌다. Lv.${S.lv} 달성.`);toast(`레벨이 올랐다 — Lv.${S.lv}`);SFX.play('lvup');gateUp(lv0,S.lv,false)}if(S.lv>=100&&S.bossW>=BOSSI&&!S.t100)S.t100=Date.now();return up}
 const INV_MAX=200,MAIL_MAX=300;let bsort='new',bfil='all',bslot='all',bpan=null;
 function sendMail(it,from,title){if(S.mail.length>=MAIL_MAX){S.stone+=1+it.grade;return false}S.mail.unshift({id:'p'+(uid++),t:Date.now(),from:from||'심연 수색대',title:title||'가방이 가득 차 맡겨 둔 전리품',item:it});return 'mail'}
 let AN_NOPSV=false;/* 시험용 스펙: 고유 패시브 노드는 건너뛴다 — 기믹 파훼는 직접 연구 */
@@ -1439,7 +1450,7 @@ const cunread={};const chKey=ch=>ch==='sys'?'all':ch;const chShow=c=>cf==='all'?
 function addChat(ch,who,msg){const m={ch,who,msg,t:new Date()};chat.push(m);if(chat.length>250)chat.shift();if(!chShow(m)&&who!==S.name){cunread[chKey(ch)]=1;if($('#cfil'))renderCfil()}renderChat()}
 const sys=m=>addChat('sys','',m);
 
-function xpH(){if(S.lv>=100)return `<div class="xp"><div class="xpb"><i style="width:100%"></i></div><span class="small">최고 레벨 — Lv.100</span></div>`;
+function xpH(){if(S.lv>=100&&!BETA){const k=rkS(),n=rankNeed(k.r),pc=Math.min(100,k.x/n*100);return `<div class="xp" title="잿불 계급"><div class="xpb rk"><i style="width:${pc.toFixed(2)}%"></i></div><span class="small">잿불 계급 <b class="amb">${k.r}</b> — ${fmt(Math.floor(k.x))} / ${fmt(n)} (${pc.toFixed(1)}%)${k.pt?` · <b class="amb">포인트 ${k.pt}</b>`:''}</span></div>`}if(S.lv>=100)return `<div class="xp"><div class="xpb"><i style="width:100%"></i></div><span class="small">최고 레벨 — Lv.100</span></div>`;
  const n=need(S.lv),e=Math.min(Math.floor(S.exp),n),pct=n?e/n*100:0,cap=S.lv>=lvCap();
  return `<div class="xp" title="경험치 ${fmt(e)} / ${fmt(n)}"><div class="xpb${cap?' cap':''}" role="progressbar" aria-label="경험치" aria-valuenow="${pct.toFixed(1)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct.toFixed(2)}%"></i></div><span class="small">${cap?`<b class="bad">레벨 상한</b> — ${esc(ZONES[S.bossW].boss.n)} 토벌 필요 · `:''}경험치 <b>${fmt(e)}</b> / ${fmt(n)} (${pct.toFixed(1)}%)${cap?'':` · 다음 레벨까지 <b class="amb">${fmt(n-e)}</b>`}</span></div>`}
 const HSHOWN={};let hRAF=0;
@@ -2083,6 +2094,74 @@ async function adminOpen(){modal(`<h2>관리자 — 모험가 명부</h2><p clas
  $('#admbox').innerHTML=`<table class="tnote"><tr><th>이름</th><th>직업</th><th>Lv</th><th>전투력</th><th>진행</th><th>마지막 접속</th></tr>${L.map(x=>`<tr class="${now-x.t<180000?'best':''}"><td>${now-x.t<180000?'🟢 ':''}${esc(x.name||'?')}</td><td>${esc(x.job||'')}</td><td>${x.lv||0}</td><td>${fmt(x.pw||0)}</td><td>${esc(x.zone||'')}</td><td>${x.t?fbAgo(now-x.t):'-'}</td></tr>`).join('')}</table>`}
  catch(e){const m=String(e&&e.code||e),cu=FB&&FB.auth.currentUser;$('#admst').innerHTML=(/permission/.test(m)?'이 계정은 관리자로 등록되어 있지 않다.':'불러오지 못했다 — '+esc(m))+(cu?`<br><span class="small mut">로그인한 계정 — ${esc(cu.email||'(이메일 없음)')} · 이메일 인증 ${cu.emailVerified?'됨':'안 됨'} · UID ${esc(cu.uid)}</span> <button class="btn sm" data-act="admlogin">다른 계정으로 로그인</button>`:'')}}
 
+
+/* ══════════ 잿불 계급 — Lv.100 이후 경험치가 쌓이는 무한 성장 (테섭) ══════════ */
+const RANKON=()=>!BETA&&S.lv>=100;
+const rankNeed=r=>Math.round(80000*Math.pow(1.04,r));
+const RKB=[{k:'atk',n:'공격',c:'#e2652f',d:'최종 피해',per:.4,u:'%'},{k:'def',n:'생존',c:'#8fb8d4',d:'생존력',per:.6,u:'%'},{k:'loot',n:'수확',c:'#e3a446',d:'골드 · 전리품',per:.6,u:'%'},{k:'shd',n:'그림자',c:'#b0484a',d:'그림자 보따리 · 승률 보정',per:1,u:'%'}];
+const RKMAX=50;
+function rkS(){if(!S.rk)S.rk={r:0,x:0,pt:0,b:{atk:0,def:0,loot:0,shd:0}};return S.rk}
+function rankGain(x){const k=rkS();k.x+=x;let up=0;while(k.x>=rankNeed(k.r)){k.x-=rankNeed(k.r);k.r++;k.pt++;up++}return up}
+function rankMods(M){if(BETA||!S.rk)return;const b=S.rk.b;if(b.loot){M.gold=(M.gold||0)+b.loot*.6;M.drop=(M.drop||0)+b.loot*.6}}
+const rkShd=()=>(!BETA&&S.rk)?S.rk.b.shd||0:0;
+function rankH(){if(!RANKON())return '';const k=rkS(),n=rankNeed(k.r),pc=Math.min(100,k.x/n*100);
+ return `<section class="panel box rkbox"><div class="nhead"><h2>잿불 계급 <b class="amb">${k.r}</b></h2><span class="small">남은 포인트 <b class="amb">${k.pt}</b></span></div>
+ <p class="small mut" style="margin:0 0 6px">Lv.100 이후 얻는 경험치가 잿불 계급으로 쌓인다. 계급이 오를 때마다 포인트 1 — 네 갈래에 찍어 영구히 강해진다 (갈래마다 최대 ${RKMAX}).</p>
+ <div class="xpb"><i style="width:${pc.toFixed(1)}%"></i></div><p class="small" style="margin:4px 0 10px">다음 계급까지 ${fmt(Math.floor(k.x))} / ${fmt(n)}</p>
+ <div class="rkg">${RKB.map(x=>{const v=k.b[x.k]||0;return `<div class="rkc" style="--rc:${x.c}"><b style="color:${x.c}">${x.n} <span class="small">${v}/${RKMAX}</span></b><span class="small">${x.d} +${+(v*x.per).toFixed(1)}${x.u}</span><div class="rkbar"><i style="width:${v/RKMAX*100}%"></i></div><button class="btn sm" data-act="rkup" data-arg="${x.k}" ${k.pt<1||v>=RKMAX?'disabled':''}>+1</button></div>`}).join('')}</div>
+ ${k.r?`<div class="acts" style="margin:8px 0 0"><button class="btn sm" data-act="rkreset">포인트 되돌리기 (무료)</button></div>`:''}</section>`}
+function rkUp(b){const k=rkS();if(k.pt<1||(k.b[b]||0)>=RKMAX)return;k.b[b]=(k.b[b]||0)+1;k.pt--;stC={};save();renderAll()}
+function rkReset(){const k=rkS();k.pt+=Object.values(k.b).reduce((a,v)=>a+v,0);k.b={atk:0,def:0,loot:0,shd:0};stC={};save();renderAll();toast('잿불 계급 포인트를 모두 돌려받았다')}
+
+/* ══════════ 메아리 전선 — 매주 바뀌는 뒤틀린 전선 보스 (테섭) ══════════
+   매주 월요일 보스 3마리(초반 · 중반 · 후반 전선에서 하나씩)에 뒤틀림이 붙는다. 손 조작 없이 빌드로 파훼한다. */
+const ECHON=()=>!BETA&&S.lv>=100&&S.bossW>=BOSSI;
+const ETW=[
+ {k:'fire',n:'화염 면역',d:'화염 · 화상 피해가 거의 통하지 않는다',t:'tag',tag:'fire'},
+ {k:'frost',n:'냉기 면역',d:'냉기 피해가 거의 통하지 않는다',t:'tag',tag:'frost'},
+ {k:'bleed',n:'출혈 면역',d:'출혈 피해가 거의 통하지 않는다',t:'tag',tag:'bleed'},
+ {k:'holy',n:'신성 면역',d:'신성 피해가 거의 통하지 않는다',t:'tag',tag:'holy'},
+ {k:'phys',n:'물리 면역',d:'물리 피해가 거의 통하지 않는다',t:'tag',tag:'phys'},
+ {k:'shell',n:'강철 껍질',d:'갑옷이 두껍다 — 치명타 피해로 뚫어야 한다',t:'rq',rq:'armor',v:380},
+ {k:'rage',n:'광폭',d:'공격이 거세다 — 생존력이 필요하다',t:'rq',rq:'tough',v:5200},
+ {k:'swift',n:'질주',d:'움직임이 빠르다 — 공격 속도가 필요하다',t:'rq',rq:'aspd',v:1.75},
+ {k:'veil',n:'약점 은폐',d:'약점을 숨긴다 — 치명타 확률이 필요하다',t:'rq',rq:'crit',v:90},
+ {k:'mirror',n:'잿불 반사',d:'궁극형 피해의 일부가 되돌아온다 — 궁극형 비중이 크면 손해',t:'ult'}];
+const ETWK=Object.fromEntries(ETW.map(x=>[x.k,x]));
+const echoReq=i=>Math.round(60000*Math.pow(1.13,i));
+const echoRw=j=>[1,2,3][j];
+function seedRnd(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function echoWeek(){const wk=weekKey(),r=seedRnd('echo'+wk),pick=a=>a[Math.floor(r()*a.length)];const B=[pick([0,1,2,3]),pick([4,5,6]),pick([7,8,9])];
+ return B.map((zi,j)=>{const n=j===0?1:2,tw=[];while(tw.length<n){const t=pick(ETW).k;if(!tw.includes(t))tw.push(t)}return{zi,tw,j}})}
+function ecS(){const wk=weekKey();if(!S.ec||S.ec.wk!==wk)S.ec={wk,done:[],shard:(S.ec&&S.ec.shard)||0};return S.ec}
+function echoEval(e,s){s=s||stats();const w=elemShare(),tot=Object.values(s.br||{}).reduce((a,b)=>a+b.d,0)||1,ush=((s.br||{})[S.build.ult]||{d:0}).d/tot;let f=1;
+ const rows=e.tw.map(k=>{const T=ETWK[k];let x=1,txt='';
+  if(T.t==='tag'){const sh=w[T.tag]||0;x=Math.max(.25,1-.75*sh);txt=`${TAGN[T.tag]} 피해 비중 ${Math.round(sh*100)}%`}
+  else if(T.t==='rq'){const h=rqHave(T.rq,s),ra=h/T.v;x=ra>=1?1:Math.max(.6,Math.pow(ra,.7));txt=`${RQN[T.rq][0]} ${rqFmt(T.rq,h)} / 필요 ${rqFmt(T.rq,T.v)}`}
+  else{x=Math.max(.3,1-.7*ush);txt=`궁극형 피해 비중 ${Math.round(ush*100)}%`}
+  f*=x;return{T,x,txt}});
+ const req=echoReq(e.zi),eff=Math.round(s.power*f);return{rows,f,eff,req,ok:eff>=req}}
+function echoFight(j){j=+j;if(!ECHON())return;const E=echoWeek()[j],c=ecS(),ev=echoEval(E),z=ZONES[E.zi],first=ev.ok&&!c.done.includes(j);
+ if(first){c.done.push(j);c.shard+=echoRw(j)}save();renderAll();SFX.play(ev.ok?'win':'lose');
+ modal(`<div class="story zt${E.zi}"><div class="sbos">${monSvg(z.boss.n)}</div><span class="small amb">메아리 전선 · ${z.f}</span><h2>메아리 — ${z.boss.n}</h2>
+  ${ev.rows.map(r=>`<p class="small" style="margin:4px 0"><b class="${r.x<1?'bad':'ok'}">${r.T.n}</b> — ${r.txt} → ${r.x<1?`전투력 ×${r.x.toFixed(2)}`:'파훼'}</p>`).join('')}
+  <p style="margin:10px 0 4px">실전 전투력 <b class="${ev.ok?'ok':'bad'}">${fmt(ev.eff)}</b> / 필요 ${fmt(ev.req)}</p>
+  ${ev.ok?`<p class="amb">${first?`메아리를 잠재웠다 — <b>메아리 조각 +${echoRw(j)}</b>`:'이번 주에는 이미 잠재운 메아리다'}</p>`:`<p class="bad">메아리가 흩어지지 않는다. 뒤틀림에 맞춰 스킬 · 노드 · 성흔을 바꿔 보자.</p>`}
+  <div class="acts">${ev.ok?'':'<button class="btn" data-act="tab" data-arg="build">빌드로</button>'}<button class="btn pri" data-act="close">확인</button></div></div>`)}
+function echoH(){if(!ECHON())return '';const W=echoWeek(),c=ecS(),s=stats(),d=new Date(),nx=(8-d.getDay())%7||7;
+ return `<div class="panel zcard md"><div class="zi" style="padding:16px"><span class="f">메아리 전선 · 이번 주 (${nx}일 뒤 바뀜)</span><h3>뒤틀린 전선 보스</h3><span class="small mut">매주 월요일 보스 셋에 뒤틀림이 붙는다. 손 조작 없이 — 뒤틀림에 맞춰 빌드를 바꿔 파훼한다. 주마다 첫 처치에 메아리 조각.</span>
+ ${W.map((E,j)=>{const z=ZONES[E.zi],ev=echoEval(E,s),dn=c.done.includes(j);return `<div class="echo${dn?' dn':''}"><div><b>${z.f} ${z.boss.n}</b> <span class="small mut">필요 ${fmt(ev.req)} · 조각 ${echoRw(j)}</span><br>${E.tw.map(k=>`<span class="etw" title="${ETWK[k].d}">${ETWK[k].n}</span>`).join('')}<br><span class="small">실전 전투력 <b class="${ev.ok?'ok':'bad'}">${fmt(ev.eff)}</b>${ev.f<1?` <span class="mut">(×${ev.f.toFixed(2)})</span>`:''}</span></div><button class="btn sm ${dn?'':ev.ok?'pri':''}" data-act="echo" data-arg="${j}">${dn?'완료':'도전'}</button></div>`}).join('')}
+ <div class="acts" style="margin:10px 0 0"><span class="small">메아리 조각 <b class="amb">${c.shard}</b></span><button class="btn sm" data-act="erefine" ${c.shard<3?'disabled':''}>각인 재련 (조각 3)</button></div></div></div>`}
+/* 각인 재련 — 장착 장비의 접미사 한 줄을 같은 그룹 안에서 원하는 옵션으로 바꾼다 (등급 유지) */
+let ERF=null;
+function erefModal(){const c=ecS();if(c.shard<3){toast('메아리 조각이 3개 필요하다');return}const L=SLOTS.map(d=>S.eq[d.k]).filter(it=>it&&it.inj&&it.inj.length);
+ if(!ERF||!findItem(ERF.id))ERF={id:L[0]&&L[0].id,li:0};const it=findItem(ERF.id);
+ modal(`<h2>각인 재련 <span class="small mut">메아리 조각 3</span></h2><p class="small mut">장착한 장비의 접미사 한 줄을 골라, 같은 그룹 안에서 원하는 옵션으로 바꾼다. 줄의 등급(Ⅰ~Ⅴ)은 그대로, 수치는 다시 굴린다.</p>
+ <div class="chips" style="margin:0 0 8px;flex-wrap:wrap">${L.map(x=>`<button aria-pressed="${x.id===ERF.id}" data-act="erfit" data-arg="${x.id}">${SLOT[x.slot].n}</button>`).join('')}</div>
+ ${it?`<p style="margin:0 0 6px">${nm(it)} <span class="small mut">· 접미사 ${ECHO[it.eg].n}</span></p>${it.inj.map((l,i)=>`<label class="small" style="display:block;margin:3px 0"><input type="radio" name="erl" ${i===ERF.li?'checked':''} data-erl="${i}"> ${STATN[l.k]} +${l.v}% ${tb(l.t)}</label>`).join('')}
+ <p class="small" style="margin:10px 0 4px">바꿀 옵션</p><div class="sigc">${ECHO[it.eg].pool.filter(k=>!it.inj.some(l=>l.k===k)).map(k=>`<button data-act="erdo" data-arg="${k}"><b>${STATN[k]}</b><span class="small mut">최대 ${lcap(k,it.lv)}%</span></button>`).join('')}</div>`:'<p class="mut">접미사가 있는 장착 장비가 없다.</p>'}
+ <div class="acts"><button class="btn" data-act="close">닫기</button></div>`)}
+function erefDo(k){const c=ecS(),it=findItem(ERF&&ERF.id);if(!it||c.shard<3)return;const l=it.inj[ERF.li];if(!l||!ECHO[it.eg].pool.includes(k)||it.inj.some(x=>x.k===k))return;undoPoint('각인 재련 전');it.inj[ERF.li]=mkLine(k,it.lv,l.t);c.shard-=3;stC={};save();renderAll();toast(`${STATN[l.k]} → ${STATN[k]} +${it.inj[ERF.li].v}%`);erefModal()}
 /* ══════════ 지난날의 그림자 (Lv.70~) ══════════
    그림자는 시간이 지날수록 보따리(경험치 · 재료)와 힘이 함께 커진다. 언제 붙잡을지는 방랑자가 고른다.
    이기면 보따리 전부 + 힘에 따른 추가 보상, 지면 절반. 오프라인 자동 붙잡기는 정한 승률 아래로 떨어질 때 한 번 붙잡는다. */
@@ -2092,8 +2171,8 @@ function shS(){if(!S.sh)S.sh={t0:Date.now(),cry:0,box:{wk:'',n:0},auto:0,w:0,l:0
 const shOn=()=>SHADOW()&&S.lv>=SH_LV;
 const shMin=(t)=>{const s=shS();return Math.max(0,Math.min(shMax(),((t||Date.now())-s.t0)/60000))};
 const shR=e=>S.lv>=100?.8+.7*Math.pow(e/360,.7):.8+.5*Math.pow(e/120,.7);
-const shP=r=>1/(1+Math.exp((r-1.06)/.13));
-const shBagMin=e=>S.lv>=100?e*(.28+.09*e/120):e*(.28+.09*e/60);
+const shP=r=>1/(1+Math.exp((r-.002*rkShd()-1.06)/.13));
+const shBagMin=e=>(S.lv>=100?e*(.28+.09*e/120):e*(.28+.09*e/60))*(1+.01*rkShd());
 function shBag(e){const m=shBagMin(e),r=rates(S.zone);if(S.lv<100)return{exp:Math.round(r.xh/60*m)};
  return{gold:Math.round(r.gh/60*m),stone:Math.round(r.sh/60*m),shard:Math.round(r.ph/60*m*1.5),ess:Math.round(DR(S.zone).es*r.kh/60*m*1.5),ecl:Math.floor(e/90)}}
 const shBagTxt=b=>b.exp!=null?`경험치 ${fmt(b.exp)}`:[['gold','골드'],['stone','강화석'],['shard','영혼 파편'],['ess','잿빛 정수'],['ecl','일식 파편']].filter(([k])=>b[k]).map(([k,n])=>`${n} ${fmt(b[k])}`).join(' · ');
@@ -2181,6 +2260,8 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:32,d:'12월 25일 새벽 ⑧',L:['<b>강화</b> — 대장간에서 「성공하면 체력 762 → 820 (+58) · 전투력 +1,234」처럼 무엇이 얼마나 오르는지 미리 보이고, 성공하면 결과로도 알려 준다','<b>추천 노드</b>가 Lv.100 이후에도 남은 포인트를 끝까지 찍는다','Lv.100 이후 추천 노드는 <b>본업 기믹 노드(✦)</b>가 하나도 없으면 가장 가까운 것부터 찍는다 — 예: 화형 집행관이 폭딜 노드를 찍지 않던 문제']},
+ {v:31,s:1,d:'12월 25일 새벽 ⑦',L:['<b>잿불 계급</b> (Lv.100~) — 100 이후 얻는 경험치가 계급으로 쌓인다. 계급마다 포인트 1을 공격 · 생존 · 수확 · 그림자 네 갈래에 찍어 영구히 강해진다 (빌드 탭, 무료로 되돌리기 가능)','<b>메아리 전선</b> (B10F 토벌 · Lv.100~) — 매주 월요일 전선 보스 셋에 뒤틀림(면역 · 강철 껍질 · 광폭 등)이 붙는다. 손 조작 없이 빌드를 바꿔 파훼하고, 주마다 첫 처치에 메아리 조각 (던전 탭)','<b>각인 재련</b> — 메아리 조각 3개로 장착 장비의 접미사 한 줄을 같은 그룹 안에서 원하는 옵션으로 바꾼다']},
  {v:30,d:'12월 25일 새벽 ⑥',L:['<b>가방 검색</b> — 옵션 · 이름 · 고유효과 · 특수효과 · 각인으로 장비를 찾는다 (예: 「치명타 피해」, 「출혈」, 「각인」, 「전설」). 여러 단어는 모두 맞는 것만','<b>노드 코드</b> — 빌드 탭 노드의 「노드 코드」에서 지금 찍은 노드를 코드로 복사하고, 받은 코드를 불러와 그대로 찍을 수 있다 (같은 직업끼리)']},
  {v:29,d:'12월 25일 새벽 ⑤',L:['지난날의 그림자에 <b>그림</b>이 들어갔다 — 그림자 초상(힘 120% 이상이면 짙어진 모습), 보따리, 자동 붙잡기, 대결 배경']},
  {v:28,b:1,d:'12월 25일 새벽 ④',L:['<b>지난날의 그림자</b> (Lv.70~) — 메인 화면의 그림자가 시간이 지날수록 보따리(경험치 · 재료)와 힘을 함께 키운다. 언제 붙잡을지는 내가 고른다','이기면 보따리 전부 + 힘에 따른 추가 보상, 지면 절반','Lv.100 이후 힘 120% 이상(승률 25% 이하)을 이기면 그림자 결정 — 5개로 일식의 그림자 상자 (전설 확정, 부위 선택, 일주일 1번). 힘 140% 이상(승률 7% 이하)을 이기면 그 자리에서 상자','오프라인 자동 붙잡기 — 정한 승률 아래로 떨어질 때 자동으로 붙잡는다 · 최근 기록 10번 · 가방 재료 탭에서 결정 확인']},
@@ -2460,10 +2541,10 @@ function zcard(z,i,s){const e=zeff(i),open=zoneOpen(i),need=z.post?'Lv.100 · �
  ${open?`<span class="small ${s.power<z.rec*.7?'':'amb'}">${s.power<z.rec*.7?'위험 — ':''}효율 ${Math.round(e*100)}% · 시간당 ${fmt(rates(i).gh)} G · 경험치 ${fmt(rates(i).xh)}</span><button class="btn ${i===S.zone?'pri':''}" data-act="denter" data-arg="${i}">입장</button>`:`<span class="small mut">잠김 — ${need}</span>`}</div></div>`}
 const zoneOpen=i=>ZONES[i].post?S.lv>=100&&S.bossW>=BOSSI:i<=S.bossW;
 function dungeonList(){const s=stats(),post=S.lv>=100&&S.bossW>=BOSSI,b=S.bossW<BOSSI?ZONES[S.bossW]:null;return `<h2 style="font-size:24px;margin-bottom:4px">던전 — 하강의 길</h2><p class="small mut" style="margin:0 0 12px">전선을 따라 아래로 내려간다. 각 전선의 보스를 쓰러뜨리면 더 깊은 전선이 열린다. 수색은 한 번에 한 구역에서만 이어진다.</p>
-${b?`<button class="route rboss" data-act="denter" data-arg="${S.bossW}"><span class="rbp">${monSvg(b.boss.n)}</span><span class="rbt"><span class="small amb">다음 전선 보스</span><b>${b.boss.n}</b><span class="small mut">${b.f} ${b.n} · ${bossReady(S.bossW)?'지금 도전할 수 있다':'Lv.'+(b.lv[1]-2)+'부터 도전'}</span><span class="rbar"><i style="width:${S.bossW/BOSSI*100}%"></i></span><span class="small mut">하강 진행 ${S.bossW} / ${BOSSI}</span></span></button>`:''}
+${b?`<button class="route rboss" data-act="denter" data-arg="${S.bossW}"><span class="rbp">${monSvg(b.boss.n)}</span><span class="rbt"><span class="small amb">다음 전선 보스</span><b>${b.boss.n}</b><span class="small mut">${b.f} ${b.n} · ${bossReady(S.bossW)?'지금 쓰러뜨릴 수 있다':'전투력 '+fmt(bossP(S.bossW))+'이면 자동 토벌'}</span><span class="rbar"><i style="width:${S.bossW/BOSSI*100}%"></i></span><span class="small mut">하강 진행 ${S.bossW} / ${BOSSI}</span></span></button>`:''}
 <div class="zcards">${ZONES.map((z,i)=>z.post?'':zcard(z,i,s)).join('')}</div>
 <h2 style="font-size:22px;margin:22px 0 4px">문턱 너머 <span class="small mut">Lv.100</span></h2><p class="small mut" style="margin:0 0 12px">서약자가 쓰러진 뒤에 열리는 길. 100제 장비와 강화 재료를 모아 레이드에 대비한다.</p>
-<div class="zcards">${ZONES.map((z,i)=>z.post?zcard(z,i,s):'').join('')}${mdCard(s,post)}</div>
+<div class="zcards">${ZONES.map((z,i)=>z.post?zcard(z,i,s):'').join('')}${mdCard(s,post)}${echoH()}</div>
 <section class="panel box" style="margin-top:16px"><h2>심연 하강</h2><p class="small mut" style="margin:0 0 8px">끝없이 이어지는 심연의 계단. 10층마다 수문장이 기다린다. 매주 월요일 순위에 따라 보상이 우편으로 온다.</p>
 <div class="kv" style="margin-bottom:10px"><span class="mut">다음 층</span><span class="amb">${S.abyss}층${S.abyss%10===0?' — 수문장':''}</span><span class="mut">위협도</span><span>${fmt(abyssMon(S.abyss))} (내 전투력 ${fmt(s.power)})</span><span class="mut">최고 기록</span><span>${S.best}층 · 이번 주 ${S.abW.best}층</span></div>
 <button class="btn pri" data-act="abyss" ${abyssCd?'disabled':''}>${S.abyss}층으로 내려간다</button><div class="log" id="alog" style="margin-top:10px;max-height:200px"></div>${abRankH()}</section>`}
@@ -2537,7 +2618,7 @@ function forgeH(it){const c=ecost(it),r=RAR[it.grade],ce=injCost(it,false),ch=in
  const pd=pend&&pend.id===it.id?pend:null;
  return `<div class="fgrid"><div class="ftip">${itemTip(it)}</div><div class="fcol">
 <div class="fcard"><div class="fhd"><b>강화</b><span class="l-enh">${it.plus>=20?'최대 단계':`+${it.plus} → +${it.plus+1}`}</span></div>
-${it.plus>=20?'<p class="mut small" style="margin:0">더 이상 불꽃이 닿지 않는다.</p>':`<div class="frate"><b>${(it.emb||0)>=100?100:erateT(it.plus)}%</b><span>${it.plus<10?'+10까지는 항상 성공':'실패해도 단계 유지 · 파괴 없음'}<br>다음 단계 기본 수치 +${ENHP(it.plus+1)}%</span></div>${it.plus>=10?((it.emb||0)>=100?'<p class="embf">불씨 게이지가 가득 찼다 — 다음 강화는 반드시 성공한다</p>':`<div class="emb"><span class="small mut">불씨 게이지</span><div class="bar"><i style="width:${it.emb||0}%"></i></div><span class="small">${Math.round(it.emb||0)}%</span></div>`):''}
+${it.plus>=20?'<p class="mut small" style="margin:0">더 이상 불꽃이 닿지 않는다.</p>':`<div class="frate"><b>${(it.emb||0)>=100?100:erateT(it.plus)}%</b><span>${it.plus<10?'+10까지는 항상 성공':'실패해도 단계 유지 · 파괴 없음'}<br>다음 단계 기본 수치 +${ENHP(it.plus+1)}%</span></div><p class="small" style="margin:6px 0 0">성공하면 — ${enhTxt(enhPrev(it))}</p>${it.plus>=10?((it.emb||0)>=100?'<p class="embf">불씨 게이지가 가득 찼다 — 다음 강화는 반드시 성공한다</p>':`<div class="emb"><span class="small mut">불씨 게이지</span><div class="bar"><i style="width:${it.emb||0}%"></i></div><span class="small">${Math.round(it.emb||0)}%</span></div>`):''}
 <div class="fcost"><span>골드 ${have(c.gold,S.gold,'gold')}</span><span>강화석 ${have(c.stone,S.stone,'stone')}</span>${c.shard?`<span>영혼 파편 ${have(c.shard,S.shard,'shard')}</span>`:''}</div>
 <button class="btn pri fbtn" data-act="enh">강화한다</button>`}
 ${src.length?`<div class="inh"><p class="fnote" style="margin:10px 0 6px">강화 계승 — 같은 부위 장비의 강화 단계를 이 장비로 옮긴다. 잿불 부적 1 · ${fmt(inhCost(it))} G (보유 부적 ${S.charm})</p>${src.map(x=>`<div class="injrow"><span>${nm(x)}</span><button class="btn sm" data-act="inh" data-arg="${x.id}" ${S.charm<1?'disabled':''}>+${x.plus} 옮겨 오기</button></div>`).join('')}</div>`:''}</div>
@@ -2547,11 +2628,13 @@ ${it.inj.map((l,i)=>pd&&pd.i===i?`<div class="pend"><div class="trow l-inj"><spa
 <div class="fcard"><div class="fhd"><b>최고 단계 올리기</b><span>${rainbow('Ⅴ')}</span></div>
 ${it.grade>=3?`<p class="fnote">검은 태양의 심장 1 · ${fmt(uqGold(it))} G — 접미사 한 줄을 Ⅴ단계로 올린다. 보유 심장 ${S.heart}</p>${it.inj.map((l,i)=>l.t<4?`<div class="injrow"><span class="l-inj">${STATN[l.k]} ${tb(l.t)}</span><button class="btn sm" data-act="hv" data-arg="${i}" ${S.heart<1?'disabled':''}>Ⅴ로 올리기</button><span></span></div>`:'').join('')||'<p class="fnote" style="margin:0">모든 접미사가 이미 Ⅴ단계다.</p>'}`:'<p class="fnote" style="margin:0">영웅 이상 장비만 최고 단계로 올릴 수 있다.</p>'}</div>
 <p id="fres" class="fres"></p></div></div>`}
+function enhPrev(it){if(!it||it.plus>=20)return null;const st=SLOT[it.slot].st,a=mainv(it),eq=isEq(it);stC={k:'',v:null};const p0=stats().power;it.plus++;const b=mainv(it);stC={k:'',v:null};const p1=stats().power;it.plus--;stC={k:'',v:null};return{n:STATN[st]||st,a,b,dp:eq?p1-p0:null}}
+const enhTxt=x=>x?`${x.n} ${fmt(x.a)} → <b class="amb">${fmt(x.b)}</b> (+${fmt(x.b-x.a)})${x.dp!=null?` · 전투력 <b class="amb">+${fmt(x.dp)}</b>`:' · 장착하면 전투력에 반영'}`:'';
 function enhance(){const it=findItem(sel);if(!it||it.plus>=20||!gate('forge'))return;const c=ecost(it);if(S.gold<c.gold||S.stone<c.stone||S.shard<c.shard){toast('재화가 부족하다.');return}
- S.gold-=c.gold;S.stone-=c.stone;S.shard-=c.shard;S.daily.enh++;const r=erateT(it.plus),pity=(it.emb||0)>=100;let res;
- if(pity||Math.random()*100<r){it.plus++;it.emb=0;SFX.play('enhOk');res=`강화 성공. ${iname(it)}${pity?' — 불씨 게이지가 타올랐다':''}`;if(it.plus>=15)sys(`대장간의 불꽃이 치솟는다. ${S.name}님의 「${iname(it)}」.`)}
+ const pv=enhPrev(it);S.gold-=c.gold;S.stone-=c.stone;S.shard-=c.shard;S.daily.enh++;const r=erateT(it.plus),pity=(it.emb||0)>=100;let res;
+ if(pity||Math.random()*100<r){it.plus++;it.emb=0;SFX.play('enhOk');res=`강화 성공 +${it.plus}. ${iname(it)}${pity?' — 불씨 게이지가 타올랐다':''}<br>${enhTxt(pv)}`;if(it.plus>=15)sys(`대장간의 불꽃이 치솟는다. ${S.name}님의 「${iname(it)}」.`)}
  else{SFX.play('enhFail');const q=r/100;it.emb=Math.min(100,(it.emb||0)+Math.max(5,100*q/(2-q)));res=`강화 실패. 단계는 그대로다. 불씨 게이지 ${Math.round(it.emb)}%`}
- save();renderHeader();render();$('#fres').textContent=res}
+ save();renderHeader();render();$('#fres').innerHTML=res}
 function inherit(a){const it=findItem(sel),x=findItem(a);if(!it||!x||x.slot!==it.slot||x.plus<=it.plus)return;const g=inhCost(it);if(S.charm<1||S.gold<g){toast('잿불 부적이나 골드가 부족하다.');return}
  S.charm--;S.gold-=g;it.plus=x.plus;x.plus=0;save();renderHeader();render();$('#fres').textContent=`강화 +${it.plus}을(를) 계승했다.`}
 function inject(a){const it=findItem(sel);if(!it||!gate('inject')||pend)return;const [i,h]=a.split(':').map(Number),hq=!!h,c=injCost(it,hq);if(!it.inj[i])return;
@@ -3068,7 +3151,7 @@ btab:a=>{btab=a;render()},matop:a=>{matOpen=matOpen===a?null:a;render()},bfil:a=
 pilall:()=>{pilOpen=!pilOpen;const b=$('#pilbox');if(b)b.innerHTML=pilH()},
  more:()=>moreSheet(), moret:a=>{closeM();go(a)},
  fxmode:a=>{S.fxMode=a;save();settings('base')},
- fbopen:()=>fbModal(), sigopen:()=>sigModal(), ncode:()=>ncodeModal(), ncopy:()=>{const t=$('#ncout');if(t)copyAny(t.value)}, nload:()=>ncodeLoad(), shcatch:()=>shCatch(), shboxo:()=>shBoxOpen(), shbox:a=>shBoxPick(a), cinego:a=>cineGo(a), sigpick:a=>sigPick(a), awkshow:()=>awkShow(), fbsend:()=>fbSend(), rptopen:()=>rptOpen(), rptf:a=>{RPTF=a;rptDraw()}, rptdone:a=>rptDone(a), rptdel:a=>rptDel(a), rptcode:a=>{const x=RPT.find(r=>r.id===a);if(x)copyAny(x.code)}, fbkind:a=>{fbKind=a;const t=$('#fbt');if(t)S.fbDraft=t.value;fbModal()}, fbcopy:async()=>copyAny(await fbText()), fbshare:async()=>{const t=await fbText();try{await navigator.share({title:'잿더미의 서약 의견',text:t})}catch(e){}}, sndtest:()=>SFX.test(),
+ fbopen:()=>fbModal(), sigopen:()=>sigModal(), rkup:a=>rkUp(a), rkreset:()=>rkReset(), echo:a=>echoFight(a), erefine:()=>{ERF=null;erefModal()}, erfit:a=>{ERF={id:+a||a,li:0};erefModal()}, erdo:a=>erefDo(a), ncode:()=>ncodeModal(), ncopy:()=>{const t=$('#ncout');if(t)copyAny(t.value)}, nload:()=>ncodeLoad(), shcatch:()=>shCatch(), shboxo:()=>shBoxOpen(), shbox:a=>shBoxPick(a), cinego:a=>cineGo(a), sigpick:a=>sigPick(a), awkshow:()=>awkShow(), fbsend:()=>fbSend(), rptopen:()=>rptOpen(), rptf:a=>{RPTF=a;rptDraw()}, rptdone:a=>rptDone(a), rptdel:a=>rptDel(a), rptcode:a=>{const x=RPT.find(r=>r.id===a);if(x)copyAny(x.code)}, fbkind:a=>{fbKind=a;const t=$('#fbt');if(t)S.fbDraft=t.value;fbModal()}, fbcopy:async()=>copyAny(await fbText()), fbshare:async()=>{const t=await fbText();try{await navigator.share({title:'잿더미의 서약 의견',text:t})}catch(e){}}, sndtest:()=>SFX.test(),
  skauto:()=>{const p0=stats().power;autoSkills();S.skAuto=true;save();renderAll();const d=stats().power-p0;toast(d>0?`추천 스킬로 맞췄다 — 전투력 +${fmt(d)}`:'이미 가장 강한 조합이다 — 앞으로도 자동으로 맞춘다')},
  trpick:a=>{const [i,id]=a.split(':');S.skAuto=false;S.build.traits[+i]=id||null;save();closeM();renderAll()},
  node:a=>{if(!ND[a])return;if(NF.on){if(selNode===a&&!S.build.nodes.includes(a)&&nodeAvail(a)&&ptsInfo().left>=ND[a].c){A.nbuy(a);selNode=a;nfRefresh();return}selNode=a;nfRefresh();return}const m=document.querySelector('.nmap'),sl=m?m.scrollLeft:0,st=m?m.scrollTop:0;selNode=a;render();const m2=document.querySelector('.nmap');if(m2){m2.scrollLeft=sl;m2.scrollTop=st}}, nzoom:a=>{a=+a;if(!a){selNode=ROOT();nZoom=Math.max(nZoom,1.6)}else nZoom=Math.max(1,Math.min(3,nZoom+(a>0?.6:-.6)));nScrollReq=true;render()},
@@ -3158,7 +3241,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cfm.on'))cfmClo
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&A[b.dataset.act]){e.preventDefault();const k=b.dataset.act;if(CFM[k]&&!SKIPC.has(k)&&cfmShow(k,b.dataset.arg,b))return;A[k](b.dataset.arg,b)}else if(e.target.id==='mb')closeM()});
  document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.snd;if(k==='vol'||k==='bvol'){if(!S.snd)S.snd={on:true,vol:.5};S.snd[k]=+e.target.value/100;if(k==='bvol')SFX.bgm()}});
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#view>h2');if(h&&h.nextElementSibling&&h.nextElementSibling.matches('p.small.mut'))document.body.classList.toggle('leads')});
-document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.shauto){shS().auto=+e.target.value;save();toast(+e.target.value?`오프라인에서 승률 ${e.target.value}% 아래로 떨어지면 자동으로 붙잡는다`:'오프라인 자동 붙잡기를 껐다');return}if(e.target.dataset&&e.target.dataset.snd){if(!S.snd)S.snd={on:true,vol:.5};const k=e.target.dataset.snd;if(k==='on')S.snd.on=e.target.checked;else if(k==='bgm')S.snd.bgm=e.target.checked;else if(k==='bvol')S.snd.bvol=+e.target.value/100;else S.snd.vol=+e.target.value/100;save();SFX.bgm();return}if(e.target.dataset&&e.target.dataset.rtac){if(!S.rtac)S.rtac={};S.rtac[e.target.dataset.rtac]=e.target.value;save();render();return}if(e.target.dataset&&e.target.dataset.pix){S.pix=e.target.checked;save();if(tab==='dungeon')render();return}if(e.target.dataset&&e.target.dataset.tst){const k=e.target.dataset.tst,v=+e.target.value;if(!S.tst)S.tst={...TST0};S.tst[k]=k==='raid'?!!v:v;save();renderHeader();settings('tst');return}if(e.target.dataset&&e.target.dataset.bulk){S.bulk[e.target.dataset.bulk]=e.target.checked;save();render();return}if(e.target.dataset&&e.target.dataset.asv){asvS()[e.target.dataset.asv]=e.target.checked;save();render();return}if(e.target.dataset&&e.target.dataset.rauto){S.rauto[e.target.dataset.rauto]=e.target.checked;save();return}if(e.target.id==='bsort'){bsort=e.target.value;render();return}if(e.target.id==='sitem'){const it=S.inv.find(i=>i.id===e.target.value);if(it){const [lo,hi]=prange(it),sp=$('#sprice');sp.min=lo;sp.max=hi;sp.value=r10(value(it));$('#shint').textContent=shintT(it)}}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.erl!=null){if(ERF)ERF.li=+e.target.dataset.erl;erefModal();return}if(e.target.dataset&&e.target.dataset.shauto){shS().auto=+e.target.value;save();toast(+e.target.value?`오프라인에서 승률 ${e.target.value}% 아래로 떨어지면 자동으로 붙잡는다`:'오프라인 자동 붙잡기를 껐다');return}if(e.target.dataset&&e.target.dataset.snd){if(!S.snd)S.snd={on:true,vol:.5};const k=e.target.dataset.snd;if(k==='on')S.snd.on=e.target.checked;else if(k==='bgm')S.snd.bgm=e.target.checked;else if(k==='bvol')S.snd.bvol=+e.target.value/100;else S.snd.vol=+e.target.value/100;save();SFX.bgm();return}if(e.target.dataset&&e.target.dataset.rtac){if(!S.rtac)S.rtac={};S.rtac[e.target.dataset.rtac]=e.target.value;save();render();return}if(e.target.dataset&&e.target.dataset.pix){S.pix=e.target.checked;save();if(tab==='dungeon')render();return}if(e.target.dataset&&e.target.dataset.tst){const k=e.target.dataset.tst,v=+e.target.value;if(!S.tst)S.tst={...TST0};S.tst[k]=k==='raid'?!!v:v;save();renderHeader();settings('tst');return}if(e.target.dataset&&e.target.dataset.bulk){S.bulk[e.target.dataset.bulk]=e.target.checked;save();render();return}if(e.target.dataset&&e.target.dataset.asv){asvS()[e.target.dataset.asv]=e.target.checked;save();render();return}if(e.target.dataset&&e.target.dataset.rauto){S.rauto[e.target.dataset.rauto]=e.target.checked;save();return}if(e.target.id==='bsort'){bsort=e.target.value;render();return}if(e.target.id==='sitem'){const it=S.inv.find(i=>i.id===e.target.value);if(it){const [lo,hi]=prange(it),sp=$('#sprice');sp.min=lo;sp.max=hi;sp.value=r10(value(it));$('#shint').textContent=shintT(it)}}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
  $('#cform').addEventListener('submit',e=>{e.preventDefault();const v=$('#cin').value.trim();if(!v)return;const ch=cf==='all'?'all':cf;addChat(ch,S.name,v);$('#cin').value='';
   if(Math.random()<.45)setTimeout(()=>addChat(ch,pick(NAMES),pick(REPLY)),1200+Math.random()*1800)});

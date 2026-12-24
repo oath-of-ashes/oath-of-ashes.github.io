@@ -2081,6 +2081,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:18,d:'12월 24일 밤 ⑯',L:['던전에서 <b>시간당 골드 옆에 시간당 경험치</b>도 함께 보인다']},
  {v:17,d:'12월 24일 밤 ⑮',L:['휴대폰 화면 상단에 <b>확률 · 등급 정보</b>와 <b>업적 · 칭호</b> 버튼이 보이게 했다']},
  {v:16,s:1,d:'12월 24일 밤 ⑭',L:['<b>각성 · 성흔 밸런스 조정</b> — 직업마다 오르는 폭을 비슷하게 맞췄다 (각성 약 +18%, 성흔 약 +45%)','각성: 궁극형 계수 +10% · 모든 피해 +30% · 최종 피해 ×1.18','성흔: 파멸 · 질풍 ×1.4, 잿불 ×1.36 (궁극형 특화), 불굴 ×1.25 (생존 특화)','100 이후 레이드 · 재료 던전 요구 전투력 보정을 ×1.8 → ×1.7로 맞췄다']},
  {v:15,s:1,d:'12월 24일 밤 ⑬',L:['각성 연출을 다듬었다 — 검은 화면 위로 문구가 천천히 떠오른다']},
@@ -2340,11 +2341,11 @@ function rtH(id,i,s){const ef=rtElem(id,i),rr=rtReq(id,i,s),T=RTR[id][i];return 
 function traitChips(i){const T=ZTR[i]||ZTR[0],w=elemShare();const c=[];for(const t in T.res)c.push(`<span class="trc res${w[t]>.15?' hit':''}">${TAGN[t]} 저항 ${T.res[t]}%</span>`);for(const t in T.weak)c.push(`<span class="trc weak${w[t]>.15?' hit':''}">${TAGN[t]} 약점 +${T.weak[t]}%</span>`);return `<span class="trcs">${c.join('')}</span>`}
 
 const zeff=i=>Math.max(.15,Math.min(1.6,effPow(i,false)/ZONES[i].rec));
-function rates(i){const s=stats(),z=ZONES[i],kh=1200*zeff(i);return{kh,gh:kh*z.gold*(1+s.gold/100),sh:kh*DR(i).st,ph:kh*DR(i).sh,ih:kh*.01*(1+s.drop/100)}}
+function rates(i){const s=stats(),z=ZONES[i],kh=1200*zeff(i);return{kh,xh:kh*z.exp*TX('exp')*(S.lv<60?1.5:1),gh:kh*z.gold*(1+s.gold/100),sh:kh*DR(i).st,ph:kh*DR(i).sh,ih:kh*.01*(1+s.drop/100)}}
 V.dungeon=()=>dview===null?dungeonList():dungeonRoom(dview);
 function zcard(z,i,s){const e=zeff(i),open=zoneOpen(i),need=z.post?'Lv.100 · 검은 해의 문턱 토벌 후':`${ZONES[i-1]?ZONES[i-1].boss.n+' 토벌 후':''}`;
  return `<div class="panel zcard zt${i} ${i===S.zone?'on':''}${open?'':' lk'}"><div class="zb">${zbg(i)}${i===S.zone?'<span class="tag">수색 중</span>':''}${z.boss&&i<S.bossW?'<span class="tag done">토벌 완료</span>':''}</div><div class="zi"><span class="f">${z.f} · ${z.post?'Lv.100':'Lv.'+z.lv[0]+'~'+z.lv[1]} · 권장 ${fmt(z.rec)}</span><h3>${z.n}</h3><span class="small mut zd">${z.d}</span>
- ${open?`<span class="small ${s.power<z.rec*.7?'':'amb'}">${s.power<z.rec*.7?'위험 — ':''}효율 ${Math.round(e*100)}% · 시간당 ${fmt(rates(i).gh)} G</span><button class="btn ${i===S.zone?'pri':''}" data-act="denter" data-arg="${i}">입장</button>`:`<span class="small mut">잠김 — ${need}</span>`}</div></div>`}
+ ${open?`<span class="small ${s.power<z.rec*.7?'':'amb'}">${s.power<z.rec*.7?'위험 — ':''}효율 ${Math.round(e*100)}% · 시간당 ${fmt(rates(i).gh)} G · 경험치 ${fmt(rates(i).xh)}</span><button class="btn ${i===S.zone?'pri':''}" data-act="denter" data-arg="${i}">입장</button>`:`<span class="small mut">잠김 — ${need}</span>`}</div></div>`}
 const zoneOpen=i=>ZONES[i].post?S.lv>=100&&S.bossW>=BOSSI:i<=S.bossW;
 function dungeonList(){const s=stats(),post=S.lv>=100&&S.bossW>=BOSSI,b=S.bossW<BOSSI?ZONES[S.bossW]:null;return `<h2 style="font-size:24px;margin-bottom:4px">던전 — 하강의 길</h2><p class="small mut" style="margin:0 0 12px">전선을 따라 아래로 내려간다. 각 전선의 보스를 쓰러뜨리면 더 깊은 전선이 열린다. 수색은 한 번에 한 구역에서만 이어진다.</p>
 ${b?`<button class="route rboss" data-act="denter" data-arg="${S.bossW}"><span class="rbp">${monSvg(b.boss.n)}</span><span class="rbt"><span class="small amb">다음 전선 보스</span><b>${b.boss.n}</b><span class="small mut">${b.f} ${b.n} · ${bossReady(S.bossW)?'지금 도전할 수 있다':'Lv.'+(b.lv[1]-2)+'부터 도전'}</span><span class="rbar"><i style="width:${S.bossW/BOSSI*100}%"></i></span><span class="small mut">하강 진행 ${S.bossW} / ${BOSSI}</span></span></button>`:''}
@@ -2383,7 +2384,7 @@ ${bossPanel(i)}
 
 <details class="panel box dqdet"><summary>상세 정보 <span class="small mut">이번 입장 · 출몰 마물 · 전리품 확률</span></summary>
  <h3>${act?'이번 입장 동안':'시간당 예상'}</h3><div id="dsess">${sessH(i)}</div>
- <p class="small mut" style="margin:8px 0 0">시간당 예상 — 처치 ${fmt(r.kh)} · ${fmt(r.gh)} G · 강화석 ${fmt(r.sh)} · 영혼 파편 ${fmt(r.ph)} · 장비 ${r.ih.toFixed(1)}점</p>
+ <p class="small mut" style="margin:8px 0 0">시간당 예상 — 처치 ${fmt(r.kh)} · ${fmt(r.gh)} G · 경험치 ${fmt(r.xh)} · 강화석 ${fmt(r.sh)} · 영혼 파편 ${fmt(r.ph)} · 장비 ${r.ih.toFixed(1)}점</p>
  <h3>출몰 마물</h3><div class="dqm">${z.mon.map(n=>`<button class="mrow zt${i}" data-act="mondex" data-arg="${n}"><div class="spr">${monSvg(n)}</div><div><b>${n}</b><div class="small mut">${MONS[n].d}</div></div></button>`).join('')}</div>
  <h3>전리품</h3><p class="small" style="margin:0 0 4px">장비 Lv.${ZLV[i][0]}~${ZLV[i][1]} · ${SLOTS.length}부위 중 무작위</p>
  <p class="small mut" style="margin:0 0 8px">처치당 — 강화석 ${(DR(i).st*100).toFixed(1)}% · 영혼 파편 ${(DR(i).sh*100).toFixed(1)}% · 잿빛 정수 ${(DR(i).es*100).toFixed(1)}% · 장비 ${(1*(1+s.drop/100)).toFixed(1)}%</p>
@@ -2396,10 +2397,10 @@ function bhudH(i){const act=i===S.zone,z=ZONES[i],r=rates(i),d=dsess&&dsess.z===
  const cell=(k,v,sub,c)=>`<div class="bh${c?' '+c:''}"><span class="bk">${k}</span>${v}${sub?`<span>${sub}</span>`:''}</div>`;
  return cell('처치',`<b>${act&&d?fmt(d.kills):'—'}</b>`,act&&d?(d.streak>=3?`<em>연속 ${d.streak}</em> · 최고 ${d.best||0}`:`최고 연속 ${d.best||0}`):'입장 후 집계','')
   +cell(est?'분당 처치 (예상)':'분당 처치',`<b>${kpm.toFixed(1)}</b>`,`효율 ${Math.round(zeff(i)*100)}%`,zeff(i)<.7?'warn':'')
-  +cell('획득 골드',`<b class="amb">${act&&d?'+'+fmt(d.gold):'—'}</b>`,`시간당 약 ${fmt(r.gh)} G`)
+  +cell('획득 골드',`<b class="amb">${act&&d?'+'+fmt(d.gold):'—'}</b>`,`시간당 약 ${fmt(r.gh)} G · 경험치 ${fmt(r.xh)}`)
   +cell('전리품',`<b>${act&&d?d.items+'점':'—'}</b>`,act&&d?`강화석 +${fmt(d.stone)} · 파편 +${fmt(d.shard)}`:`시간당 약 ${r.ih.toFixed(1)}점`)
   +cell('다음 레벨',lvT,'')}
-function sessH(i){if(i!==S.zone){const r=rates(i);return `<dl class="kv"><dt>처치</dt><dd class="big2">${fmt(r.kh)}</dd><dt>골드</dt><dd>${fmt(r.gh)} G</dd><dt>장비</dt><dd>${r.ih.toFixed(1)}점</dd></dl>`}
+function sessH(i){if(i!==S.zone){const r=rates(i);return `<dl class="kv"><dt>처치</dt><dd class="big2">${fmt(r.kh)}</dd><dt>경험치</dt><dd>${fmt(r.xh)}</dd><dt>골드</dt><dd>${fmt(r.gh)} G</dd><dt>장비</dt><dd>${r.ih.toFixed(1)}점</dd></dl>`}
  const d=dsess&&dsess.z===i?dsess:{kills:0,gold:0,stone:0,shard:0,items:0,t0:Date.now()},m=Math.floor((Date.now()-d.t0)/60000);
  return `<dl class="kv"><dt>머문 시간</dt><dd>${m}분</dd><dt>처치</dt><dd class="big2">${fmt(d.kills)}</dd><dt>골드</dt><dd class="amb">+${fmt(d.gold)} G</dd><dt>강화석</dt><dd>+${d.stone}</dd><dt>영혼 파편</dt><dd>+${d.shard}</dd><dt>장비</dt><dd>${d.items}점</dd></dl>`}
 V.forge=()=>{const eqd=SLOTS.map(d=>S.eq[d.k]).filter(Boolean),all=eqd.concat(S.inv);if(!sel||!findItem(sel))sel=all[0]?.id;const it=sel&&findItem(sel);

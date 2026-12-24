@@ -38,6 +38,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#1
 .bar{height:8px;background:#0b0a09;border:1px solid var(--line);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#9a5d1f,var(--amb))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://chnhe11111.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -1346,7 +1347,7 @@ const TICON={dungeon:'dungeon',forge:'forge',raid:'raid'};const MORE=['market','
 function moreSheet(){const d=tabDots();modal(`<h2>더보기</h2><div class="msheet">${MORE.map(t=>{const n=TABS.find(x=>x[0]===t)[1],lk=TABGATE[t]&&!gate(TABGATE[t]);return `<button class="btn${tab===t?' pri':''}" data-act="${lk?'':'moret'}" data-arg="${t}" ${lk?'disabled':''}>${TICON[t]?img(TICON[t],'',''):''}<span>${n}</span>${lk?`<small>Lv.${GL[TABGATE[t]]}</small>`:''}${d[t]&&!lk?'<i class="nd"></i>':''}</button>`}).join('')}</div>`)}
 function qstat(i){return i==='dungeon'?`${ZONES[S.zone].f} 수색 중 · 출정 가능`:i==='forge'?`강화석 ${fmt(S.stone)}개 보유`:i==='raid'?raidHome():`의뢰 ${S.daily.claimed.length}/${QUESTS.length} 완료`}
 const artH=()=>LOADED.sanctuary?`<img class="art" src="${esc(LOADED.sanctuary)}" alt="잿빛 감시탑 성소 내부">`:SANCT;
-function go(t){if(BETA&&BETA_OFF.includes(t))t='home';if(t===tab&&t==='home'){window.scrollTo({top:0});}tab=t;if(t==='build')nScrollReq=true;if(S.tutSeen&&!S.tutSeen[t]){S.tutSeen[t]=true;save()}if(t==='market')S.sold=false;renderTabs(true);render();const v=$('#view');v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade');window.scrollTo({top:0,behavior:'auto'});try{document.scrollingElement.scrollTop=0}catch(e){}}
+function go(t){if(BETA&&BETA_OFF.includes(t))t='home';if(BETA&&t!==tab){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'tab/'+t,title:'탭 — '+t,event:true})}catch(e){}}if(t===tab&&t==='home'){window.scrollTo({top:0});}tab=t;if(t==='build')nScrollReq=true;if(S.tutSeen&&!S.tutSeen[t]){S.tutSeen[t]=true;save()}if(t==='market')S.sold=false;renderTabs(true);render();const v=$('#view');v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade');window.scrollTo({top:0,behavior:'auto'});try{document.scrollingElement.scrollTop=0}catch(e){}}
 const isMob=()=>matchMedia('(max-width:700px)').matches;let chatOpen=false;
 let CHATSEC=null;function placeChat(){const c=CHATSEC||(CHATSEC=document.querySelector('.chatsec'));if(!c)return;document.body.dataset.tab=tab;if(isMob()&&tab==='home'){const h=$('#view .hero');if(h&&c.parentNode!==h.parentNode)h.after(c);else if(!h&&c.parentNode!==$('#view'))$('#view').prepend(c);document.body.classList.remove('chatopen')}else if(c.parentNode!==document.body||c.nextElementSibling!==$('#chatfab')){document.body.insertBefore(c,$('#chatfab'))}document.body.classList.toggle('chatopen',chatOpen&&!(isMob()&&tab==='home'));const el=$('#clog');if(el)el.scrollTop=el.scrollHeight}
 addEventListener('resize',()=>{clearTimeout(window._pcT);window._pcT=setTimeout(placeChat,150)});

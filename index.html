@@ -1042,7 +1042,7 @@ let CBALL={"c_spire": 1.177, "c_ash": 0.895, "c_iron": 1.031, "p_iron": 1.214, "
 const cbal=()=>{const k=S.adv||S.cls,a=gearA();if(a<4.6){const u=Math.max(0,Math.min(1,(4.6-a)/1.6));return (CBAL[k]||1)*Math.pow(CBALL[k]||1,u)}return (CBAL[k]||1)*Math.pow(CBALX[k]||1,gearT())};
 /* 최고 장비(신화 +20 · 각성) 구간 추가 보정 — 장비 수준에 따라 CBAL에서 CBAL×CBALX로 서서히 옮겨 간다 */
 let CBALX={"w_ash": 1.077, "w_iron": 1.177, "w_spire": 0.898, "a_ash": 1.271, "a_iron": 1.286, "a_spire": 1.279, "r_ash": 1.825, "r_iron": 1.694, "r_spire": 1.717, "m_ash": 1.468, "m_iron": 1.293, "m_spire": 1.474, "p_ash": 1.128, "p_iron": 1.048, "p_spire": 1.129, "c_ash": 1.388, "c_iron": 1.291, "c_spire": 1.334};
-let CBAL={"warrior": 1.0, "archer": 1.305, "rogue": 1.204, "mage": 2.008, "paladin": 1.336, "cleric": 1.803, "w_ash": 0.916, "w_iron": 0.959, "w_spire": 1.161, "a_ash": 0.988, "a_iron": 1.013, "a_spire": 1.075, "r_ash": 1.03, "r_iron": 1.199, "r_spire": 1.114, "m_ash": 2.644, "m_iron": 3.144, "m_spire": 2.474, "p_ash": 1.076, "p_iron": 1.172, "p_spire": 1.083, "c_ash": 1.272, "c_iron": 1.142, "c_spire": 1.078};
+let CBAL={"warrior": 0.937, "archer": 0.886, "rogue": 1.026, "mage": 2.008, "paladin": 1.294, "cleric": 1.174, "w_ash": 0.916, "w_iron": 0.959, "w_spire": 1.161, "a_ash": 0.988, "a_iron": 1.013, "a_spire": 1.075, "r_ash": 1.03, "r_iron": 1.199, "r_spire": 1.114, "m_ash": 2.644, "m_iron": 3.144, "m_spire": 2.474, "p_ash": 1.076, "p_iron": 1.172, "p_spire": 1.083, "c_ash": 1.272, "c_iron": 1.142, "c_spire": 1.078};
 let stC={k:'',v:null};
 /* 추천 스킬(빈 칸 없이 채운 빌드)을 기준으로 전투력 눈금을 맞춘다 — 예전 수치는 두 번째 칸이 빈 기본 스킬 기준이었다 */
 const PKL=lv=>lv<=40?.51:Math.min(.63,.51+(lv-40)/60*.12);
@@ -2261,6 +2261,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:35,d:'12월 25일 새벽 ⑪',L:['<b>전직하면 전투력이 떨어지던 문제</b> — 궁수 · 성직자(그리고 전사 · 도적 일부)는 전직 전 기본 직업 보정이 너무 높아 전직하면 오히려 약해졌다. 기본 직업 보정을 낮춰 이제 전직하면 평균 +8% 이상 오른다 (전직 후 전투력은 그대로)']},
  {v:34,d:'12월 25일 새벽 ⑩',L:['Lv.100 이후 <b>「추천 노드 찍기」가 눌리지 않던 문제</b>를 고쳤다','휴대폰 노드 창에서 <b>노드가 잘 안 눌리던 문제</b> — 손가락이 살짝 움직여도 탭으로 인식하고, 손가락에서 가장 가까운 노드를 넉넉한 범위 안에서 고른다']},
  {v:33,d:'12월 25일 새벽 ⑨',L:['휴대폰 레이드 화면에서 <b>공략대와 보스가 겹치던 문제</b> — 공략대와 보스를 조금 줄여 서로 떨어지게 했다']},
  {v:32,d:'12월 25일 새벽 ⑧',L:['<b>강화</b> — 대장간에서 「성공하면 체력 762 → 820 (+58) · 전투력 +1,234」처럼 무엇이 얼마나 오르는지 미리 보이고, 성공하면 결과로도 알려 준다','<b>추천 노드</b>가 Lv.100 이후에도 남은 포인트를 끝까지 찍는다','Lv.100 이후 추천 노드는 <b>본업 기믹 노드(✦)</b>가 하나도 없으면 가장 가까운 것부터 찍는다 — 예: 화형 집행관이 폭딜 노드를 찍지 않던 문제']},

@@ -2099,6 +2099,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:24,d:'12월 24일 밤 ㉒',L:['<b>전선 보스 자동 토벌</b> — 어느 층에서 사냥 중이든 전투력이 보스를 넘으면 바로 쓰러뜨리고 다음 층으로 내려간다','오프라인 중에도 10분마다 확인해 늦지 않게 토벌한다']},
  {v:23,d:'12월 24일 밤 ㉑',L:['<b>노드 창 개선</b> — PC 빌드 탭의 노드 지도를 마우스로 끌어서 옮길 수 있다','<b>길 찍기</b> 중 화면 가장자리로 끌면 지도가 따라 움직여, 화면 밖 노드까지 이어서 찍을 수 있다','휴대폰 노드 창 — 처음 더 넓게 보이고, 검색은 🔍 버튼으로 접고 펼친다, 아래 설명 칸을 줄였다']},
  {v:22,d:'12월 24일 밤 ⑳',L:['노드 트리에서 <b>내 본업과 다른 역할의 노드</b>를 찍어 두면 그 칸이 은은하게 붉게 빛난다 (고유 패시브가 꺼져 있고 기본 능력치만 적용되는 노드)','그 노드를 누르면 경고와 함께 바로 회수할 수 있는 버튼이 나온다']},
  {v:21,d:'12월 24일 밤 ⑲',L:['<b>Lv.100까지 약 2시간</b> — Lv.100 전까지 얻는 경험치 2.6배 (기존 Lv.60 전 1.5배를 대신한다)','B8F~B10F 전선 보스 · 권장 전투력을 낮췄다 (B8F 12,400 → 8,800 · B9F 15,800 → 12,500 · B10F 20,900 → 17,000)','오늘의 목표가 레벨 대신 <b>보스 전투력</b>으로 안내한다']},
@@ -2184,10 +2185,10 @@ const bossP=i=>ZONES[i].bp||Math.round(ZONES[i].rec*1.45);
 const bossReady=i=>i<BOSSI&&i===S.bossW&&effPow(i,true)>=bossP(i);
 function bossWin(i){const z=ZONES[i];const ex=Math.round(need(S.lv)*.6),g=Math.round(z.gold*400*TX('res')),it=mkItem(z.lv[1],3);S.gold+=g;addItem(it,'전선 보급대','보스 토벌 전리품');gainRep(30);const lv0=S.lv;S.bossW=i+1;addExp(ex,true);
  if(i+1<BOSSI||S.lv>=100){S.zone=i+1;S.since=Date.now()}if(S.bossW>=BOSSI&&S.lv>=100&&!S.t100)S.t100=Date.now();return{ex,g,it,lv0}}
-function autoBoss(){const bi=S.bossW;if(!(bi<BOSSI&&S.zone===bi&&bossReady(bi)))return;if(effPow(bi,true)<bossP(bi))return;const z=ZONES[bi],b=z.boss;
+function autoBoss(){const bi=S.bossW;if(!(bi<BOSSI&&bossReady(bi)))return;if(effPow(bi,true)<bossP(bi))return;const z=ZONES[bi],b=z.boss;
  const w=bossWin(bi);S.daily.raid++;SFX.play('win');sys(`${S.name}님이 ${z.f} ${z.n}의 ${jo(b.n,'을','를')} 쓰러뜨렸다.`);addChat('sys','',b.win);
  const nx=ZONES[bi+1];toast(`전선 보스 「${b.n}」 자동 토벌!${S.zone===bi+1&&nx?` → ${nx.f} ${nx.n}`:''}`);
- if(S.zone===bi+1&&tab==='dungeon'&&dview===bi){dview=bi+1;dsess={z:bi+1,t0:Date.now(),kills:0,gold:0,stone:0,shard:0,items:0};bclear()}
+ if(S.zone===bi+1&&tab==='dungeon'&&dview!=null){dview=bi+1;dsess={z:bi+1,t0:Date.now(),kills:0,gold:0,stone:0,shard:0,items:0};bclear()}
  gateUp(w.lv0,S.lv,true);save();renderAll()}
 function bossFight(i){i=+i;if(!bossReady(i))return;const z=ZONES[i],b=z.boss,s=stats(),bp=bossP(i),win=effPow(i,true)>=bp;S.daily.raid++;setTimeout(()=>SFX.play(win?'win':'lose'),150);
  if(!win){modal(`<div class="story zt${i}"><div class="sbos">${monSvg(b.n)}</div><span class="small amb">${z.f} ${z.n} · 전선 보스</span><h2>${b.n}</h2><p class="lore">${b.d}</p><p class="bad" style="margin:10px 0 4px">패퇴했다. ${jo(b.n,'은','는')} 아직 쓰러지지 않는다.</p><p class="small mut" style="margin:0">보스 전투력 ${fmt(bp)} · 내 전투력 ${fmt(s.power)}. 장비를 갈아입거나 강화한 뒤 다시 도전하십시오. 이곳에서 사냥을 계속하면 더 좋은 장비가 나온다.</p><div class="acts"><button class="btn pri" data-act="close">물러난다</button></div></div>`);save();return}
@@ -2583,11 +2584,11 @@ const catchUp=()=>{if(!GAMEON||document.hidden)return;if(Date.now()-S.last>=60e3
 document.addEventListener('visibilitychange',catchUp);window.addEventListener('pageshow',catchUp);window.addEventListener('focus',catchUp);
 function offline(){const now=Date.now(),el=Math.min(now-S.last,TX('off')*3600e3);S.last=now;if(el<60e3)return;
  const z0=ZONES[S.zone],lvo=S.lv,T={kills:0,gold:0,st:0,sh:0,es:0,ni:0},got=[],bosses=[];let salv=0,mailed=0,eqn=0,left=el;
- while(left>0){const dt=Math.min(left,3600e3);left-=dt;const zi=S.zone,z=ZONES[zi],s=stats(),eff=Math.max(.15,Math.min(1.6,s.power/z.rec)),k=Math.round(Math.floor(dt/3000)*eff);
+ while(left>0){const dt=Math.min(left,600e3);left-=dt;const zi=S.zone,z=ZONES[zi],s=stats(),eff=Math.max(.15,Math.min(1.6,s.power/z.rec)),k=Math.round(Math.floor(dt/3000)*eff);
   const tr=TX('res'),g=Math.round(k*z.gold*(1+s.gold/100)*tr),st=Math.round(k*DR(zi).st*tr),sh=Math.round(k*DR(zi).sh*(1+eco('shard')/100)*tr),es=Math.round(k*DR(zi).es*tr),ni=Math.round(k*.01*(1+s.drop/100)*TX('drop'));
   S.gold+=g;S.stone+=st;S.shard+=sh;S.ess+=es;T.kills+=k;T.gold+=g;T.st+=st;T.sh+=sh;T.es+=es;T.ni+=ni;addExp(k*z.exp*expCatch(zi),true);
   for(let i=0;i<ni;i++){const it=mkItem(dropLv(zi),rollGrade(zi));if(autoEquip(it)){eqn++;got.push(it);continue}if(asvWill(it)){codexAdd(it);noteDrop(it);asvBuf.push(it);salv++;continue}const ok=addItem(it,'심연 수색대','오프라인 수색 전리품');if(ok){got.push(it);if(ok==='mail')mailed++}else salv++}
-  const bi=S.bossW;if(bi<BOSSI&&S.zone===bi&&bossReady(bi)&&effPow(bi,true)>=bossP(bi)){bossWin(bi);bosses.push(ZONES[bi])}}
+  const bi=S.bossW;if(bi<BOSSI&&bossReady(bi)&&effPow(bi,true)>=bossP(bi)){bossWin(bi);bosses.push(ZONES[bi])}}
  const ar=S.rauto?autoRaids(true):[];
  S.kills+=T.kills;S.daily.kills+=T.kills;S.gw.my+=T.kills;S.daily.hunt+=el/60000;S.daily.loot+=T.ni;const up=S.lv-lvo,z=ZONES[S.zone],cap=S.lv>=lvCap()&&S.lv<100;
  const m=Math.round(el/60000);got.sort((a,b)=>(b.aw-a.aw)||(!!resOf(b)-!!resOf(a))||b.grade-a.grade||complete(b)-complete(a));

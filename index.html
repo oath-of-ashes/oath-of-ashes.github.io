@@ -2260,6 +2260,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:33,d:'12월 25일 새벽 ⑨',L:['휴대폰 레이드 화면에서 <b>공략대와 보스가 겹치던 문제</b> — 공략대와 보스를 조금 줄여 서로 떨어지게 했다']},
  {v:32,d:'12월 25일 새벽 ⑧',L:['<b>강화</b> — 대장간에서 「성공하면 체력 762 → 820 (+58) · 전투력 +1,234」처럼 무엇이 얼마나 오르는지 미리 보이고, 성공하면 결과로도 알려 준다','<b>추천 노드</b>가 Lv.100 이후에도 남은 포인트를 끝까지 찍는다','Lv.100 이후 추천 노드는 <b>본업 기믹 노드(✦)</b>가 하나도 없으면 가장 가까운 것부터 찍는다 — 예: 화형 집행관이 폭딜 노드를 찍지 않던 문제']},
  {v:31,s:1,d:'12월 25일 새벽 ⑦',L:['<b>잿불 계급</b> (Lv.100~) — 100 이후 얻는 경험치가 계급으로 쌓인다. 계급마다 포인트 1을 공격 · 생존 · 수확 · 그림자 네 갈래에 찍어 영구히 강해진다 (빌드 탭, 무료로 되돌리기 가능)','<b>메아리 전선</b> (B10F 토벌 · Lv.100~) — 매주 월요일 전선 보스 셋에 뒤틀림(면역 · 강철 껍질 · 광폭 등)이 붙는다. 손 조작 없이 빌드를 바꿔 파훼하고, 주마다 첫 처치에 메아리 조각 (던전 탭)','<b>각인 재련</b> — 메아리 조각 3개로 장착 장비의 접미사 한 줄을 같은 그룹 안에서 원하는 옵션으로 바꾼다']},
  {v:30,d:'12월 25일 새벽 ⑥',L:['<b>가방 검색</b> — 옵션 · 이름 · 고유효과 · 특수효과 · 각인으로 장비를 찾는다 (예: 「치명타 피해」, 「출혈」, 「각인」, 「전설」). 여러 단어는 모두 맞는 것만','<b>노드 코드</b> — 빌드 탭 노드의 「노드 코드」에서 지금 찍은 노드를 코드로 복사하고, 받은 코드를 불러와 그대로 찍을 수 있다 (같은 직업끼리)']},
@@ -4127,6 +4128,7 @@ body{font-size:16px}
 .rmh b.low{background:linear-gradient(90deg,#9a2f22,#e3664f)}
 .rmh.big{width:100%;height:8px}
 .rparty .rpm{width:24%;margin-right:-2%}
+@media(max-width:640px){.rstage.v2 .rparty{width:57%;left:1%}.rstage.v2 .rparty .rpm{width:27%;margin-right:-3%}.rstage.v2 .rparty .rpm.me{width:31%}.rstage.v2 .rbo{width:39%;right:1%}.rstage.v2 .rpn{font-size:9.5px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .fx.ally{color:#cfc4b3;font-size:13px;opacity:.85}
 .rlv{margin:10px 0;border:1px solid #3a3125;border-radius:10px;background:#100e0b;padding:8px 10px}
 .rlbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}.rlbar .sp{flex:1}.rlbar .btn.on{border-color:#e3a446;color:#e3a446}

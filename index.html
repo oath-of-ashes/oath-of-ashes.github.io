@@ -446,11 +446,11 @@ const ZONES=[
   boss:{n:'용광로의 주인 굴드락',t:'일식의 재로 쇠를 벼리는 흑철 거인',s:'knight',d:'연합은 오래전에 이곳을 떠났다. 그러나 굴드락은 아직도 주문을 받고 있다. 의뢰인은 땅 밑에 있다.',win:'용광로 바닥이 무너지며 거대한 뿌리가 드러난다. 쇠사슬은 이 뿌리를 묶기 위해 만들어진 것이었다.'}},
  {f:'B7F',n:'뿌리의 숲',lv:[61,70],rec:3800,bp:5500,gold:34,exp:45,mon:['잿가지 사냥개','뿌리에 먹힌 자','포자 덩굴'],d:'햇빛 없이 자란 유일한 숲. 뿌리는 아래로만 뻗는다.',
   boss:{n:'잿가지 어머니',t:'빛 없이 자라는 숲의 심장',s:'watcher',d:'빛이 사라진 뒤에도 자란 유일한 숲. 그 뿌리는 아래로, 더 아래로, 검은 해의 온기를 향해 뻗는다. 어머니는 그 온기를 기억한다.',win:'뿌리를 따라 내려가자 거꾸로 매달린 탑 하나가 어둠 속에 박혀 있다. 탑의 문에는 상아탑의 문양이 새겨져 있다.'}},
- {f:'B8F',n:'거꾸로 선 관측탑',lv:[71,80],rec:9000,bp:12400,gold:38,exp:68,mon:['상아탑 견습 망령','별을 잃은 점성술사','렌즈 감시자'],d:'땅속을 향해 거꾸로 세워진 상아탑의 옛 관측탑.',
+ {f:'B8F',n:'거꾸로 선 관측탑',lv:[71,80],rec:6500,bp:8800,gold:38,exp:68,mon:['상아탑 견습 망령','별을 잃은 점성술사','렌즈 감시자'],d:'땅속을 향해 거꾸로 세워진 상아탑의 옛 관측탑.',
   boss:{n:'배교자 세라핀',t:'일식의 날짜를 처음 계산해 낸 학자',s:'bishop',d:'세라핀은 일식이 올 날을 정확히 알았다. 그러나 경고하지 않았다. 대신 탑을 땅속으로 거꾸로 세워, 검은 해를 가장 가까이에서 관측했다.',win:'관측 일지의 마지막 장. "빛을 사냥하는 자들이 협곡에서 제물을 모은다. 문은 그 너머에 있다."'}},
- {f:'B9F',n:'빛을 삼킨 협곡',lv:[81,90],rec:11400,bp:15800,gold:43,exp:100,mon:['그림자 사냥꾼','등불 도둑','빛 먹는 까마귀'],d:'빛나는 모든 것이 사냥당하는 협곡.',
+ {f:'B9F',n:'빛을 삼킨 협곡',lv:[81,90],rec:8500,bp:12500,gold:43,exp:100,mon:['그림자 사냥꾼','등불 도둑','빛 먹는 까마귀'],d:'빛나는 모든 것이 사냥당하는 협곡.',
   boss:{n:'그림자 사냥단장 무르',t:'빛을 거두어 검은 해에 바치는 자',s:'skeleton',d:'등불, 횃불, 사람의 눈빛까지. 무르의 사냥단은 빛나는 것이라면 무엇이든 거두어 협곡 끝의 문으로 가져간다.',win:'무르가 쥐고 있던 마지막 등불이 꺼진다. 협곡 끝, 어떤 빛도 닿지 않는 곳에 문이 열려 있다.'}},
- {f:'B10F',n:'검은 해의 문턱',lv:[91,100],rec:14700,bp:20900,gold:48,exp:150,mon:['서약의 파수병','재가 된 순례자','문턱의 눈'],d:'모든 잿더미가 시작된 곳. 문 너머에서 맥박이 들린다.',
+ {f:'B10F',n:'검은 해의 문턱',lv:[91,100],rec:11000,bp:17000,gold:48,exp:150,mon:['서약의 파수병','재가 된 순례자','문턱의 눈'],d:'모든 잿더미가 시작된 곳. 문 너머에서 맥박이 들린다.',
   boss:{n:'최초의 서약자',t:'삼백 년 전, 검은 해와 서약을 맺은 자',s:'wraith',d:'그는 제국을 구하겠다고 서약했다. 검은 해는 서약을 받아들였고, 대가로 태양을 가져갔다. 모든 잿더미는 이 서약에서 시작되었다.',win:'서약자가 재가 되어 흩어진다. 그러나 문 너머에서 누군가 그의 서약을 이어 부르고 있다. 일식은 끝나지 않았다. 문턱 너머의 길이 열린다.'}},
  {f:'심층',n:'서약자의 납골당',lv:[100,100],post:1,rec:9000,gold:30,exp:0,mon:['서약 기사단 망령','납골당 사제','재의 수호병'],d:'서약자를 따른 기사와 사제들이 잠든 곳. 그들이 남긴 장비는 아직 쓸 만하다. 100제 장비가 나온다.'}];
 const BOSSI=ZONES.filter(z=>z.boss).length;
@@ -689,6 +689,7 @@ function noteDrop(it){achDrop(it);if(!it||!S.resx)return;const r=resOf(it);if(r&
 const ZLV=ZONES.map(z=>z.post?[100,100]:[Math.max(1,z.lv[0]-2),z.lv[1]]);
 const zoneLv=i=>ri(ZLV[i][0],ZLV[i][1]);
 /* 레벨보다 깊은 층에서 사냥하면 — 경험치를 더 주어 레벨이 따라붙게 하고, 장비는 지금 레벨에 끼울 수 있게 떨어뜨린다 */
+let LVB=2.6;
 const expCatch=i=>{const z=ZONES[i];if(!z||z.post||S.lv>=100)return 1;const gap=z.lv[0]-S.lv;return gap>0?Math.min(6,1+.3*gap):1};
 const dropLv=i=>Math.max(1,Math.min(zoneLv(i),S.lv));
 function addGear(M,k,v){if(k==='dot'){M.burnPow=(M.burnPow||0)+v;M.bleedPow=(M.bleedPow||0)+v}else if(k==='loot'){M.gold=(M.gold||0)+v;M.drop=(M.drop||0)+v}else M[k]=(M[k]||0)+v}
@@ -930,7 +931,7 @@ const SIGS=[
  {id:'bulwark',n:'불굴의 성흔',c:'#8fb8d4',d:'최대 체력 +150%, 방어력 +150%, 모든 피해 +20%',mod:{hpPct:150,defPct:150,dmg:20},fin:1.25}];
 const SIG=Object.fromEntries(SIGS.map(x=>[x.id,x]));
 const sigOn=()=>PUMP()&&!AWKOFF&&S.lv>=SIG_LV&&S.sig&&SIG[S.sig]?SIG[S.sig]:null;
-const PUMP=()=>!BETA;
+const PUMP=()=>true;
 const awkOn=()=>PUMP()&&!AWKOFF&&S.lv>=AWK_LV;
 function sigSlotH(){if(!PUMP())return '';const x=sigOn()||(S.sig&&SIG[S.sig]),lk=S.lv<SIG_LV;
  return `<div class="sigw"><button class="sigs${x&&!lk?' on':''}${!x&&!lk?' new':''}" style="--c:${x?x.c:'#e3a446'}" data-act="sigopen" ${lk?'disabled':''}><span class="sigi">✦</span><span><span class="small mut">성흔 칸${lk?` — Lv.${SIG_LV}에 열림`:''}</span><br><b style="${x&&!lk?`color:${x.c}`:''}">${lk?'잠김':x?x.n:'비어 있음 — 눌러서 새긴다'}</b>${x&&!lk?`<br><span class="small">${x.d} · 최종 피해 ×${x.fin}</span>`:lk?'<br><span class="small mut">세력과 상관없이 하나를 골라 새긴다. 전투력이 크게 오른다.</span>':''}</span></button></div>`}
@@ -1200,7 +1201,7 @@ let NEEDK=0.8;let EFA=.02,EFP=2.2,EFL=40;const EF=lv=>lv>=EFL?1:EFA+(1-EFA)*Math
 const need=lv=>Math.max(20,Math.round(NEEDK*ZONES[Math.min(9,Math.floor((lv-1)/10))].exp*(60+5.6*lv)*EF(lv)));
 const DR=i=>i>=10?{st:.02,sh:.012,es:.006}:{st:.03+.003*i,sh:.012+.003*i,es:.006+.001*i};
 const lvCap=()=>S.bossW>=BOSSI?100:Math.min(100,ZONES[S.bossW].lv[1]);
-function addExp(x,quiet){x*=TX('exp')*(S.lv<60?1.5:1);const lv0=S.lv;S.exp+=x;let up=0;if(S.lv>=100)S.exp=0;while(S.lv<lvCap()&&S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;up++}if(S.lv>=lvCap()&&S.lv<100)S.exp=Math.min(S.exp,need(S.lv));if(up){autoSkSoon();autoNodesSoon()}if(up&&!quiet){sys(`${S.name}의 힘이 깊어졌다. Lv.${S.lv} 달성.`);toast(`레벨이 올랐다 — Lv.${S.lv}`);SFX.play('lvup');gateUp(lv0,S.lv,false)}if(S.lv>=100&&S.bossW>=BOSSI&&!S.t100)S.t100=Date.now();return up}
+function addExp(x,quiet){x*=TX('exp')*(S.lv<100?LVB:1);const lv0=S.lv;S.exp+=x;let up=0;if(S.lv>=100)S.exp=0;while(S.lv<lvCap()&&S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;up++}if(S.lv>=lvCap()&&S.lv<100)S.exp=Math.min(S.exp,need(S.lv));if(up){autoSkSoon();autoNodesSoon()}if(up&&!quiet){sys(`${S.name}의 힘이 깊어졌다. Lv.${S.lv} 달성.`);toast(`레벨이 올랐다 — Lv.${S.lv}`);SFX.play('lvup');gateUp(lv0,S.lv,false)}if(S.lv>=100&&S.bossW>=BOSSI&&!S.t100)S.t100=Date.now();return up}
 const INV_MAX=200,MAIL_MAX=300;let bsort='new',bfil='all',bslot='all',bpan=null;
 function sendMail(it,from,title){if(S.mail.length>=MAIL_MAX){S.stone+=1+it.grade;return false}S.mail.unshift({id:'p'+(uid++),t:Date.now(),from:from||'심연 수색대',title:title||'가방이 가득 차 맡겨 둔 전리품',item:it});return 'mail'}
 let AN_NOPSV=false;/* 시험용 스펙: 고유 패시브 노드는 건너뛴다 — 기믹 파훼는 직접 연구 */
@@ -1444,7 +1445,7 @@ function growTips(){const T=[],p=ptsInfo(),B=S.build;
  if(p.left>0)T.push([`노드 포인트 <b>${p.left}</b>개가 남아 있다`,'nrec','','추천 노드 찍기']);
  (B.traits||[]).forEach((t,i)=>{if(!t&&S.lv>=TSLOT[i])T.push([`특성 ${i+1}번 칸이 비어 있다`,'tab','build','특성 고르기']) });
  if(S.lv>=ADV_LV&&!S.adv)T.push(['전직할 수 있다 — 상위 직업으로 크게 강해진다','advopen','','전직의 제단']);
- if(S.lv<100&&S.lv>=lvCap())T.push(['레벨 상한 — 전선 보스를 쓰러뜨려야 오른다','tab','dungeon','던전으로']);
+ if(S.lv<100&&S.lv>=lvCap())T.push([`레벨 상한 — 전선 보스(전투력 ${fmt(bossP(S.bossW))})를 쓰러뜨리면 더 오른다`,'tab','dungeon','던전으로']);
  const p0=stats().power;let best=null;const E=S.eq;
  for(const it of S.inv.filter(i=>i.lv<=S.lv).sort((a,b)=>b.grade-a.grade||b.lv-a.lv).slice(0,40)){const cur=E[it.slot];if(cur&&cur.grade>it.grade+1)continue;S.eq={...E,[it.slot]:it};stC={k:'',v:null};const d=stats().power-p0;S.eq=E;if(d>0&&(!best||d>best.d))best={it,d}}stC={k:'',v:null};
  if(best)T.push([`가방에 더 강한 장비가 있다 — 예: ${nm(best.it)} 전투력 <b class="amb">+${fmt(best.d)}</b>`,'eqrec','','추천 장착']);
@@ -1704,7 +1705,7 @@ function roleH(full){partyS();const C=myCaps();
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d&&d.pslot!=null){partyS();S.party[+d.pslot]=e.target.value||null;RODC={};save();render()}if(d&&d.ptac){const [id,i,k,f]=d.ptac.split(':');const pt=ptacOf(id,+i);const v=e.target.value;if(f==='j'){pt[+k]=v===''?null:{j:+v,c:'',R:{}}}else if(pt[+k]){const t=pt[+k];if(f==='c')t.c=v;else{const m=f.match(/^(tm|fm)(\d)$/);if(m){const w=+m[2];t.R[w]=t.R[w]||{tm:'',fm:''};t.R[w][m[1]]=v}}}RODC={};save();render()}});
 
 /* Lv.50 각성 · Lv.80 성흔으로 100레벨 전투력이 약 1.8배가 되므로 100 이후 콘텐츠 요구치도 같은 비율로 올린다 */
-const PUMPK=BETA?1:1.7;RAIDS.forEach(R=>R.ph.forEach(p=>p.rec=Math.round(p.rec*PUMPK)));
+const PUMPK=1.7;RAIDS.forEach(R=>R.ph.forEach(p=>p.rec=Math.round(p.rec*PUMPK)));
 const RAID=Object.fromEntries(RAIDS.map(r=>[r.id,r]));
 const RTGT={r1:[3,10,18],r2:[28,38,48,60]};
 RAIDS.forEach(r=>{r.ph.forEach((p,i)=>{const k=`${r.id}p${i}`;MONS[p.n]={k,s:p.s,d:p.t+'.',boss:1};IMAGE_CONFIG['mon-'+k]=`art/game/mon-${k}.png`;IMAGE_CONFIG['scene-'+k]=`art/game/scene/mon-${k}.webp`;IMG_LABEL['mon-'+k]='레이드 보스: '+p.n;IMG_LABEL['scene-'+k]='레이드 보스 그림: '+p.n});IMAGE_CONFIG['raid-'+r.id]=`art/game/raid-${r.id}.webp`;IMG_LABEL['raid-'+r.id]='레이드 배경: '+r.n});
@@ -1970,7 +1971,7 @@ function mdRun(t){t=+t;if(S.lv<100||S.bossW<BOSSI)return;if(S.md.tickets<=0){toa
  const o=mdRw(t);for(const k in o){o[k]=Math.round(o[k]*TX('res'));S[k]+=o[k]}S.md.tickets--;S.md.best=Math.max(S.md.best||0,t);gainRep(15);toast(`${MDT[new Date().getDay()].n} ${t}단계 — ${rwTxt(o)}`);save();renderHeader();render()}
 
 /* ══════════ 기능 단계 해금 ══════════ */
-const GATE0=[{k:'adv',lv:10,n:'전직의 제단',d:'가방 탭에서 세 세력 중 하나에 서약하고 상위 직업으로 전직할 수 있다.'},{k:'forge',lv:10,n:'대장간 — 강화',d:'장비를 +20까지 강화할 수 있다. 실패가 쌓이면 불씨 게이지가 차올라 다음 강화가 확정된다.'},{k:'inject',lv:40,n:'대장간 — 옵션 재설정',d:'잿빛 정수와 일식 파편으로 장비의 접미사 한 줄을 다시 굴린다. 결과를 보고 고를 수 있다.'},{k:'awk',lv:50,n:'궁극기 각성',d:'궁극형 스킬이 각성한다. 빌드의 궁극형 칸이 빛나고, 강화된 궁극기로 싸운다.'},{k:'market',lv:60,n:'거래소',d:'다른 방랑자와 장비와 재료를 사고판다.'},{k:'sig',lv:80,n:'성흔 칸',d:'가방 장착 장비 아래에 성흔 칸이 열린다. 세력과 상관없이 성흔 하나를 새겨 전투력을 크게 올린다.'},{k:'raid',lv:100,n:'문턱 너머',d:'레이드 「일식의 대성당」, 유적 던전 「서약자의 납골당」, 요일 재료 던전이 열린다. (검은 해의 문턱 보스 토벌 필요)'}];const GATE=BETA?GATE0.filter(g=>!BETA_OFF.includes(g.k)&&g.k!=='awk'&&g.k!=='sig'):GATE0;
+const GATE0=[{k:'adv',lv:10,n:'전직의 제단',d:'가방 탭에서 세 세력 중 하나에 서약하고 상위 직업으로 전직할 수 있다.'},{k:'forge',lv:10,n:'대장간 — 강화',d:'장비를 +20까지 강화할 수 있다. 실패가 쌓이면 불씨 게이지가 차올라 다음 강화가 확정된다.'},{k:'inject',lv:40,n:'대장간 — 옵션 재설정',d:'잿빛 정수와 일식 파편으로 장비의 접미사 한 줄을 다시 굴린다. 결과를 보고 고를 수 있다.'},{k:'awk',lv:50,n:'궁극기 각성',d:'궁극형 스킬이 각성한다. 빌드의 궁극형 칸이 빛나고, 강화된 궁극기로 싸운다.'},{k:'market',lv:60,n:'거래소',d:'다른 방랑자와 장비와 재료를 사고판다.'},{k:'sig',lv:80,n:'성흔 칸',d:'가방 장착 장비 아래에 성흔 칸이 열린다. 세력과 상관없이 성흔 하나를 새겨 전투력을 크게 올린다.'},{k:'raid',lv:100,n:'문턱 너머',d:'레이드 「일식의 대성당」, 유적 던전 「서약자의 납골당」, 요일 재료 던전이 열린다. (검은 해의 문턱 보스 토벌 필요)'}];const GATE=BETA?GATE0.filter(g=>!BETA_OFF.includes(g.k)):GATE0;
 const GL=Object.fromEntries(GATE.map(g=>[g.k,g.lv]));
 const gate=k=>S.lv>=GL[k];
 const TABGATE={forge:'forge',market:'market',raid:'raid'};
@@ -2084,6 +2085,8 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:21,d:'12월 24일 밤 ⑲',L:['<b>Lv.100까지 약 2시간</b> — Lv.100 전까지 얻는 경험치 2.6배 (기존 Lv.60 전 1.5배를 대신한다)','B8F~B10F 전선 보스 · 권장 전투력을 낮췄다 (B8F 12,400 → 8,800 · B9F 15,800 → 12,500 · B10F 20,900 → 17,000)','오늘의 목표가 레벨 대신 <b>보스 전투력</b>으로 안내한다']},
+ {v:20,b:1,d:'12월 24일 밤 ⑱',L:['<b>Lv.50 궁극기 각성</b> — 궁극형이 각성해 빌드 칸이 빛난다. 모든 피해 +30% · 최종 피해 ×1.18 (전투력 약 +18%)','<b>Lv.80 성흔 칸</b> — 가방 장착 장비 아래 새 칸. 세력과 상관없이 성흔 4종 중 하나를 새겨 전투력 약 +45%, 언제든 무료로 바꿀 수 있다','50 · 80이 되는 순간 각성 연출이 펼쳐진다 (이미 넘은 방랑자도 다음 접속 때 한 번)','100 이후 레이드 · 재료 던전 요구 전투력도 그만큼 함께 올렸다']},
  {v:19,d:'12월 24일 밤 ⑰',L:['<b>레벨보다 깊은 층에서 사냥하면</b> 경험치를 더 받는다 — 층의 시작 레벨보다 낮은 만큼 1레벨당 +30% (최대 6배)','깊은 층에서 떨어지는 장비는 <b>지금 레벨에 끼울 수 있는 레벨</b>로 나온다 (레벨이 따라붙으면 원래대로)']},
  {v:18,d:'12월 24일 밤 ⑯',L:['던전에서 <b>시간당 골드 옆에 시간당 경험치</b>도 함께 보인다']},
  {v:17,d:'12월 24일 밤 ⑮',L:['휴대폰 화면 상단에 <b>확률 · 등급 정보</b>와 <b>업적 · 칭호</b> 버튼이 보이게 했다']},
@@ -2102,7 +2105,7 @@ const PATCH0=[
  {v:4,d:'12월 24일 밤 ②',L:['레이드 전술의 「언제 · 어디에」 선택지가 고른 대응에 맞는 말로 바뀌었다 (예: 도발 — 내려치기 직전에 시선을 끈다). 어느 말도 틀려 보이지 않으니, 답은 여전히 직접 맞서 보며 찾아야 한다']},
  {v:3,d:'12월 24일 밤',L:['꼬임이 있는 레이드 패턴은 이제 <b>신호 안에 규칙</b>이 있다 — 신호의 각 부분이 언제 · 어디에를 정한다. 비교하며 규칙을 찾아내자','그래서 모르데인 · 검은 코로나 · 잿빛 쌍둥이 · 서약의 사슬 · 솔 니그룸의 정답이 새로 정해졌다 (실험 노트 초기화, 이미 잡은 보스의 완성 공략은 그대로 쓸 수 있다)']},
  {v:2,d:'12월 24일 저녁',L:['레이드 패턴을 <b>완벽히 파훼</b>하면(무엇으로 · 언제 · 어디에 모두 정답) 공략대 피해가 <b>0</b>이 된다','패치 알림 창이 생겼다 — 새 소식이 있으면 입장할 때 한 번 보여 준다']},
- {v:1,d:'12월 24일',L:['레이드 역할이 4개로 바뀌었다 — 딜러 · 탱커 · 힐러 · 서포터. 전직마다 레이드 <b>본업</b>이 있고, 노드 고유 패시브는 본업 역할의 것만 쓰인다','레이드 <b>공략 연구</b> — 누가 · 무엇으로 막을지는 패턴의 성질로 추리하고, 신호마다 언제 · 어디에는 직접 맞서 보며 <b>실험 노트</b>의 공략대 피해로 찾는다','보스마다 꼬임이 있다 — 표식 · 신호 조합 · 2페이즈 · 순서 · 가짜 신호','보스를 한 번 처치하면 <b>완성 공략</b>이 저장되고 <b>소탕</b>으로 바로 끝낼 수 있다','용병 고용이 <b>무료</b>가 되었다','노드 지도 간격을 넓혔고, 크게 열기에서 <b>✎ 길찍기</b>로 끌어서 한꺼번에 찍을 수 있다','노드를 회수하면 그 노드를 거쳐 찍은 노드도 함께 회수된다','사냥에서 몹이 쓰러지면 다음 몹이 바로 나온다']}];const PATCH=PATCH0.filter(p=>!(BETA&&p.s));
+ {v:1,d:'12월 24일',L:['레이드 역할이 4개로 바뀌었다 — 딜러 · 탱커 · 힐러 · 서포터. 전직마다 레이드 <b>본업</b>이 있고, 노드 고유 패시브는 본업 역할의 것만 쓰인다','레이드 <b>공략 연구</b> — 누가 · 무엇으로 막을지는 패턴의 성질로 추리하고, 신호마다 언제 · 어디에는 직접 맞서 보며 <b>실험 노트</b>의 공략대 피해로 찾는다','보스마다 꼬임이 있다 — 표식 · 신호 조합 · 2페이즈 · 순서 · 가짜 신호','보스를 한 번 처치하면 <b>완성 공략</b>이 저장되고 <b>소탕</b>으로 바로 끝낼 수 있다','용병 고용이 <b>무료</b>가 되었다','노드 지도 간격을 넓혔고, 크게 열기에서 <b>✎ 길찍기</b>로 끌어서 한꺼번에 찍을 수 있다','노드를 회수하면 그 노드를 거쳐 찍은 노드도 함께 회수된다','사냥에서 몹이 쓰러지면 다음 몹이 바로 나온다']}];const PATCH=PATCH0.filter(p=>BETA?!p.s:!p.b);
 const PATCH_V=PATCH[0].v;let PPEND=false;
 function patchCheck(){if(!S||window.__NOPATCH)return;if(S.pv==null){/* 막 시작한 모험가는 지난 소식을 건너뛴다 */if((S.lv||1)<5){S.pv=PATCH_V;save();return}S.pv=0}if(S.pv>=PATCH_V)return;if($('#mb').classList.contains('open')){PPEND=true;return}patchShow()}
 function patchShow(all){const L=all?PATCH:PATCH.filter(p=>p.v>(S.pv||0));S.pv=PATCH_V;save();
@@ -2245,7 +2248,7 @@ function goal(){const q=QUESTS.find(q=>!S.daily.claimed.includes(q.id)&&S.daily[
  const pl=ptsInfo().left;if(pl>=3)return{t:`빌드 탭에 쓰지 않은 노드 포인트 ${pl}개가 있다`,go:'build'};
  if(S.bossW<BOSSI){const i=S.bossW,z=ZONES[i];if(S.zone<i)return{t:`더 깊은 전선 ${z.f} ${z.n}이 열려 있다`,go:'dungeon',z:i};
   if(bossReady(i))return{t:`전선 보스 ${z.boss.n} 토벌 가능 — 보스 전투력 ${fmt(bossP(i))}`,go:'dungeon',z:i};
-  const tl=z.lv[1]-2;return{t:`Lv.${tl}에 ${z.boss.n}에게 도전할 수 있다 — 지금 Lv.${S.lv} (${Math.floor(S.exp/need(S.lv)*100)}%)`,go:'dungeon',z:i}}
+  return{t:`전투력 ${fmt(bossP(i))}이면 ${z.boss.n}${jo(z.boss.n,'을','를').slice(z.boss.n.length)} 쓰러뜨린다 — 지금 ${fmt(stats().power)} (${Math.min(99,Math.floor(stats().power/bossP(i)*100))}%)`,go:'dungeon',z:i}}
  if(S.lv<100)return{t:`Lv.100에 문턱 너머가 열린다 — 지금 Lv.${S.lv}`,go:'dungeon'};
  for(const R of RAIDS){const r=S.rd[R.id];if(raidOpen(R.id)&&!weekDone(R.id)&&r.lastFail!==today())return{t:`${R.n} 출정 가능 — 다음 보스 ${R.ph[nextB(R.id)].n} · 이번 주 클리어 ${r.cw||0}/${RCL}`,go:'raid'}}
  if(S.md.tickets>0)return{t:`오늘의 ${MDT[new Date().getDay()].n} 입장 ${S.md.tickets}회 남음`,go:'dungeon'};
@@ -2345,7 +2348,7 @@ function rtH(id,i,s){const ef=rtElem(id,i),rr=rtReq(id,i,s),T=RTR[id][i];return 
 function traitChips(i){const T=ZTR[i]||ZTR[0],w=elemShare();const c=[];for(const t in T.res)c.push(`<span class="trc res${w[t]>.15?' hit':''}">${TAGN[t]} 저항 ${T.res[t]}%</span>`);for(const t in T.weak)c.push(`<span class="trc weak${w[t]>.15?' hit':''}">${TAGN[t]} 약점 +${T.weak[t]}%</span>`);return `<span class="trcs">${c.join('')}</span>`}
 
 const zeff=i=>Math.max(.15,Math.min(1.6,effPow(i,false)/ZONES[i].rec));
-function rates(i){const s=stats(),z=ZONES[i],kh=1200*zeff(i);return{kh,xh:kh*z.exp*expCatch(i)*TX('exp')*(S.lv<60?1.5:1),gh:kh*z.gold*(1+s.gold/100),sh:kh*DR(i).st,ph:kh*DR(i).sh,ih:kh*.01*(1+s.drop/100)}}
+function rates(i){const s=stats(),z=ZONES[i],kh=1200*zeff(i);return{kh,xh:kh*z.exp*expCatch(i)*TX('exp')*(S.lv<100?LVB:1),gh:kh*z.gold*(1+s.gold/100),sh:kh*DR(i).st,ph:kh*DR(i).sh,ih:kh*.01*(1+s.drop/100)}}
 V.dungeon=()=>dview===null?dungeonList():dungeonRoom(dview);
 function zcard(z,i,s){const e=zeff(i),open=zoneOpen(i),need=z.post?'Lv.100 · 검은 해의 문턱 토벌 후':`${ZONES[i-1]?ZONES[i-1].boss.n+' 토벌 후':''}`;
  return `<div class="panel zcard zt${i} ${i===S.zone?'on':''}${open?'':' lk'}"><div class="zb">${zbg(i)}${i===S.zone?'<span class="tag">수색 중</span>':''}${z.boss&&i<S.bossW?'<span class="tag done">토벌 완료</span>':''}</div><div class="zi"><span class="f">${z.f} · ${z.post?'Lv.100':'Lv.'+z.lv[0]+'~'+z.lv[1]} · 권장 ${fmt(z.rec)}</span><h3>${z.n}</h3><span class="small mut zd">${z.d}</span>

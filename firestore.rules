@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 관리자 — 이 이메일의 구글 계정만 명부 전체를 본다
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ADMIN_EMAIL'
+        && request.auth.token.email_verified == true;
+    }
+
+    // 접속 기록 — 각자 자기 문서만 쓰고, 정해진 칸만 허용
+    match /players/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','job','lv','pw','zone','ver','last','first'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 24
+        && request.resource.data.job is string && request.resource.data.job.size() <= 24
+        && request.resource.data.zone is string && request.resource.data.zone.size() <= 40
+        && request.resource.data.lv is int && request.resource.data.lv >= 0 && request.resource.data.lv <= 1000
+        && request.resource.data.pw is int && request.resource.data.pw >= 0
+        && request.resource.data.last == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // 그 밖의 모든 것은 막는다
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

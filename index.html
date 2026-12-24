@@ -350,7 +350,7 @@ tr.me td{color:var(--amb);font-weight:700}
 .c-all{color:#d7cbb6}.c-trade{color:#8fc0a0}.c-guild{color:#e3a446}.c-party{color:#7fa9c4}.c-whisper{color:#c99ad6}.c-sys{color:#e07a5f}
 .cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
 .cf input{flex:1}
-body.beta .chatsec,body.beta #chatfab,body.beta [data-act=tosell],body.beta [data-act=advreset],body.beta [data-act=friends]{display:none!important}
+body.beta .chatsec,body.beta #chatfab,body.beta [data-act=tosell],body.beta [data-act=friends]{display:none!important}
 </style>
 <section class="wrap chatsec"><div class="panel chat">
   <div class="chd"><h2>채팅</h2><div class="chips" id="cfil"></div><button class="btn" data-act="cmin" id="cminb">접기</button><button class="btn" data-act="friends">친구</button></div>
@@ -2011,6 +2011,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH=[
+ {v:11,d:'12월 24일 밤 ⑨',L:['<b>전직 초기화 무료</b> — 가방 → 전직의 제단에서 「서약 되돌리기」로 언제든 공짜로 다른 전직을 고를 수 있다']},
  {v:10,d:'12월 24일 밤 ⑧',L:['(베타판) <b>버그 · 의견 보내기</b>에 「보내기」 버튼 — 카톡 없이 만든 사람에게 바로 전달된다']},
  {v:9,d:'12월 24일 밤 ⑦',L:['설정 → 기본에 <b>패치 소식</b> 버튼 — 지난 패치 내용을 언제든 다시 볼 수 있다']},
  {v:8,d:'12월 24일 밤 ⑥',L:['<b>초반 하강이 빨라졌다</b> — B1F~B7F 전선 보스 전투력을 크게 낮췄다 (B1F 500 → 220, B2F 1,100 → 450, B6F 7,100 → 2,700)','권장 전투력도 낮춰 사냥 속도가 빨라졌다','Lv.60 전까지 얻는 경험치 1.5배']},
@@ -2771,7 +2772,7 @@ function itemModal(id){const it=findItem(id);if(!it)return;const e=isEq(it),cur=
  <div class="acts">${e?`<button class="btn pri" data-act="unequip" data-arg="${it.id}">해제</button>`:`<button class="btn pri" data-act="equip" data-arg="${it.id}" ${lvok?'':'disabled'}>${lvok?'장착':'Lv.'+it.lv+' 필요'}</button>`}<button class="btn" data-act="toforge" data-arg="${it.id}">대장간으로</button>${e?'':`${it.bound?'':`<button class="btn" data-act="tosell" data-arg="${it.id}">거래소 등록</button>`}<button class="btn" data-act="salv" data-arg="${it.id}">분해 (강화석 +${sv}${it.grade>=2?' · 잿빛 정수 +'+it.grade:''})</button>`}</div>`,!e&&!!cur)}
 function classModal(){const btn=c=>`<button aria-pressed="${S.cls===c.id}" data-act="cls" data-arg="${c.id}" ${S.adv?'disabled':''}><span class="th">${clsImg(c.id,S.sex)}</span>${c.n}</button>`;
  modal(`<h2>기본 직업 · 외형</h2><div class="chips" style="margin-bottom:14px"><button aria-pressed="${S.sex==='m'}" data-act="sex" data-arg="m">남</button><button aria-pressed="${S.sex==='f'}" data-act="sex" data-arg="f">여</button></div>
- <div class="cgrid">${JOBS.map(btn).join('')}</div>${S.adv?`<p class="small" style="margin:0 0 6px;color:#e3a08a">이미 서약을 맺어 기본 직업을 바꿀 수 없다.</p>`:''}
+ <div class="cgrid">${JOBS.map(btn).join('')}</div>${S.adv?`<p class="small" style="margin:0 0 6px;color:#e3a08a">이미 서약을 맺어 기본 직업을 바꿀 수 없다. 전직의 제단에서 서약을 되돌리면(무료) 바꿀 수 있다.</p>`:''}
  <p class="small amb" style="margin:0">${JOB[S.cls].n} — ${JOB[S.cls].d}</p><p class="small mut" style="margin:6px 0 0">직업 보정: ${JOB[S.cls].md}. Lv.${ADV_LV}에 세 세력 가운데 하나를 골라 전직한다.</p>`,true)}
 let advPend=null;
 function advModal(){const j=JOB[S.cls],lv=S.lv>=ADV_LV;
@@ -2783,7 +2784,7 @@ function advModal(){const j=JOB[S.cls],lv=S.lv>=ADV_LV;
   <div class="fjob"><span class="th">${clsImg(a.id,S.sex)}</span><div><b style="font-size:18px">${a.n}</b><p class="small mut" style="margin:2px 0 4px">${a.d}</p><p class="small" style="margin:0">${a.md}</p></div></div>
   <p class="small" style="margin:10px 0 0">레이드 본업 · <b style="color:${ROLES[ADVROLE[a.id]].c}">${ROLES[ADVROLE[a.id]].n}</b></p><p class="small" style="margin:4px 0 0">전용 ${STYPE[k.t]} · <b>${k.n}</b> ${tagChip(k.tag)}</p><p class="small mut" style="margin:2px 0 0">${k.d}${k.ld?` <span class="amb">연계 · ${k.ld}</span>`:''}</p><div style="margin-top:12px">${act}</div></div>`};
  modal(`<h2>전직의 제단</h2><p class="small mut" style="margin:-6px 0 4px">"태양이 썩어가는 땅에서, 누가 영웅이 될 것인가"</p><p class="small" style="margin:0 0 14px">${j.n}의 길은 세 갈래로 나뉜다. 어느 세력에 서약하느냐에 따라 전용 스킬과 세력의 이익, 그리고 대가가 달라진다. 누군가의 구원은 다른 누군가의 파멸이다.</p>
- <div class="fcards">${FKEYS.map(card).join('')}</div>${S.adv?`<div class="acts"><button class="btn" data-act="advreset">서약 되돌리기 (시험판 전용)</button></div>`:''}<p class="small mut" style="margin:12px 0 0">상위 직업 그림이 아직 없어 기본 직업 그림으로 표시된다.</p>`,'xwide')}
+ <div class="fcards">${FKEYS.map(card).join('')}</div>${S.adv?`<div class="acts"><button class="btn" data-act="advreset">서약 되돌리기 (무료)</button></div>`:''}<p class="small mut" style="margin:12px 0 0">상위 직업 그림이 아직 없어 기본 직업 그림으로 표시된다.</p>`,'xwide')}
 function purgeX(){const B=S.build,P=POOL[S.cls];if(!allowed(B.basic,'basic'))B.basic=P.basic[0];if(!allowed(B.ult,'ult'))B.ult=P.ult[0];B.main=B.main.map(id=>allowed(id,'main')?id:null);B.sub=B.sub.map(id=>allowed(id,'sub')?id:null);if(!B.main.some(Boolean))B.main[0]=P.main[0];if(!B.sub.some(Boolean))B.sub[0]=P.sub[0];
  B.nodes=B.nodes.filter(n=>ND[n]);if(!B.nodes.includes(ROOT()))B.nodes.unshift(ROOT());const own=new Set(B.nodes),seen=new Set([ROOT()]),q=[ROOT()];while(q.length){const a=q.pop();(ADJ[a]||[]).forEach(b=>{if(own.has(b)&&!seen.has(b)){seen.add(b);q.push(b)}})}B.nodes=B.nodes.filter(n=>seen.has(n))}
 let setTab='base';
@@ -2894,7 +2895,7 @@ nbuy:a=>{const n=ND[a];if(!n||!nodeAvail(a)||ptsInfo().left<n.c)return;S.nAuto=f
  advopen:()=>{advPend=null;advModal()},
  advpend:a=>{advPend=a||null;advModal()},
  advok:a=>{const x=ADV[a];if(!x||S.adv||x.b!==S.cls||S.lv<ADV_LV)return;S.adv=a;advPend=null;const k=SK[x.sk],B=S.build;if(k.t==='ult')B.ult=k.id;else{const arr=B[k.t];const i=arr.indexOf(null);arr[i>=0?i:arr.length-1]=k.id}if(S.skAuto!==false)autoSkills();save();advModal();renderAll();sys(`${S.name}님이 ${FAC[x.f].n}에 서약하고 ${x.n}의 길을 걷기 시작했다.`);toast(`전직 — ${x.n}. 전용 스킬 「${k.n}」을 장착했다`)},
- advreset:()=>{S.adv=null;purgeX();fixSlots();save();advModal();renderAll();toast('서약을 되돌렸다')},
+ advreset:()=>{if(!confirm('서약을 되돌리고 기본 직업으로 돌아갈까? 비용은 들지 않고, 다시 원하는 세력에 서약할 수 있다.'))return;S.adv=null;purgeX();fixSlots();save();advModal();renderAll();toast('서약을 되돌렸다')},
  't-leg':()=>{addItem(mkItem(S.lv,4,'weapon'));addItem(mkItem(S.lv,5,'ring'));save();renderAll();toast('전설 무기와 신화 반지를 가방에 넣었다')},
  't-rs':a=>{const [id,ii]=String(a).split(':'),i=+ii,R=RAID[id];if(!R||!R.ph[i])return;closeM();toast('스펙을 맞추는 중… 몇 초 걸린다');setTimeout(()=>{if(!S.rd[id])S.rd[id]=newRd(id);if(id==='r2'){const r1=S.rd.r1;r1.cleared=true;r1.clears=Math.max(1,r1.clears||0);r1.best=RAID.r1.ph.length-1}const r=S.rd[id];r.wk=weekKey();r.cw=0;r.kill=R.ph.map((_,k)=>k<i);r.best=Math.max(r.best,i-1);const q=R.ph[i];RODC={};const rs=recShow(id,i);specFor(rs*.98,rs*1.06,{nopsv:true,msg:(pw,pl)=>{RODC={};return `${q.n} 도전 스펙 — 전투력 ${fmt(pw)} / 권장 ${fmt(rs)} · 장비 +${pl} · 전술은 직접 짜야 한다 · 지금 편성 승률 ${Math.round(raidOdds(id,i).wr*100)}% — 역할 · 공략대 · 고유 패시브를 맞추면 오른다`}});go('raid')},60)},
  't-r1':()=>{closeM();specFor(RAID.r1.ph[0].rec*.8,RAID.r1.ph[1].rec*.62)},

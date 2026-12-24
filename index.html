@@ -54,7 +54,9 @@ header{border-bottom:1px solid var(--line);background:#0b0a09cc;position:relativ
 .cur{display:inline-flex;align-items:center;gap:5px}.ic{display:inline-flex;width:22px;height:22px;flex:none}.ic svg,.ic img{width:100%;height:100%;object-fit:contain}
 .btn.icon{width:46px;padding:0;display:grid;place-items:center}.btn.icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6}.btn.icon img{width:26px;height:26px;object-fit:contain}
 #logo img{height:80px;width:auto;max-width:100%;display:block;margin:-6px 0 -4px -4px;filter:drop-shadow(0 3px 8px #000c)}
-nav .nd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);margin-left:4px;vertical-align:top;box-shadow:0 0 6px var(--ember)}
+nav .nd.nn{width:auto;height:auto;min-width:16px;padding:0 4px;border-radius:8px;font-size:10px;line-height:15px;font-style:normal;text-align:center;color:#1a0d05;font-weight:700;background:#ff8a3a}
+.bgi{position:relative}.nwb{position:absolute;top:4px;right:4px;font-size:9px;padding:0 4px;border-radius:6px;background:#ff8a3a;color:#1a0d05;font-weight:700;letter-spacing:.04em;z-index:1;box-shadow:0 0 8px #ff8a3a99}.bgi.nwi{box-shadow:0 0 0 1px #ff8a3a88,0 0 10px #ff8a3a44}
+.nd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ember);margin-left:4px;vertical-align:top;box-shadow:0 0 6px var(--ember)}
 @media(max-width:700px){.logo{flex:1}.stat .r1,.stat .r2{justify-content:flex-start}.stat{order:3;flex:0 0 100%;justify-content:flex-start;gap:4px 12px}.hunt{order:4;text-align:left;margin-top:0}}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amb);margin-right:6px;box-shadow:0 0 8px var(--amb);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -152,6 +154,17 @@ button.mrow{width:100%;background:none;border:0;border-top:1px solid #2a241c;tex
 .btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}.btiles div{display:flex;flex-direction:column;gap:2px}.btiles b{font-size:24px;color:var(--ember);font-family:"DungGeunMo","Noto Sans KR",sans-serif}
 .pens{display:flex;flex-direction:column;gap:6px;margin-top:12px}.pen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid #5b2a20;border-radius:6px;background:#2a120c55}.pen .tag{color:#e3a08a}.pen .tag{justify-self:start}.pen.ok{border-color:var(--rust);background:none}.pen.ok .tag{color:var(--ember)}
 .sks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.skslot.awk{position:relative;border:1px solid #e3a446;background:linear-gradient(135deg,#2a1708,#160f09 55%,#2b1206);box-shadow:0 0 0 1px #e3a44633,0 0 18px #ff7a2a55,inset 0 0 22px #ff6a1a22;animation:awkglow 2.4s ease-in-out infinite}
+.skslot.awk b{background:linear-gradient(90deg,#ffd27a,#ff7a3a,#ffd27a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:awkshine 3s linear infinite;font-size:16px}
+.awkb{position:absolute;top:8px;right:10px;font-size:11px;padding:1px 7px;border-radius:9px;background:#ff7a2a;color:#1a0d05;font-weight:700;letter-spacing:.05em;box-shadow:0 0 10px #ff7a2a}
+@keyframes awkglow{0%,100%{box-shadow:0 0 0 1px #e3a44633,0 0 14px #ff7a2a44,inset 0 0 18px #ff6a1a22}50%{box-shadow:0 0 0 1px #e3a44699,0 0 26px #ff7a2a88,inset 0 0 28px #ff6a1a44}}
+@keyframes awkshine{to{background-position:-200% 0}}
+.skc.ult.awk{border-left-color:#ffb43a;background:linear-gradient(90deg,#33170a,#1d120b);box-shadow:0 0 12px #ff7a2a55}.skc.ult.awk b{color:#ffcf7a}
+.sigw{margin:14px auto 4px;max-width:420px}.sigs{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:10px;border:1px dashed var(--line2);background:#14110d;text-align:left}
+.sigs.on{border:1px solid var(--c);background:linear-gradient(135deg,#1d1510,#120e0a);box-shadow:0 0 16px color-mix(in srgb,var(--c) 45%,transparent)}.sigs.new{border-color:#e3a446;animation:awkglow 2s ease-in-out infinite}
+.sigs:disabled{opacity:.55;cursor:not-allowed}.sigi{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle,var(--c),#0000 70%)}
+.sigc{display:grid;gap:10px}.sigc button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#14120f}.sigc button[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent)}
+.awkst{text-align:center}.awkst .big{font-size:30px;margin:8px 0;background:linear-gradient(90deg,#ffd27a,#ff7a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .skslot{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;background:#14120f;border:1px solid var(--line);border-radius:8px;min-height:44px}.skslot:hover:not(:disabled){border-color:var(--brass)}.skslot:disabled{opacity:.5;cursor:not-allowed}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.pick{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;background:#14120f;border:1px solid var(--line);border-radius:8px}.pick[aria-pressed=true]{border-color:var(--ember);background:#221a10}.pick:hover{border-color:var(--brass)}
 .nhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}.nhead h2{margin:0;flex:1}
@@ -890,13 +903,35 @@ const KINDN={start:'시작점',core:'시작점',stat:'일반',spec:'스킬 특�
 const freshBuild=(j)=>{const P=POOL[j||'warrior'];return{basic:P.basic[0],main:[P.main[0],null],sub:[P.sub[0],null],ult:P.ult[0],traits:[null,null,null],nodes:['st_'+(JOB[j]?j:'warrior')]}};
 const equipped=(B,id)=>B.basic===id||B.ult===id||B.main.includes(id)||B.sub.includes(id);
 function addM(M,o,f){for(const k in o)M[k]=(M[k]||0)+o[k]*(f??1)}
+/* ══ 성장 펌핑 — Lv.50 궁극기 각성 · Lv.80 성흔 ══ */
+const AWK_LV=50,SIG_LV=80;let AWKOFF=false;
+const AWK={cf:70,ultCost:15,dmg:25};
+const SIGS=[
+ {id:'ruin',n:'파멸의 성흔',c:'#e05a3a',d:'모든 피해 +90%, 치명타 피해 +60%',mod:{dmg:90,critDmg:60},fin:1.35},
+ {id:'gale',n:'질풍의 성흔',c:'#8fd48a',d:'공격 속도 +50%, 치명타 확률 +15%, 모든 피해 +30%',mod:{aspd:50,crit:15,dmg:30},fin:1.45},
+ {id:'pyre',n:'잿불의 성흔',c:'#e3a446',d:'궁극형 피해 +150%, 궁극형 잿불 소모 -25%, 모든 피해 +30%',mod:{ultDmg:150,ultCost:25,dmg:30},fin:1.2},
+ {id:'bulwark',n:'불굴의 성흔',c:'#8fb8d4',d:'최대 체력 +150%, 방어력 +150%, 모든 피해 +65%',mod:{hpPct:150,defPct:150,dmg:65},fin:1.7}];
+const SIG=Object.fromEntries(SIGS.map(x=>[x.id,x]));
+const sigOn=()=>PUMP()&&!AWKOFF&&S.lv>=SIG_LV&&S.sig&&SIG[S.sig]?SIG[S.sig]:null;
+const PUMP=()=>!BETA;
+const awkOn=()=>PUMP()&&!AWKOFF&&S.lv>=AWK_LV;
+function sigSlotH(){if(!PUMP())return '';const x=sigOn()||(S.sig&&SIG[S.sig]),lk=S.lv<SIG_LV;
+ return `<div class="sigw"><button class="sigs${x&&!lk?' on':''}${!x&&!lk?' new':''}" style="--c:${x?x.c:'#e3a446'}" data-act="sigopen" ${lk?'disabled':''}><span class="sigi">✦</span><span><span class="small mut">성흔 칸${lk?` — Lv.${SIG_LV}에 열림`:''}</span><br><b style="${x&&!lk?`color:${x.c}`:''}">${lk?'잠김':x?x.n:'비어 있음 — 눌러서 새긴다'}</b>${x&&!lk?`<br><span class="small">${x.d} · 최종 피해 ×${x.fin}</span>`:lk?'<br><span class="small mut">세력과 상관없이 하나를 골라 새긴다. 전투력이 크게 오른다.</span>':''}</span></button></div>`}
+function sigModal(){const b0=(()=>{const k=S.sig;S.sig=null;const p=stats().power;S.sig=k;return p})();
+ modal(`<h2>성흔 — 하나를 새긴다</h2><p class="small mut" style="margin:0 0 12px">Lv.${SIG_LV}에 열리는 칸. 세력과 상관없이 아무 성흔이나 고를 수 있고, 언제든 무료로 바꿔 새길 수 있다.</p><div class="sigc">${SIGS.map(x=>{const k=S.sig;S.sig=x.id;const p=stats().power;S.sig=k;return `<button style="--c:${x.c}" aria-pressed="${S.sig===x.id}" data-act="sigpick" data-arg="${x.id}"><b style="color:${x.c}">✦ ${x.n}${S.sig===x.id?' <span class="small amb">· 새겨짐</span>':''}</b><span class="small">${x.d} · 최종 피해 ×${x.fin}</span><span class="small mut">전투력 ${fmt(b0)} → <b class="amb">${fmt(p)}</b> (+${Math.round((p/b0-1)*100)}%)</span></button>`}).join('')}</div><div class="acts"><button class="btn" data-act="close">닫기</button></div>`)}
+function sigPick(id){if(S.lv<SIG_LV||!SIG[id])return;const k=S.sig;S.sig=null;const a=stats().power;S.sig=id;const b=stats().power;save();closeM();renderAll();SFX.play('lvup');
+ modal(`<div class="story awkst"><span class="small amb">성흔을 새겼다</span><h2 style="color:${SIG[id].c}">✦ ${SIG[id].n}</h2><p class="small">${SIG[id].d}</p><div class="big">전투력 ${fmt(a)} → ${fmt(b)}</div><p class="small mut">+${Math.round((b/a-1)*100)}% — 가방의 성흔 칸에서 언제든 바꿀 수 있다.</p><div class="acts"><button class="btn pri" data-act="close">확인</button></div></div>`)}
+function awkShow(){AWKOFF=true;const a=stats().power;AWKOFF=false;const b=stats().power,k=SK[S.build.ult];SFX.play('lvup');
+ modal(`<div class="story awkst"><span class="small amb">Lv.${AWK_LV} 달성</span><h2>궁극기 각성</h2><p class="lore">잿불이 몸 안에서 터져 나온다. 오래 다듬어 온 일격이 다른 무언가가 되었다.</p>${k?`<p style="margin:10px 0 0"><b class="amb" style="font-size:18px">각성 · ${esc(k.n)}</b></p>`:''}<p class="small">궁극형 계수 +${AWK.cf}% · 잿불 소모 -${AWK.ultCost}% · 모든 피해 +${AWK.dmg}%</p><div class="big">전투력 ${fmt(a)} → ${fmt(b)}</div><p class="small mut">+${Math.round((b/a-1)*100)}% — 어떤 궁극형을 끼워도 각성한 채로 쓴다.</p><div class="acts"><button class="btn pri" data-act="gogate" data-arg="build">빌드에서 보기</button><button class="btn" data-act="close">닫기</button></div></div>`,true)}
+function pumpMods(M,B){if(awkOn()&&B&&B.ult&&SK[B.ult]){M['cf:'+B.ult]=(M['cf:'+B.ult]||0)+AWK.cf;M.ultCost=(M.ultCost||0)+AWK.ultCost;M.dmg=(M.dmg||0)+AWK.dmg}
+ if(sigOn()){const m=SIG[S.sig].mod;for(const k in m)M[k]=(M[k]||0)+m[k]}}
 function buildMods(B){const M={},P={},src=[];
  [JOB[S.cls],S.adv&&ADV[S.adv],curFac()].forEach(c=>{if(c){addM(M,c.mod||{});addM(P,c.pen||{})}});
  B.traits.forEach(t=>{const x=TR[t];if(x){addM(M,x.mod||{});addM(P,x.pen||{})}});
  B.nodes.forEach(n=>{const x=ND[n];if(!x)return;if(x.k==='spec'){const si=specInfo(x);if(si&&equipped(B,si.sid))addM(M,si.mod);return}
   if(x.oath){const sk=oathSk();if(sk&&equipped(B,sk))addM(M,SK[sk].t==='ult'?{['cf:'+sk]:40,['ec:'+sk]:15}:{['cf:'+sk]:40,['cd:'+sk]:20});return}addM(M,x.mod||{});addM(P,x.pen||{})});
  addM(M,codexMod());const uqSeen=new Set();for(const k in S.eq){const it=S.eq[k];if(!it||!SLOT[it.slot])continue;const st=SLOT[it.slot].st;if(!FLAT.includes(st))addGear(M,st,mainv(it));if(it.o)addGear(M,it.o.k,it.o.v);it.inj.forEach(o=>{if(o)addGear(M,o.k,o.v)});if(it.uq&&UNQ[it.uq]&&!uqSeen.has(it.uq)){uqSeen.add(it.uq);const um=UNQ[it.uq].mod;if(uqAmp(it)){const a={};for(const k in um)a[k]=['burnOnUlt','penaltyHalf','subSlot','mainSlot'].includes(k)?um[k]:+(um[k]*1.5).toFixed(1);addM(M,a)}else addM(M,um)}addM(M,classMod(it,uqSeen));const rs=resOf(it);if(rs&&!uqSeen.has('r:'+rs.key)){uqSeen.add('r:'+rs.key);addM(M,resMod(rs))}}
- if(P.maxHp&&M.pactHalf)P.maxHp*=.5;const half=M.penaltyHalf?.5:1;addM(M,P,half);const pr=JOB[S.cls].tags;if(M.prim)pr.forEach(t=>M[t]=(M[t]||0)+M.prim);if(M.offPrim)Object.keys(TAGN).filter(t=>!pr.includes(t)).forEach(t=>M[t]=(M[t]||0)+M.offPrim);M._P=P;M._half=half;return M}
+ if(P.maxHp&&M.pactHalf)P.maxHp*=.5;const half=M.penaltyHalf?.5:1;addM(M,P,half);const pr=JOB[S.cls].tags;if(M.prim)pr.forEach(t=>M[t]=(M[t]||0)+M.prim);if(M.offPrim)Object.keys(TAGN).filter(t=>!pr.includes(t)).forEach(t=>M[t]=(M[t]||0)+M.offPrim);M._P=P;M._half=half;pumpMods(M,B);return M}
 
 /* 잿불 획득 · 궁극형 피해는 많이 쌓을수록 덜 오른다 (40%까지는 그대로, 넘는 몫은 일부만) */
 const EEF=E=>E<=40?E:40+(E-40)*.35,UEF=U=>U<=40?U:40+(U-40)*.6;
@@ -952,11 +987,11 @@ let CBAL={"warrior": 1.0, "archer": 1.305, "rogue": 1.204, "mage": 2.008, "palad
 let stC={k:'',v:null};
 /* 추천 스킬(빈 칸 없이 채운 빌드)을 기준으로 전투력 눈금을 맞춘다 — 예전 수치는 두 번째 칸이 빈 기본 스킬 기준이었다 */
 const PKL=lv=>lv<=40?.51:Math.min(.63,.51+(lv-40)/60*.12);
-function stats(B){const own=!B;B=B||S.build;const key=own?JSON.stringify([S.lv,S.cls,S.adv,B,S.eq,(S.codex||[]).length]):'';if(own&&stC.k===key)return stC.v;
+function stats(B){const own=!B;B=B||S.build;const key=own?JSON.stringify([S.lv,S.cls,S.adv,B,S.eq,(S.codex||[]).length,S.sig||'',AWKOFF]):'';if(own&&stC.k===key)return stC.v;
  const M=buildMods(B),s={atk:10+S.lv*3,def:5+S.lv*2,hp:100+S.lv*20,crit:5,gold:0,drop:0};
  for(const k in S.eq){const it=S.eq[k];if(!it||!SLOT[it.slot])continue;const st=SLOT[it.slot].st;if(FLAT.includes(st))s[st]+=mainv(it)}
  s.atk=Math.round(s.atk*(1+(M.atkPct||0)/100));s.def=Math.round(s.def*(1+(M.defPct||0)/100));s.hp=Math.round(s.hp*(1+(M.hpPct||0)/100)*(1-Math.min(80,M.maxHp||0)/100));s.crit=Math.min(95,s.crit+(M.crit||0));s.gold+=M.gold||0;s.drop+=M.drop||0;
- Object.assign(s,sim(s,M,B));s.dps*=cbal();s.M=M;s.power=Math.round(.95*Math.pow(s.dps*3.2,.6)*Math.pow(s.tough,.4)*PKL(S.lv));
+ Object.assign(s,sim(s,M,B));s.dps*=cbal()*((x=>x?x.fin:1)(sigOn()));s.M=M;s.power=Math.round(.95*Math.pow(s.dps*3.2,.6)*Math.pow(s.tough,.4)*PKL(S.lv));
  if(own)stC={k:key,v:s};return s}
 function slotsN(B){const M=buildMods(B||S.build);return{main:2+(M.mainSlot||0),sub:2+(M.subSlot||0)}}
 function fixSlots(){const B=S.build,n=slotsN();for(const t of ['main','sub']){while(B[t].length<n[t])B[t].push(null);if(B[t].length>n[t])B[t]=B[t].slice(0,n[t])}}
@@ -1011,7 +1046,7 @@ function autoSkills(){const B=S.build,opts=t=>SKILLS.filter(k=>allowed(k.id,t)).
 let askT=0;const autoSkSoon=()=>{if(S.skAuto===false)return;clearTimeout(askT);askT=setTimeout(()=>{const p0=stats().power;autoSkills();if(stats().power!==p0){save();renderHeader();if(tab==='build')render()}},400)};
 function buildView(){fixSlots();if(!ND[selNode]||(ND[selNode].k==='start'&&selNode!==ROOT()))selNode=ROOT();const s=stats(),B=S.build,p=ptsInfo(),pr=penaltyRows(s);
  const tile=(n,v,sub)=>`<div><span class="small mut">${n}</span><b>${v}</b>${sub?`<span class="small mut">${sub}</span>`:''}</div>`;
- const slot=(t,i)=>{const id=t==='basic'||t==='ult'?B[t]:B[t][i],k=SK[id];return `<button class="skslot" data-act="skslot" data-arg="${t}:${i}">${k?`<span class="small mut">${STYPE[t]}</span><b>${k.n}</b><span>${tagChip(k.tag)}${k.cd?` <span class="small mut">${k.cd}초</span>`:''}</span><span class="small mut">${k.d}</span>${ldText(k)?`<span class="small amb">${ldText(k)}</span>`:''}`:`<span class="small mut">${STYPE[t]}</span><b class="mut">비어 있음</b><span class="small mut">눌러서 선택</span>`}</button>`};
+ const slot=(t,i)=>{const id=t==='basic'||t==='ult'?B[t]:B[t][i],k=SK[id],aw=t==='ult'&&k&&awkOn();return `<button class="skslot${aw?' awk':''}" data-act="skslot" data-arg="${t}:${i}">${aw?'<span class="awkb">각성</span>':''}${k?`<span class="small mut">${STYPE[t]}${aw?' · 각성':''}</span><b>${aw?'각성 · ':''}${k.n}</b>${aw?`<span class="small amb">각성 효과 — 궁극형 계수 +${AWK.cf}% · 잿불 소모 -${AWK.ultCost}% · 모든 피해 +${AWK.dmg}%</span>`:''}<span>${tagChip(k.tag)}${k.cd?` <span class="small mut">${k.cd}초</span>`:''}</span><span class="small mut">${k.d}</span>${ldText(k)?`<span class="small amb">${ldText(k)}</span>`:''}`:`<span class="small mut">${STYPE[t]}</span><b class="mut">비어 있음</b><span class="small mut">눌러서 선택</span>`}</button>`};
  return `<h2 style="font-size:24px;margin-bottom:4px">빌드 — 스킬 · 특성 · 노드 · 장비</h2><p class="small mut" style="margin:0 0 14px">네 가지가 하나로 맞물린다. 30초 전투를 계산해 전투력이 정해진다. 패널티가 있는 선택은 다른 곳에서 보완한다.</p>
 <section class="panel box"><div class="btiles">${tile('전투력',fmt(s.power))}${tile('초당 피해',fmt(s.dps))}${tile('생존 시간',s.survive>=60?'60초+':Math.round(s.survive)+'초','적 공격 기준')}${tile('연계 발동',s.links+'회','30초 동안')}${tile('궁극형 주기',s.ultEvery?s.ultEvery.toFixed(1)+'초':'—')}${tile('노드 포인트',p.left+' / '+p.total)}</div>
 <p class="small" style="margin:12px 0 0">직업 보정 — ${JOB[S.cls].n}: ${JOB[S.cls].md}${S.adv?` · ${ADV[S.adv].n}: ${ADV[S.adv].md}`:` <span class="mut">(Lv.${ADV_LV}에 전직)</span>`}${(c=>Math.abs(c-1)>.005?` · <span title="직업마다 같은 장비에서 비슷한 전투력이 나오도록 맞추는 보정 (장비 수준에 따라 조금씩 바뀐다)">직업 공명 피해 ×${c.toFixed(2)}</span>`:'')(cbal())}${curFac()?`<br>세력 — <span style="color:${curFac().c}">${curFac().n}</span>: ${curFac().perk} <span style="color:#e3a08a">/ ${curFac().cost}</span>`:''}</p>
@@ -1159,7 +1194,7 @@ function specFor(lo,hi,opt){opt=opt||{};if(S.lv<100){S.lv=100;S.exp=0}S.bossW=BO
  if(opt.msg){toast(opt.msg(pw,p));return}toast(`스펙 세팅 — 전투력 ${fmt(pw)} · 장비 +${p} · 대성당 보스 승률 ${RAID.r1.ph.map(q=>Math.round(winP(pw/q.rec)*100)+'%').join(' / ')}`)}
 function autoEquip(it){if(!it||it.lv>S.lv)return false;const cur=S.eq[it.slot];if(!cur){S.eq[it.slot]=it;codexAdd(it);noteDrop(it);return true}const p0=stats().power;S.eq[it.slot]=it;if(stats().power>p0){codexAdd(it);noteDrop(it);if(cur.grade>0||cur.plus)addItem(cur,'심연 수색대','자동 장착으로 벗은 장비');return true}S.eq[it.slot]=cur;return false}
 function sendRes(res,from,title){S.mail.unshift({id:'p'+(uid++),t:Date.now(),from,title,res,item:null})}
-function addItem(it,from,title){codexAdd(it);noteDrop(it);if(S.inv.length<INV_MAX){S.inv.push(it);return true}return sendMail(it,from,title)}
+function addItem(it,from,title){codexAdd(it);noteDrop(it);if(S.inv.length<INV_MAX){it.nw=1;S.inv.push(it);try{renderTabs()}catch(e){}return true}return sendMail(it,from,title)}
 const SORTS=[['new','최신순'],['grade','등급순'],['lv','레벨순'],['slot','부위순'],['plus','강화순']];
 const SLOTI=Object.fromEntries(SLOTS.map((d,i)=>[d.k,i]));
 function sortInv(L){const a=L.map((it,i)=>[it,i]),by={new:(x,y)=>y[1]-x[1],grade:(x,y)=>y[0].grade-x[0].grade||y[0].lv-x[0].lv,lv:(x,y)=>y[0].lv-x[0].lv||y[0].grade-x[0].grade,slot:(x,y)=>SLOTI[x[0].slot]-SLOTI[y[0].slot]||y[0].grade-x[0].grade,plus:(x,y)=>y[0].plus-x[0].plus||y[0].grade-x[0].grade}[bsort];return a.sort(by).map(x=>x[0]).filter(it=>(bfil==='all'||UQG[it.slot]===bfil)&&(bslot==='all'||it.slot===bslot))}
@@ -1341,13 +1376,13 @@ if(BETA)document.body.classList.add('beta');
 const TABS0=[['home','메인'],['stat','상태'],['dungeon','던전'],['forge','대장간'],['build','빌드'],['market','거래소'],['raid','레이드'],['bag','가방'],['guild','길드/순위']];
 const TABS=BETA?TABS0.filter(t=>!BETA_OFF.includes(t[0])):TABS0;
 let tabKey='';
-function tabDots(){return{home:QUESTS.some(q=>!S.daily.claimed.includes(q.id)&&S.daily[q.id]>=q.goal),raid:S.lv>=100&&RAIDS.some(R=>raidOpen(R.id)&&!weekDone(R.id)&&S.rd[R.id].lastFail!==today()),market:!!S.sold}}
-function renderTabs(force){const d=tabDots(),tg=tutOn()?TUT[S.tut].go:'',k=tab+tg+JSON.stringify(d);if(!force&&k===tabKey)return;tabKey=k;$('#tabs').innerHTML=TABS.map(([t,n])=>{const lk=TABGATE[t]&&!gate(TABGATE[t]);return `<button role="tab" class="${lk?'tlk':''}${!lk&&tg===t&&tab!==t?' tutt':''}" aria-selected="${t===tab}" data-act="tab" data-arg="${t}" ${lk?`title="Lv.${GL[TABGATE[t]]}에 열린다"`:''}><span class="tl">${TICON[t]?img(TICON[t],'',''):''}${n}</span>${lk?`<small>Lv.${GL[TABGATE[t]]}</small>`:''}${d[t]&&!lk?'<i class="nd" title="새 소식"></i>':''}</button>`}).join('')+(()=>{const mo=MORE.includes(tab),md=MORE.some(t=>d[t]&&!(TABGATE[t]&&!gate(TABGATE[t]))),mt=MORE.includes(tg)&&!mo;return `<button role="tab" class="tmore${mt?' tutt':''}" aria-selected="${mo}" data-act="more"><span class="tl">${mo?(TABS.find(x=>x[0]===tab)||[0,'더보기'])[1]:'더보기'} ▴</span>${md?'<i class="nd"></i>':''}</button>`})()}
+function tabDots(){const nb=(S.inv||[]).filter(i=>i.nw).length;return{bag:nb,home:QUESTS.some(q=>!S.daily.claimed.includes(q.id)&&S.daily[q.id]>=q.goal),raid:S.lv>=100&&RAIDS.some(R=>raidOpen(R.id)&&!weekDone(R.id)&&S.rd[R.id].lastFail!==today()),market:!!S.sold}}
+function renderTabs(force){const d=tabDots(),tg=tutOn()?TUT[S.tut].go:'',k=tab+tg+JSON.stringify(d);if(!force&&k===tabKey)return;tabKey=k;$('#tabs').innerHTML=TABS.map(([t,n])=>{const lk=TABGATE[t]&&!gate(TABGATE[t]);return `<button role="tab" class="${lk?'tlk':''}${!lk&&tg===t&&tab!==t?' tutt':''}" aria-selected="${t===tab}" data-act="tab" data-arg="${t}" ${lk?`title="Lv.${GL[TABGATE[t]]}에 열린다"`:''}><span class="tl">${TICON[t]?img(TICON[t],'',''):''}${n}</span>${lk?`<small>Lv.${GL[TABGATE[t]]}</small>`:''}${d[t]&&!lk?(typeof d[t]==='number'?`<i class="nd nn" title="새 장비 ${d[t]}점">${d[t]>99?'99+':d[t]}</i>`:'<i class="nd" title="새 소식"></i>'):''}</button>`}).join('')+(()=>{const mo=MORE.includes(tab),md=MORE.some(t=>d[t]&&!(TABGATE[t]&&!gate(TABGATE[t]))),mt=MORE.includes(tg)&&!mo;return `<button role="tab" class="tmore${mt?' tutt':''}" aria-selected="${mo}" data-act="more"><span class="tl">${mo?(TABS.find(x=>x[0]===tab)||[0,'더보기'])[1]:'더보기'} ▴</span>${md?'<i class="nd"></i>':''}</button>`})()}
 const TICON={dungeon:'dungeon',forge:'forge',raid:'raid'};const MORE=['market','raid','guild'].filter(t=>!(BETA&&BETA_OFF.includes(t)));
 function moreSheet(){const d=tabDots();modal(`<h2>더보기</h2><div class="msheet">${MORE.map(t=>{const n=TABS.find(x=>x[0]===t)[1],lk=TABGATE[t]&&!gate(TABGATE[t]);return `<button class="btn${tab===t?' pri':''}" data-act="${lk?'':'moret'}" data-arg="${t}" ${lk?'disabled':''}>${TICON[t]?img(TICON[t],'',''):''}<span>${n}</span>${lk?`<small>Lv.${GL[TABGATE[t]]}</small>`:''}${d[t]&&!lk?'<i class="nd"></i>':''}</button>`}).join('')}</div>`)}
 function qstat(i){return i==='dungeon'?`${ZONES[S.zone].f} 수색 중 · 출정 가능`:i==='forge'?`강화석 ${fmt(S.stone)}개 보유`:i==='raid'?raidHome():`의뢰 ${S.daily.claimed.length}/${QUESTS.length} 완료`}
 const artH=()=>LOADED.sanctuary?`<img class="art" src="${esc(LOADED.sanctuary)}" alt="잿빛 감시탑 성소 내부">`:SANCT;
-function go(t){if(BETA&&BETA_OFF.includes(t))t='home';if(BETA&&t!==tab){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'tab/'+t,title:'탭 — '+t,event:true})}catch(e){}}if(t===tab&&t==='home'){window.scrollTo({top:0});}tab=t;if(t==='build')nScrollReq=true;if(S.tutSeen&&!S.tutSeen[t]){S.tutSeen[t]=true;save()}if(t==='market')S.sold=false;renderTabs(true);render();const v=$('#view');v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade');window.scrollTo({top:0,behavior:'auto'});try{document.scrollingElement.scrollTop=0}catch(e){}}
+function go(t){if(tab==='bag'&&t!=='bag'&&S.inv&&S.inv.some(i=>i.nw)){S.inv.forEach(i=>delete i.nw);save()}if(BETA&&BETA_OFF.includes(t))t='home';if(BETA&&t!==tab){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'tab/'+t,title:'탭 — '+t,event:true})}catch(e){}}if(t===tab&&t==='home'){window.scrollTo({top:0});}tab=t;if(t==='build')nScrollReq=true;if(S.tutSeen&&!S.tutSeen[t]){S.tutSeen[t]=true;save()}if(t==='market')S.sold=false;renderTabs(true);render();const v=$('#view');v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade');window.scrollTo({top:0,behavior:'auto'});try{document.scrollingElement.scrollTop=0}catch(e){}}
 const isMob=()=>matchMedia('(max-width:700px)').matches;let chatOpen=false;
 let CHATSEC=null;function placeChat(){const c=CHATSEC||(CHATSEC=document.querySelector('.chatsec'));if(!c)return;document.body.dataset.tab=tab;if(isMob()&&tab==='home'){const h=$('#view .hero');if(h&&c.parentNode!==h.parentNode)h.after(c);else if(!h&&c.parentNode!==$('#view'))$('#view').prepend(c);document.body.classList.remove('chatopen')}else if(c.parentNode!==document.body||c.nextElementSibling!==$('#chatfab')){document.body.insertBefore(c,$('#chatfab'))}document.body.classList.toggle('chatopen',chatOpen&&!(isMob()&&tab==='home'));const el=$('#clog');if(el)el.scrollTop=el.scrollHeight}
 addEventListener('resize',()=>{clearTimeout(window._pcT);window._pcT=setTimeout(placeChat,150)});
@@ -1632,6 +1667,8 @@ function roleH(full){partyS();const C=myCaps();
  <p class="small mut" style="margin:8px 0 0">패턴을 못 막으면 공략대원이 쓰러지고, 넷이 모두 쓰러지면 전멸한다. 힐러가 있으면 쓰러진 공략대원을 ${RREV}초 뒤 일으킨다. 장비는 화력에만 쓰이고, 버티는 힘은 역할과 노드 고유 패시브에서 나온다.</p>`:`<p class="small mut" style="margin:8px 0 0">공략대원 편성은 레이드 탭에서 한다.</p>`}</section>`}
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d&&d.pslot!=null){partyS();S.party[+d.pslot]=e.target.value||null;RODC={};save();render()}if(d&&d.ptac){const [id,i,k,f]=d.ptac.split(':');const pt=ptacOf(id,+i);const v=e.target.value;if(f==='j'){pt[+k]=v===''?null:{j:+v,c:'',R:{}}}else if(pt[+k]){const t=pt[+k];if(f==='c')t.c=v;else{const m=f.match(/^(tm|fm)(\d)$/);if(m){const w=+m[2];t.R[w]=t.R[w]||{tm:'',fm:''};t.R[w][m[1]]=v}}}RODC={};save();render()}});
 
+/* Lv.50 각성 · Lv.80 성흔으로 100레벨 전투력이 약 1.8배가 되므로 100 이후 콘텐츠 요구치도 같은 비율로 올린다 */
+const PUMPK=BETA?1:1.8;RAIDS.forEach(R=>R.ph.forEach(p=>p.rec=Math.round(p.rec*PUMPK)));
 const RAID=Object.fromEntries(RAIDS.map(r=>[r.id,r]));
 const RTGT={r1:[3,10,18],r2:[28,38,48,60]};
 RAIDS.forEach(r=>{r.ph.forEach((p,i)=>{const k=`${r.id}p${i}`;MONS[p.n]={k,s:p.s,d:p.t+'.',boss:1};IMAGE_CONFIG['mon-'+k]=`art/game/mon-${k}.png`;IMAGE_CONFIG['scene-'+k]=`art/game/scene/mon-${k}.webp`;IMG_LABEL['mon-'+k]='레이드 보스: '+p.n;IMG_LABEL['scene-'+k]='레이드 보스 그림: '+p.n});IMAGE_CONFIG['raid-'+r.id]=`art/game/raid-${r.id}.webp`;IMG_LABEL['raid-'+r.id]='레이드 배경: '+r.n});
@@ -1889,7 +1926,7 @@ const FIRSTG=['재의 맹세단','흑철 금고','상아탑 서고','검은 순�
 /* 요일 재료 던전 */
 const MDT=[{k:'all',n:'일식의 균열',d:'모든 재료와 일식 파편'},{k:'stone',n:'잿불 광맥',d:'강화석'},{k:'ess',n:'정수의 샘',d:'잿빛 정수'},{k:'shard',n:'혼의 우물',d:'영혼 파편'},{k:'stone',n:'잿불 광맥',d:'강화석'},{k:'ess',n:'정수의 샘',d:'잿빛 정수'},{k:'shard',n:'혼의 우물',d:'영혼 파편'}];
 const MDBASE={stone:40,ess:14,shard:26},MDN={stone:'강화석',ess:'잿빛 정수',shard:'영혼 파편',ecl:'일식 파편'};
-const mdRec=t=>Math.round(36000*1.13**(t-1));
+const mdRec=t=>Math.round(36000*PUMPK*1.13**(t-1));
 function mdRw(t){const m=MDT[new Date().getDay()],f=1.22**(t-1),o={};if(m.k==='all'){for(const k in MDBASE)o[k]=Math.round(MDBASE[k]*f*.5);o.ecl=1+Math.floor(t/3)}else o[m.k]=Math.round(MDBASE[m.k]*f);return o}
 const rwTxt=o=>Object.entries(o).map(([k,v])=>`${MDN[k]||k} ${fmt(v)}`).join(' · ');
 function mdRun(t){t=+t;if(S.lv<100||S.bossW<BOSSI)return;if(S.md.tickets<=0){toast('오늘의 입장권을 모두 썼다. 내일 다시 열린다.');return}const s=stats(),r=mdRec(t);
@@ -1897,7 +1934,7 @@ function mdRun(t){t=+t;if(S.lv<100||S.bossW<BOSSI)return;if(S.md.tickets<=0){toa
  const o=mdRw(t);for(const k in o){o[k]=Math.round(o[k]*TX('res'));S[k]+=o[k]}S.md.tickets--;S.md.best=Math.max(S.md.best||0,t);gainRep(15);toast(`${MDT[new Date().getDay()].n} ${t}단계 — ${rwTxt(o)}`);save();renderHeader();render()}
 
 /* ══════════ 기능 단계 해금 ══════════ */
-const GATE0=[{k:'adv',lv:10,n:'전직의 제단',d:'가방 탭에서 세 세력 중 하나에 서약하고 상위 직업으로 전직할 수 있다.'},{k:'forge',lv:10,n:'대장간 — 강화',d:'장비를 +20까지 강화할 수 있다. 실패가 쌓이면 불씨 게이지가 차올라 다음 강화가 확정된다.'},{k:'inject',lv:40,n:'대장간 — 옵션 재설정',d:'잿빛 정수와 일식 파편으로 장비의 접미사 한 줄을 다시 굴린다. 결과를 보고 고를 수 있다.'},{k:'market',lv:60,n:'거래소',d:'다른 방랑자와 장비와 재료를 사고판다.'},{k:'raid',lv:100,n:'문턱 너머',d:'레이드 「일식의 대성당」, 유적 던전 「서약자의 납골당」, 요일 재료 던전이 열린다. (검은 해의 문턱 보스 토벌 필요)'}];const GATE=BETA?GATE0.filter(g=>!BETA_OFF.includes(g.k)):GATE0;
+const GATE0=[{k:'adv',lv:10,n:'전직의 제단',d:'가방 탭에서 세 세력 중 하나에 서약하고 상위 직업으로 전직할 수 있다.'},{k:'forge',lv:10,n:'대장간 — 강화',d:'장비를 +20까지 강화할 수 있다. 실패가 쌓이면 불씨 게이지가 차올라 다음 강화가 확정된다.'},{k:'inject',lv:40,n:'대장간 — 옵션 재설정',d:'잿빛 정수와 일식 파편으로 장비의 접미사 한 줄을 다시 굴린다. 결과를 보고 고를 수 있다.'},{k:'awk',lv:50,n:'궁극기 각성',d:'궁극형 스킬이 각성한다. 빌드의 궁극형 칸이 빛나고, 강화된 궁극기로 싸운다.'},{k:'market',lv:60,n:'거래소',d:'다른 방랑자와 장비와 재료를 사고판다.'},{k:'sig',lv:80,n:'성흔 칸',d:'가방 장착 장비 아래에 성흔 칸이 열린다. 세력과 상관없이 성흔 하나를 새겨 전투력을 크게 올린다.'},{k:'raid',lv:100,n:'문턱 너머',d:'레이드 「일식의 대성당」, 유적 던전 「서약자의 납골당」, 요일 재료 던전이 열린다. (검은 해의 문턱 보스 토벌 필요)'}];const GATE=BETA?GATE0.filter(g=>!BETA_OFF.includes(g.k)&&g.k!=='awk'&&g.k!=='sig'):GATE0;
 const GL=Object.fromEntries(GATE.map(g=>[g.k,g.lv]));
 const gate=k=>S.lv>=GL[k];
 const TABGATE={forge:'forge',market:'market',raid:'raid'};
@@ -1906,7 +1943,7 @@ const TUT=[
  {n:'첫 수색',t:'던전 탭을 열어 방랑자가 싸우는 모습을 본다',d:'사냥은 저절로 진행된다. 창을 닫아도 최대 24시간까지 오프라인 수색이 이어진다.',go:'dungeon',ok:()=>!!S.tutSeen.dungeon},
  {n:'장비 확인',t:'가방 탭에서 장착한 장비를 본다',d:'더 강한 장비는 자동으로 장착된다. 장비 칸을 누르면 접두사 · 접미사와 효과를 볼 수 있다.',go:'bag',ok:()=>!!S.tutSeen.bag},
  {n:'첫 노드',t:'빌드 탭에서 노드 포인트를 쓴다',d:'레벨이 오르면 포인트가 생긴다. 노드를 찍을수록 전투력이 오른다.',go:'build',ok:()=>S.build.nodes.length>1},
- {n:'첫 전선 보스',t:'B1F 보스 「'+'{boss}'+'」를 쓰러뜨린다',d:'Lv.8부터 도전할 수 있다. 전선 보스를 쓰러뜨려야 다음 층이 열리고 레벨 상한이 풀린다.',go:'dungeon',z:0,lv:8,ok:()=>S.bossW>=1},
+ {n:'첫 전선 보스',t:'B1F 보스 「'+'{boss}'+'」를 쓰러뜨린다',d:'레벨과 상관없이 전투력이 보스 전투력을 넘으면 바로 쓰러뜨린다. 전선 보스를 쓰러뜨려야 다음 층이 열리고 레벨 상한이 풀린다.',go:'dungeon',z:0,lv:8,ok:()=>S.bossW>=1},
  {n:'첫 강화',t:'대장간에서 장비를 한 번 강화한다',d:'Lv.10에 대장간이 열린다. +10까지는 반드시 성공하고, 강화석은 사냥과 분해로 모은다.',go:'forge',lv:10,ok:()=>SLOTS.some(d=>S.eq[d.k]&&S.eq[d.k].plus>0)},
  {n:'전직',t:'전직의 제단에서 세력에 서약한다',d:'Lv.10에 가방 탭의 전직의 제단이 열린다. 상위 직업을 고르면 전용 스킬과 장비 효과가 깨어난다.',go:'bag',lv:10,ok:()=>!!S.adv}];
 const TUTRW=i=>({gold:800*(i+1),stone:8*(i+1)});
@@ -2010,7 +2047,9 @@ function csH(){if(!BETA)return '';const u=csUser();
  :`<p class="small mut" style="margin:0 0 8px">구글 계정을 연결하면 기록이 클라우드에 저장된다. 다른 기기 · 다른 브라우저에서 같은 계정으로 연결하면 그대로 이어서 할 수 있다. 연결한 계정의 이메일은 로그인에만 쓰이고 다른 사람에게 보이지 않는다.</p><div class="acts"><button class="btn pri" data-act="cslink">구글 계정 연결</button></div>`}</fieldset>`}
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
-const PATCH=[
+const PATCH0=[
+ {v:13,d:'12월 24일 밤 ⑪',L:['<b>전선 보스는 레벨과 상관없이</b> 전투력만 넘으면 쓰러뜨린다','<b>새 장비 표시</b> — 새로 얻은 장비가 있으면 가방 탭에 개수가 뜨고, 가방에서 NEW 표시로 보인다 (가방을 나가면 사라진다)']},
+ {v:12,s:1,d:'12월 24일 밤 ⑩',L:['<b>Lv.50 궁극기 각성</b> — 궁극형이 각성해 빌드 칸이 빛나고, 궁극형 계수 +70% · 잿불 소모 -15% · 모든 피해 +25% (전투력 약 +20~30%)','<b>Lv.80 성흔 칸</b> — 가방 장착 장비 아래 새 칸. 세력과 상관없이 성흔 4종 중 하나를 새겨 전투력 약 +45~60%, 언제든 무료로 바꿀 수 있다','100 이후 레이드 · 재료 던전 요구 전투력도 그만큼 함께 올렸다']},
  {v:11,d:'12월 24일 밤 ⑨',L:['<b>전직 초기화 무료</b> — 가방 → 전직의 제단에서 「서약 되돌리기」로 언제든 공짜로 다른 전직을 고를 수 있다']},
  {v:10,d:'12월 24일 밤 ⑧',L:['(베타판) <b>버그 · 의견 보내기</b>에 「보내기」 버튼 — 카톡 없이 만든 사람에게 바로 전달된다']},
  {v:9,d:'12월 24일 밤 ⑦',L:['설정 → 기본에 <b>패치 소식</b> 버튼 — 지난 패치 내용을 언제든 다시 볼 수 있다']},
@@ -2021,7 +2060,7 @@ const PATCH=[
  {v:4,d:'12월 24일 밤 ②',L:['레이드 전술의 「언제 · 어디에」 선택지가 고른 대응에 맞는 말로 바뀌었다 (예: 도발 — 내려치기 직전에 시선을 끈다). 어느 말도 틀려 보이지 않으니, 답은 여전히 직접 맞서 보며 찾아야 한다']},
  {v:3,d:'12월 24일 밤',L:['꼬임이 있는 레이드 패턴은 이제 <b>신호 안에 규칙</b>이 있다 — 신호의 각 부분이 언제 · 어디에를 정한다. 비교하며 규칙을 찾아내자','그래서 모르데인 · 검은 코로나 · 잿빛 쌍둥이 · 서약의 사슬 · 솔 니그룸의 정답이 새로 정해졌다 (실험 노트 초기화, 이미 잡은 보스의 완성 공략은 그대로 쓸 수 있다)']},
  {v:2,d:'12월 24일 저녁',L:['레이드 패턴을 <b>완벽히 파훼</b>하면(무엇으로 · 언제 · 어디에 모두 정답) 공략대 피해가 <b>0</b>이 된다','패치 알림 창이 생겼다 — 새 소식이 있으면 입장할 때 한 번 보여 준다']},
- {v:1,d:'12월 24일',L:['레이드 역할이 4개로 바뀌었다 — 딜러 · 탱커 · 힐러 · 서포터. 전직마다 레이드 <b>본업</b>이 있고, 노드 고유 패시브는 본업 역할의 것만 쓰인다','레이드 <b>공략 연구</b> — 누가 · 무엇으로 막을지는 패턴의 성질로 추리하고, 신호마다 언제 · 어디에는 직접 맞서 보며 <b>실험 노트</b>의 공략대 피해로 찾는다','보스마다 꼬임이 있다 — 표식 · 신호 조합 · 2페이즈 · 순서 · 가짜 신호','보스를 한 번 처치하면 <b>완성 공략</b>이 저장되고 <b>소탕</b>으로 바로 끝낼 수 있다','용병 고용이 <b>무료</b>가 되었다','노드 지도 간격을 넓혔고, 크게 열기에서 <b>✎ 길찍기</b>로 끌어서 한꺼번에 찍을 수 있다','노드를 회수하면 그 노드를 거쳐 찍은 노드도 함께 회수된다','사냥에서 몹이 쓰러지면 다음 몹이 바로 나온다']}];
+ {v:1,d:'12월 24일',L:['레이드 역할이 4개로 바뀌었다 — 딜러 · 탱커 · 힐러 · 서포터. 전직마다 레이드 <b>본업</b>이 있고, 노드 고유 패시브는 본업 역할의 것만 쓰인다','레이드 <b>공략 연구</b> — 누가 · 무엇으로 막을지는 패턴의 성질로 추리하고, 신호마다 언제 · 어디에는 직접 맞서 보며 <b>실험 노트</b>의 공략대 피해로 찾는다','보스마다 꼬임이 있다 — 표식 · 신호 조합 · 2페이즈 · 순서 · 가짜 신호','보스를 한 번 처치하면 <b>완성 공략</b>이 저장되고 <b>소탕</b>으로 바로 끝낼 수 있다','용병 고용이 <b>무료</b>가 되었다','노드 지도 간격을 넓혔고, 크게 열기에서 <b>✎ 길찍기</b>로 끌어서 한꺼번에 찍을 수 있다','노드를 회수하면 그 노드를 거쳐 찍은 노드도 함께 회수된다','사냥에서 몹이 쓰러지면 다음 몹이 바로 나온다']}];const PATCH=PATCH0.filter(p=>!(BETA&&p.s));
 const PATCH_V=PATCH[0].v;let PPEND=false;
 function patchCheck(){if(!S||window.__NOPATCH)return;if(S.pv==null){/* 막 시작한 모험가는 지난 소식을 건너뛴다 */if((S.lv||1)<5){S.pv=PATCH_V;save();return}S.pv=0}if(S.pv>=PATCH_V)return;if($('#mb').classList.contains('open')){PPEND=true;return}patchShow()}
 function patchShow(all){const L=all?PATCH:PATCH.filter(p=>p.v>(S.pv||0));S.pv=PATCH_V;save();
@@ -2032,7 +2071,7 @@ function welcome(){if(S.tutHi||S.tut!==0||S.tutOff)return;S.tutHi=true;save();
  <p style="margin:0 0 12px">검은 일식이 하늘을 삼킨 뒤, 땅 아래 열 개의 전선이 열렸다. 그대는 그 끝, 검은 해의 문턱까지 내려가야 한다.</p>
  <ul class="welc"><li><b>싸움은 저절로 진행된다.</b> 방랑자는 지금 이 순간에도 B1F에서 사냥하고 있다.</li><li><b>창을 닫아도 괜찮다.</b> 최대 24시간까지 오프라인 수색이 이어지고, 돌아오면 보고서를 받는다.</li><li><b>할 일을 모르겠다면</b> 화면 위쪽의 안내와 「오늘의 목표」를 누르면 된다.</li></ul>
  <div class="acts"><button class="btn pri" data-act="tutstart">수색을 시작한다</button></div></div>`)}
-const GTAB={adv:'bag',forge:'forge',inject:'forge',market:'market',raid:'raid'};
+const GTAB={awk:'build',sig:'bag',adv:'bag',forge:'forge',inject:'forge',market:'market',raid:'raid'};
 const GPREV={forge:['장비를 +20까지 강화한다 — +10까지는 반드시 성공','실패하면 불씨 게이지가 차오르고, 가득 차면 다음 강화가 확정된다','장비 계승으로 강화 단계를 새 장비로 옮긴다','Lv.40부터 옵션 재설정 · 최고 단계 올리기가 열린다'],
  market:['다른 방랑자와 장비 · 재료를 사고판다','쓰지 않는 영웅 이상 장비를 골드로 바꾼다','시세를 보고 필요한 재료를 사 모은다']};
 function lockedView(t){const k=TABGATE[t],g=GATE.find(x=>x.k===k),pct=Math.min(100,Math.round((S.lv-1)/(g.lv-1)*100)),L=GPREV[t]||[];
@@ -2041,6 +2080,7 @@ function lockedView(t){const k=TABGATE[t],g=GATE.find(x=>x.k===k),pct=Math.min(1
  ${L.length?`<p class="small amb" style="margin:0 0 6px">열리면 할 수 있는 것</p><ul class="lkl">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  <p class="small mut" style="margin:12px 0 10px">지금 할 일 — ${goalTxt()}</p><button class="btn pri" data-act="goal">다음 목표로</button></section>`}
 function gateUp(a,b,quiet){const g=GATE.filter(x=>x.lv>a&&x.lv<=b);if(!g.length)return g;g.forEach(x=>sys(`새로운 길이 열렸다 — ${x.n}`));
+ if(!quiet&&g.some(x=>x.k==='awk')){setTimeout(awkShow,400);renderTabs(true);return g}
  if(!quiet)setTimeout(()=>modal(`<div class="story"><span class="small amb">Lv.${b} 달성</span><h2>새로운 길이 열렸다</h2>${g.map(x=>`<div class="gup"><p style="margin:0"><b class="amb">${x.n}</b><br><span class="small">${x.d}</span></p>${x.k==='raid'&&S.bossW<BOSSI?'':`<button class="btn pri sm" data-act="gogate" data-arg="${GTAB[x.k]}">바로 가기</button>`}</div>`).join('')}<div class="acts"><button class="btn" data-act="close">나중에</button></div></div>`),400);renderTabs(true);return g}
 const gateBtns=g=>g.length?`<div class="acts" style="margin:6px 0 0">${[...new Set(g.map(x=>GTAB[x.k]))].map(t=>`<button class="btn sm" data-act="gogate" data-arg="${t}">${TABS.find(x=>x[0]===t)[1]} 열기</button>`).join('')}</div>`:'';
 /* ══════════ 저장 안전장치 ══════════ */
@@ -2080,7 +2120,7 @@ function confirmSwap(box,b,act,arg,label){$(box).innerHTML=`<div class="bkc"><p 
 
 /* ══════════ 전선 보스 ══════════ */
 const bossP=i=>ZONES[i].bp||Math.round(ZONES[i].rec*1.45);
-const bossReady=i=>i<BOSSI&&i===S.bossW&&S.lv>=ZONES[i].lv[1]-2&&effPow(i,true)>=bossP(i);
+const bossReady=i=>i<BOSSI&&i===S.bossW&&effPow(i,true)>=bossP(i);
 function bossWin(i){const z=ZONES[i];const ex=Math.round(need(S.lv)*.6),g=Math.round(z.gold*400*TX('res')),it=mkItem(z.lv[1],3);S.gold+=g;addItem(it,'전선 보급대','보스 토벌 전리품');gainRep(30);const lv0=S.lv;S.bossW=i+1;addExp(ex,true);
  if(i+1<BOSSI||S.lv>=100){S.zone=i+1;S.since=Date.now()}if(S.bossW>=BOSSI&&S.lv>=100&&!S.t100)S.t100=Date.now();return{ex,g,it,lv0}}
 function autoBoss(){const bi=S.bossW;if(!(bi<BOSSI&&S.zone===bi&&bossReady(bi)))return;if(effPow(bi,true)<bossP(bi))return;const z=ZONES[bi],b=z.boss;
@@ -2285,7 +2325,7 @@ function bossPanel(i){const z=ZONES[i],b=z.boss;if(!b)return '';const done=i<S.b
  const ep=effPow(i,true);
  return `<section class="bq zt${i}"><div class="bqi">${monSvg(b.n)}</div><div class="bqt"><span class="small amb">전선 보스</span><b>${b.n}</b>
  <span class="small">보스 <b class="amb">${fmt(bp)}</b> · 내 전투력 <b class="${ep>=bp?'ok':'bad'}">${fmt(ep)}</b>${ep<bp?` <span class="bad">−${fmt(bp-ep)}</span>`:' <span class="ok">곧 자동 토벌</span>'}</span></div>
- <button class="btn sm ${ready?'pri':''}" data-act="boss" data-arg="${i}" ${ready?'':'disabled'}>${ready?'토벌':i>S.bossW?'이전 보스 먼저':S.lv<z.lv[1]-2?`Lv.${z.lv[1]-2} 필요`:'전투력 부족'}</button>
+ <button class="btn sm ${ready?'pri':''}" data-act="boss" data-arg="${i}" ${ready?'':'disabled'}>${ready?'토벌':i>S.bossW?'이전 보스 먼저':'전투력 부족'}</button>
  <details class="bqd"><summary class="small">이야기</summary><p class="lore small" style="margin:6px 0 0">${b.d}</p></details></section>`}
 
 function grades(i){return ZG[i]}
@@ -2445,10 +2485,10 @@ V.bag=()=>{const s=stats(),j=JOB[S.cls],a=S.adv&&ADV[S.adv],f=curFac();return `<
 <div class="eqc"><div class="portrait">${clsImg(S.adv||S.cls,S.sex)}</div><b style="font-size:15px">${esc(S.name)}</b><span class="small mut">${a?a.n:j.n} · Lv.${S.lv}</span><span class="small amb">전투력 ${fmt(s.power)}</span></div>
 <button class="eqs eqdex" style="grid-column:2/5;grid-row:6;--c:#6a5a40" data-act="codex"><span class="sl">장비 도감</span><span class="in" style="color:var(--amb)">${S.codex.length} / ${SLOTS.length*6}</span></button></div>
 <div class="eqsum"><span>장착 ${Object.values(S.eq).filter(Boolean).length} / ${SLOTS.length}</span><span>공격력 <b>${fmt(s.atk)}</b></span><span>방어력 <b>${fmt(s.def)}</b></span><span>체력 <b>${fmt(s.hp)}</b></span><span>치명타 <b>${(+s.crit).toFixed(1).replace(/\.0$/,'')}%</b></span></div>
-<div class="eqlg"><span><i style="background:#c77dff"></i>고유효과</span><span><i style="background:linear-gradient(90deg,#ff6b6b,#ffd43b,#74c0fc)"></i>특수효과</span><span><i style="background:#8ce99a"></i>전직 각인 발동</span><span><i style="background:#5a5248"></i>전직 각인 (다른 직업)</span></div>
+<div class="eqlg"><span><i style="background:#c77dff"></i>고유효과</span><span><i style="background:linear-gradient(90deg,#ff6b6b,#ffd43b,#74c0fc)"></i>특수효과</span><span><i style="background:#8ce99a"></i>전직 각인 발동</span><span><i style="background:#5a5248"></i>전직 각인 (다른 직업)</span></div>${sigSlotH()}
 <div class="bagh"><h2 style="margin:16px 0 8px">소지품 <span class="small mut">${S.inv.length} / ${INV_MAX} — 가득 차면 새 전리품은 우편함으로 간다</span></h2></div>
 ${S.mail.length?`<button class="mailbar" data-act="mail"><span>우편함에 받지 않은 우편 <b>${S.mail.length}</b>통</span><span class="amb">열기 →</span></button>`:''}<div class="btool"><button class="btn${bpan==='bulk'?' pri':''}" data-act="bpan" data-arg="bulk">일괄 분해 ${bpan==='bulk'?'▴':'▾'}</button><button class="btn${bpan==='auto'?' pri':''}" data-act="bpan" data-arg="auto">자동 분해 <span class="small">${asvS().on?asvS().g.map(g=>RAR[g].t).join('·')||'꺼짐':'꺼짐'}</span> ${bpan==='auto'?'▴':'▾'}</button><button class="btn" data-act="salvlog">분해 복구${S.salvLog&&S.salvLog.length?` (${S.salvLog.length})`:''}</button></div>${bpan==='bulk'?bulkH():''}${bpan==='auto'?asvH():''}${sortBar()}
-<div class="bag">${sortInv(S.inv).map(i=>`<button style="--c:${RAR[i.grade].c}" data-act="item" data-arg="${i.id}" class="bgi">${icoH(i)}<span class="bgt">${nm(i)}${i.plus?` <span class="l-enh">+${i.plus}</span>`:''}<span class="mut">${SLOT[i.slot].n} · Lv.${i.lv} · ${RAR[i.grade].t}${S.lv<i.lv?' <span style="color:#e3a08a">착용 불가</span>':''}</span></span></button>`).join('')||'<p class="mut">해당하는 장비가 없다.</p>'}</div></section>`};
+<div class="bag">${sortInv(S.inv).map(i=>`<button style="--c:${RAR[i.grade].c}" data-act="item" data-arg="${i.id}" class="bgi${i.nw?' nwi':''}">${i.nw?'<span class="nwb">NEW</span>':''}${icoH(i)}<span class="bgt">${nm(i)}${i.plus?` <span class="l-enh">+${i.plus}</span>`:''}<span class="mut">${SLOT[i.slot].n} · Lv.${i.lv} · ${RAR[i.grade].t}${S.lv<i.lv?' <span style="color:#e3a08a">착용 불가</span>':''}</span></span></button>`).join('')||'<p class="mut">해당하는 장비가 없다.</p>'}</div></section>`};
 
 {const _bagEq=V.bag;V.bag=()=>btab==='mat'?`<h2 style="font-size:24px;margin-bottom:12px">가방</h2><section class="panel box">${bagTabs()}${matsH()}</section>`:_bagEq()}
 V.guild=()=>{const rk=RANK.map(([n,f])=>({n,f})).concat([{n:S.name,f:S.fame,me:1}]).sort((a,b)=>b.f-a.f);
@@ -2670,7 +2710,7 @@ function cdPaint(){const now=performance.now();document.querySelectorAll('.skbar
 setInterval(()=>{if(!document.hidden&&document.querySelector('.skbar .skc[data-cd]'))cdPaint()},100);
 function skBarH(){const B=S.build,s=stats(),eg=emberGain(s);const row=(id,kind)=>{const k=SK[id];if(!k)return '';const ult=kind==='ult';
  const cd=(kind==='main'||kind==='sub')?skCd(id,s):0;
- return `<div class="skc ${kind}" data-sk="${id}"${cd?` data-cd="${cd.toFixed(2)}"`:''}><span class="skk">${{basic:'기본',main:'주력',sub:'보조',ult:'궁극'}[kind]}</span><b>${esc(k.n)}</b><span class="ske">${kind==='basic'?`잿불 +${eg.toFixed(eg<10?1:0)}/타`:cd?`<i class="skcd"><i class="skcdf" style="width:100%"></i><em class="skcdt">준비</em></i><small class="skcl">쿨 ${cd%1?cd.toFixed(1):cd}초</small>`:ult?`<i class="skeb"><i id="skemb" style="width:${Math.min(100,EMB/ultNeed(s.M,id)*100)}%"></i><em id="skemt">잿불 ${Math.floor(Math.min(EMB,ultNeed(s.M,id)))} / ${ultNeed(s.M,id)}</em></i>`:'—'}</span></div>`};
+ return `<div class="skc ${kind}${ult&&awkOn()?' awk':''}" data-sk="${id}"${cd?` data-cd="${cd.toFixed(2)}"`:''}><span class="skk">${ult&&awkOn()?'각성':{basic:'기본',main:'주력',sub:'보조',ult:'궁극'}[kind]}</span><b>${esc(k.n)}</b><span class="ske">${kind==='basic'?`잿불 +${eg.toFixed(eg<10?1:0)}/타`:cd?`<i class="skcd"><i class="skcdf" style="width:100%"></i><em class="skcdt">준비</em></i><small class="skcl">쿨 ${cd%1?cd.toFixed(1):cd}초</small>`:ult?`<i class="skeb"><i id="skemb" style="width:${Math.min(100,EMB/ultNeed(s.M,id)*100)}%"></i><em id="skemt">잿불 ${Math.floor(Math.min(EMB,ultNeed(s.M,id)))} / ${ultNeed(s.M,id)}</em></i>`:'—'}</span></div>`};
  return `<div class="skbar">${row(B.basic,'basic')}${(B.main||[]).map(i=>row(i,'main')).join('')}${(B.sub||[]).map(i=>row(i,'sub')).join('')}${row(B.ult,'ult')}</div>`}
 function skFlash(k){if(!k)return;const e=document.querySelector(`.skbar [data-sk="${k}"]`);if(!e)return;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 const emberGain=s=>{const bs=SK[S.build.basic];return bs?(bs.ember||10)*(1+EEF((s.M&&s.M.ember)||0)/100):0};
@@ -2875,7 +2915,7 @@ btab:a=>{btab=a;render()},matop:a=>{matOpen=matOpen===a?null:a;render()},bfil:a=
 pilall:()=>{pilOpen=!pilOpen;const b=$('#pilbox');if(b)b.innerHTML=pilH()},
  more:()=>moreSheet(), moret:a=>{closeM();go(a)},
  fxmode:a=>{S.fxMode=a;save();settings('base')},
- fbopen:()=>fbModal(), fbsend:()=>fbSend(), rptopen:()=>rptOpen(), rptf:a=>{RPTF=a;rptDraw()}, rptdone:a=>rptDone(a), rptdel:a=>rptDel(a), rptcode:a=>{const x=RPT.find(r=>r.id===a);if(x)copyAny(x.code)}, fbkind:a=>{fbKind=a;const t=$('#fbt');if(t)S.fbDraft=t.value;fbModal()}, fbcopy:async()=>copyAny(await fbText()), fbshare:async()=>{const t=await fbText();try{await navigator.share({title:'잿더미의 서약 의견',text:t})}catch(e){}}, sndtest:()=>SFX.test(),
+ fbopen:()=>fbModal(), sigopen:()=>sigModal(), sigpick:a=>sigPick(a), awkshow:()=>awkShow(), fbsend:()=>fbSend(), rptopen:()=>rptOpen(), rptf:a=>{RPTF=a;rptDraw()}, rptdone:a=>rptDone(a), rptdel:a=>rptDel(a), rptcode:a=>{const x=RPT.find(r=>r.id===a);if(x)copyAny(x.code)}, fbkind:a=>{fbKind=a;const t=$('#fbt');if(t)S.fbDraft=t.value;fbModal()}, fbcopy:async()=>copyAny(await fbText()), fbshare:async()=>{const t=await fbText();try{await navigator.share({title:'잿더미의 서약 의견',text:t})}catch(e){}}, sndtest:()=>SFX.test(),
  skauto:()=>{const p0=stats().power;autoSkills();S.skAuto=true;save();renderAll();const d=stats().power-p0;toast(d>0?`추천 스킬로 맞췄다 — 전투력 +${fmt(d)}`:'이미 가장 강한 조합이다 — 앞으로도 자동으로 맞춘다')},
  trpick:a=>{const [i,id]=a.split(':');S.skAuto=false;S.build.traits[+i]=id||null;save();closeM();renderAll()},
  node:a=>{if(!ND[a])return;if(NF.on){if(selNode===a&&!S.build.nodes.includes(a)&&nodeAvail(a)&&ptsInfo().left>=ND[a].c){A.nbuy(a);selNode=a;nfRefresh();return}selNode=a;nfRefresh();return}const m=document.querySelector('.nmap'),sl=m?m.scrollLeft:0,st=m?m.scrollTop:0;selNode=a;render();const m2=document.querySelector('.nmap');if(m2){m2.scrollLeft=sl;m2.scrollTop=st}}, nzoom:a=>{a=+a;if(!a){selNode=ROOT();nZoom=Math.max(nZoom,1.6)}else nZoom=Math.max(1,Math.min(3,nZoom+(a>0?.6:-.6)));nScrollReq=true;render()},

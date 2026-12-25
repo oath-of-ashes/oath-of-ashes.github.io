@@ -669,7 +669,7 @@ function resMod(r){const m={};for(const k in r.mod){const v=r.mod[k];m[k]=v===1&
 const complete=it=>{const L=[it.o,...it.inj].filter(Boolean);return L.length?Math.round(L.reduce((a,l)=>a+l.v/lcap(l.k,it.lv,l===it.o),0)/L.length*100):0};
 const ZG=Array.from({length:10},(_,i)=>{const w=[0,.26+.004*i,.1+.01*i,.018+.004*i,.002+.0005*i,.0002*i/9];w[0]=1-w.slice(1).reduce((a,b)=>a+b,0);return w}).concat([[.47928,.33,.17,.02,.00062,.0001]]);
 /* ══ 난이도 단계 (테섭) — 같은 사냥터를 더 어렵게: 권장 전투력 · 보상이 함께 오른다 ══ */
-const ZT=[{n:'일반',r:1,gold:1,exp:1,m:1,q:0,c:'var(--mut)'},{n:'어려움',r:2.2,gold:1.8,exp:1.6,m:1.6,q:1,c:'#e0b060'},{n:'악몽',r:5,gold:3,exp:2.4,m:2.4,q:2,c:'#e06a4a'},{n:'심연',r:11,gold:5,exp:3.5,m:3.5,q:3,c:'#c04aff'}];
+const ZT=[{n:'일반',r:1,gold:1,exp:1,m:1,q:0,c:'var(--mut)'},{n:'어려움',r:4,gold:2.5,exp:2,m:2,q:1,c:'#e0b060'},{n:'악몽',r:15,gold:5,exp:3.5,m:3.5,q:2,c:'#e06a4a'},{n:'심연',r:50,gold:10,exp:6,m:6,q:3,c:'#c04aff'}];
 const ztOf=i=>(!BETA&&typeof S!=='undefined'&&S&&S.zt&&S.zt[i])|0;
 const ztM=i=>ZT[ztOf(i)];
 ZONES.forEach((z,i)=>{const b={rec:z.rec,gold:z.gold,exp:z.exp};z.base=b;Object.defineProperty(z,'rec',{get(){return Math.round(b.rec*ztM(i).r)},set(v){b.rec=v},configurable:true});Object.defineProperty(z,'gold',{get(){return b.gold*ztM(i).gold},set(v){b.gold=v},configurable:true});Object.defineProperty(z,'exp',{get(){return b.exp*ztM(i).exp},set(v){b.exp=v},configurable:true})});
@@ -681,7 +681,7 @@ function ztNeed(i,t){return !ztBase(i)?`${ZONES[i].boss?ZONES[i].boss.n+' 토벌
 function ztH(i,s,big){if(BETA||!zoneOpen(i))return '';const t=ztOf(i),T=ZT[t];
  return `<div class="ztw"${big?' style="margin:8px 0"':''}><div class="chips ztc">${ZT.map((x,k)=>{const ok=ztOpen(i,k,s.power);return `<button aria-pressed="${t===k}" data-act="ztier" data-arg="${i}:${k}" ${ok?'':'disabled'} title="${ok?'권장 '+fmt(zRecAt(i,k)):ztNeed(i,k)}" style="${t===k?'':`color:${x.c}`}">${ok?'':'🔒 '}${x.n}${big?` <span class="small">${fmt(zRecAt(i,k))}</span>`:''}</button>`}).join('')}</div>
  ${t?`<span class="small" style="color:${T.c}">${T.n} — 권장 ×${T.r} · 골드 ×${T.gold} · 경험치 ×${T.exp} · 재료 ×${T.m} · 희귀 이상 장비가 더 자주 나온다</span>`:big?'<span class="small mut">위 단계를 열면 같은 사냥터를 더 높은 권장 전투력과 보상으로 돌 수 있다</span>':''}</div>`}
-function rollGrade(zi){let w=ZG[Math.max(0,Math.min(ZG.length-1,zi|0))];{const q=ztM(zi|0).q;if(q){w=w.map((x,g)=>g>=3?x*1.6**q:g===2?x*1.25**q:x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}}const rm=TX('rare');if(rm!==1){w=w.map((x,g)=>g>=3?x*rm:g===2?x*Math.sqrt(rm):x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}let r=Math.random();for(let g=5;g>=0;g--){r-=w[g];if(r<0)return g}return 0}
+function rollGrade(zi){let w=ZG[Math.max(0,Math.min(ZG.length-1,zi|0))];{const q=ztM(zi|0).q;if(q){w=w.map((x,g)=>g>=3?x*1.8**q:g===2?x*1.3**q:x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}}const rm=TX('rare');if(rm!==1){w=w.map((x,g)=>g>=3?x*rm:g===2?x*Math.sqrt(rm):x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}let r=Math.random();for(let g=5;g>=0;g--){r-=w[g];if(r<0)return g}return 0}
 const iname=it=>`${it.aw?'각성한 ':''}${it.name}${it.plus?' +'+it.plus:''}`;
 const _v=0,value=it=>Math.round((it.cx?1.3:1)*(20+it.lv*12)*2.1**it.grade*1.12**it.plus*(it.uq?1.6:1)*(.5+complete(it)/100)*(resOf(it)?1.5:1)*(it.aw?3:1)/10)*10;
 const gtag=g=>`<span class="tag" style="color:${RAR[g].c}">${RAR[g].t}</span>`;
@@ -1058,7 +1058,11 @@ const gearT=()=>{const a=SLOTS.reduce((t,d)=>{const it=S.eq[d.k];return t+(it?it
 const gearA=()=>SLOTS.reduce((t,d)=>{const it=S.eq[d.k];return t+(it?it.grade+Math.min(20,it.plus)/20+(it.aw?.5:0):0)},0)/SLOTS.length;
 /* 낮은 장비(희귀 +20 ≈ 3.0) 구간 보정 — 3.0에서 CBAL×CBALL, 4.6(전설 +12)에서 CBAL로 서서히 옮겨 간다 */
 let CBALL={"c_spire": 1.177, "c_ash": 0.895, "c_iron": 1.031, "p_iron": 1.214, "p_ash": 1.217, "p_spire": 1.292, "r_ash": 1.184, "w_spire": 1.07, "w_iron": 1.029, "w_ash": 0.899, "a_spire": 0.868, "a_ash": 0.868, "r_spire": 0.963, "a_iron": 0.868, "m_spire": 0.841, "r_iron": 1.24, "m_iron": 0.725, "m_ash": 0.739};
-const cbal=()=>{const k=S.adv||S.cls,a=gearA();if(a<4.6){const u=Math.max(0,Math.min(1,(4.6-a)/1.6));return (CBAL[k]||1)*Math.pow(CBALL[k]||1,u)}return (CBAL[k]||1)*Math.pow(CBALX[k]||1,gearT())};
+/* 100 이후 직업 성장 보정 — 대성당까지 걸리는 시간을 직업끼리 맞춘다 */
+let CBAL100={warrior:1.12,archer:1.35,mage:1.35,paladin:.9};
+const cbal100=()=>S.lv>=100?(CBAL100[S.cls]||1):1;
+const cbal=()=>cbal100()*cbal0();
+const cbal0=()=>{const k=S.adv||S.cls,a=gearA();if(a<4.6){const u=Math.max(0,Math.min(1,(4.6-a)/1.6));return (CBAL[k]||1)*Math.pow(CBALL[k]||1,u)}return (CBAL[k]||1)*Math.pow(CBALX[k]||1,gearT())};
 /* 최고 장비(신화 +20 · 각성) 구간 추가 보정 — 장비 수준에 따라 CBAL에서 CBAL×CBALX로 서서히 옮겨 간다 */
 let CBALX={"w_ash": 1.077, "w_iron": 1.177, "w_spire": 0.898, "a_ash": 1.271, "a_iron": 1.286, "a_spire": 1.279, "r_ash": 1.825, "r_iron": 1.694, "r_spire": 1.717, "m_ash": 1.468, "m_iron": 1.293, "m_spire": 1.474, "p_ash": 1.128, "p_iron": 1.048, "p_spire": 1.129, "c_ash": 1.388, "c_iron": 1.291, "c_spire": 1.334};
 let CBAL={"warrior": 0.937, "archer": 0.886, "rogue": 1.026, "mage": 2.008, "paladin": 1.294, "cleric": 1.174, "w_ash": 0.916, "w_iron": 0.959, "w_spire": 1.161, "a_ash": 0.988, "a_iron": 1.013, "a_spire": 1.075, "r_ash": 1.03, "r_iron": 1.199, "r_spire": 1.114, "m_ash": 2.644, "m_iron": 3.144, "m_spire": 2.474, "p_ash": 1.076, "p_iron": 1.172, "p_spire": 1.083, "c_ash": 1.272, "c_iron": 1.142, "c_spire": 1.078};
@@ -2385,6 +2389,8 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:49,d:'12월 25일 오전',L:['<b>100 이후 직업 성장 보정</b> — 대성당까지 걸리는 시간이 직업마다 3배 넘게 차이 나서 맞췄다. Lv.100부터 피해 보정: 마법사 · 궁수 ×1.35, 전사 ×1.12, 성기사 ×0.9 (도적 · 사제 그대로)']},
+ {v:48,d:'12월 25일 아침 ⑤',s:1,L:['<b>사냥터 난이도 대폭 상승</b> — 권장 전투력 어려움 ×4 · 악몽 ×15 · 심연 ×50','보상도 함께 올렸다 — 골드 ×2.5 / ×5 / ×10, 경험치 · 강화 재료 ×2 / ×3.5 / ×6, 희귀 이상 장비가 훨씬 자주 나온다']},
  {v:47,d:'12월 25일 아침 ④',L:['<b>우편함 거르기 버튼이 눌리지 않던 문제</b>와 우편함 장비의 <b>「분해」 버튼이 듣지 않던 문제</b>를 고쳤다']},
  {v:46,d:'12월 25일 아침 ③',L:['<b>자동 장착 고침</b> — 오프라인 전리품이 직접 맞춘 장비를 벗기고 바꿔 끼던 문제. 이제 <b>직접 장착한 장비</b> · 잠긴 · 강화된 · 고유 · 특수 · 각인 · 프리셋 장비는 더 강한 장비가 나와도 벗기지 않는다','가방 → 장착 장비 아래 <b>오프라인 시 자동 장착</b>에서 「더 강하면 바꿔 낀다 / 빈 칸만 채운다 / 끈다」를 고를 수 있다']},
  {v:45,d:'12월 25일 아침 ②',s:1,L:['<b>사냥터 난이도</b> — 같은 사냥터를 <b>일반 · 어려움 · 악몽 · 심연</b>으로 돌 수 있다. 던전 카드와 사냥터 안에서 고른다','단계가 오를수록 권장 전투력 ×2.2 / ×5 / ×11, 골드 ×1.8 / ×3 / ×5, 경험치 ×1.6 / ×2.4 / ×3.5, 강화 재료 ×1.6 / ×2.4 / ×3.5, 희귀 이상 장비가 더 자주 나온다','전선 보스를 쓰러뜨린 사냥터에서, 바로 아래 단계의 권장 전투력을 넘기면 다음 단계가 열린다']},

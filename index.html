@@ -1018,9 +1018,9 @@ function advCall(){modal(`<div style="text-align:center"><div class="small amb" 
 function advCine(){if(document.getElementById('cine')||S.adv)return;const L=ADVS.filter(a=>a.b===S.cls);try{SFX.play('lvup');setTimeout(()=>SFX.play('win'),900)}catch(e){}
  const el=document.createElement('div');el.id='cine';el.style.setProperty('--cc','#c9a35b');
  el.innerHTML=`<div class="cn-in"><div class="cn-lv">LEVEL ${ADV_LV}</div><div class="cn-t">전 직 의 &nbsp;제 단</div>
-  <div class="cn-l">재 속에서 ${esc(jobName(S.cls))}의 길이 셋으로 갈라진다. 어느 세력에 서약하든, 돌아갈 길은 없다.</div>
-  <div class="cn-e">${L.map(a=>`<span>✦ ${esc(a.n)}</span>`).join('')}</div>
-  <div class="cn-u">전직하면 직업 고유 능력 · 세력 · 본업 역할이 정해진다</div>
+  <div class="cn-l">먼저 걸을 길을 고르고, 그다음 서약할 세력을 고른다. 서약을 맺으면 돌아갈 길은 없다.</div>
+  <div class="cn-e">${JOBS.map(a=>`<span>✦ ${esc(a.n)}</span>`).join('')}</div>
+  <div class="cn-u">① 기본 직업 → ② 세력 서약 — 직업 고유 능력 · 세력 · 본업 역할이 정해진다</div>
   <div class="cn-b"><button class="btn pri" data-act="cinego" data-arg="adv">전직의 제단 열기</button><button class="btn" data-act="cinego" data-arg="">닫기</button></div></div>`;
  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
 function pumpCine(L){const aw=L===50;let a,b;if(aw){AWKOFF=true;a=stats().power;AWKOFF=false;b=stats().power}else{const k=S.sig;S.sig=null;a=stats().power;const best=SIGS.map(x=>{S.sig=x.id;return stats().power}).sort((x,y)=>y-x)[0];S.sig=k;b=best}
@@ -1038,7 +1038,7 @@ function pumpCine(L){const aw=L===50;let a,b;if(aw){AWKOFF=true;a=stats().power;
  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
 
  setTimeout(()=>{const e=document.getElementById('cnpb');if(!e)return;const t0=performance.now(),D=1800;const st=t=>{const k=Math.min(1,(t-t0)/D),v=a+(b-a)*(1-Math.pow(1-k,3));e.textContent=fmt(Math.round(v));if(k<1)requestAnimationFrame(st);else e.classList.add('done')};requestAnimationFrame(st)},6000)}
-function cineGo(t){const el=document.getElementById('cine');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),400)}if(t==='adv'){setTimeout(()=>{advPend=null;advModal()},420);return}if(t==='build')go('build');else if(t==='sig'){btab='eq';go('bag');setTimeout(sigModal,450)}}
+function cineGo(t){const el=document.getElementById('cine');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),400)}if(t==='adv'){setTimeout(()=>{advPend=null;advStep=1;advModal()},420);return}if(t==='build')go('build');else if(t==='sig'){btab='eq';go('bag');setTimeout(sigModal,450)}}
 function pumpMods(M,B){if(awkOn()&&B&&B.ult&&SK[B.ult]){M['cf:'+B.ult]=(M['cf:'+B.ult]||0)+AWK.cf;M.ultCost=(M.ultCost||0)+AWK.ultCost;M.dmg=(M.dmg||0)+AWK.dmg}
  if(sigOn()){const m=SIG[S.sig].mod;for(const k in m)M[k]=(M[k]||0)+m[k]}}
 function buildMods(B){const M={},P={},src=[];
@@ -2454,6 +2454,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:52,d:'12월 26일 새벽 ③',L:['<b>전직의 제단</b> — 이제 <b>① 기본 직업</b>을 먼저 고르고 <b>② 세력 서약</b>으로 넘어간다. 세력 화면에서 「← 기본 직업 다시 고르기」로 돌아갈 수 있다']},
  {v:51,d:'12월 26일 새벽 ②',L:['<b>Lv.10 — 전직 안내</b>: 10레벨이 되면 「가방으로 이동」 안내가 뜨고, 가방에 들어서면 <b>전직의 제단</b> 연출이 펼쳐진다','<b>Lv.10 — 이름 정하기</b>: 기본 이름 「방랑자」로는 더 진행할 수 없고, 다른 방랑자와 <b>같은 이름은 쓸 수 없다</b> (이미 같은 이름을 쓰던 경우 먼저 접속한 사람이 갖고, 나머지는 새로 정한다)','<b>전투력 순위</b> — 위쪽 막대 아이콘에서 최근 7일 접속한 방랑자의 전투력 · 레벨 순위를 볼 수 있다 (본서버)']},
  {v:50,d:'12월 26일 새벽',L:['<b>노드 창 모바일 개편</b> — 오른쪽 아래 <b>＋ − ⌂</b> 버튼으로 확대 · 축소 · 시작점 이동','<b>⚡ 바로찍기</b> — 켜면 찍을 수 있는 노드를 한 번 누르는 것만으로 찍힌다 (끄면 예전처럼 한 번 누르면 설명, 한 번 더 누르면 찍기)','노드를 <b>꾹 누른 채 끌면</b> 「길찍기」 버튼 없이도 길 따라 한꺼번에 찍힌다','<b>「취소」</b> — 방금 찍기 · 회수 · 길 찍기를 되돌린다','위쪽 버튼이 좁은 화면에서 두 줄로 깨지던 것을 고쳤다','<b>검은 태양 · 잿빛 쌍둥이</b> — 패턴을 절반이나 못 막아도 전투력으로 밀어붙여 잡히던 문제를 고쳤다. 못 막은 패턴의 피해가 커져, 이제는 기믹을 풀어야 잡힌다 (모두 풀었을 때 난이도는 그대로)']},
  {v:49,d:'12월 25일 오전',L:['<b>100 이후 직업 성장 보정</b> — 대성당까지 걸리는 시간이 직업마다 3배 넘게 차이 나서 맞췄다. Lv.100부터 피해 보정: 마법사 · 궁수 ×1.35, 전사 ×1.12, 성기사 ×0.9 (도적 · 사제 그대로)']},
@@ -3264,7 +3265,19 @@ function classModal(){const btn=c=>`<button aria-pressed="${S.cls===c.id}" data-
  <div class="cgrid">${JOBS.map(btn).join('')}</div>${S.adv?`<p class="small" style="margin:0 0 6px;color:#e3a08a">이미 서약을 맺어 기본 직업을 바꿀 수 없다. 전직의 제단에서 서약을 되돌리면(무료) 바꿀 수 있다.</p>`:''}
  <p class="small amb" style="margin:0">${JOB[S.cls].n} — ${JOB[S.cls].d}</p><p class="small mut" style="margin:6px 0 0">직업 보정: ${JOB[S.cls].md}. Lv.${ADV_LV}에 세 세력 가운데 하나를 골라 전직한다.</p>`,true)}
 let advPend=null;
-function advModal(){const j=JOB[S.cls],lv=S.lv>=ADV_LV;
+/* 전직의 제단 — ① 기본 직업 고르기 → ② 세력(전직) 고르기. 이미 전직했으면 ②만 */
+let advStep=1;
+function advModal(){if(!S.adv&&advStep!==2)return advStep1();return advModal2()}
+function advStep1(){const lv=S.lv>=ADV_LV,cur=JOB[S.cls];
+ const btn=c=>`<button aria-pressed="${S.cls===c.id}" data-act="advcls" data-arg="${c.id}"><span class="th">${clsImg(c.id,S.sex)}</span>${c.n}</button>`;
+ modal(`<h2>전직의 제단 <span class="small mut">1 / 2 — 기본 직업</span></h2><p class="small mut" style="margin:-6px 0 4px">"태양이 썩어가는 땅에서, 누가 영웅이 될 것인가"</p>
+ <p class="small" style="margin:0 0 12px">서약을 맺기 전에 <b>어떤 길을 걸을지</b> 먼저 정한다. 기본 직업에 따라 세 갈래의 전직이 달라진다.</p>
+ <div class="chips" style="margin-bottom:12px"><button aria-pressed="${S.sex==='m'}" data-act="advsex" data-arg="m">남</button><button aria-pressed="${S.sex==='f'}" data-act="advsex" data-arg="f">여</button></div>
+ <div class="cgrid">${JOBS.map(btn).join('')}</div>
+ <div class="panel" style="padding:10px 12px;margin:10px 0 0"><b class="amb">${cur.n}</b> <span class="small">— ${cur.d}</span><p class="small mut" style="margin:4px 0 0">직업 보정: ${cur.md}</p><p class="small" style="margin:6px 0 0">전직 갈래 · ${ADVS.filter(a=>a.b===S.cls).map(a=>`<b>${a.n}</b>`).join(' · ')}</p></div>
+ <div class="acts" style="margin:12px 0 0"><button class="btn pri" data-act="advnext">${lv?`이 직업으로 — 세력 고르기 →`:`세력 미리 보기 →`}</button></div>
+ <p class="small mut" style="margin:8px 0 0">기본 직업을 바꾸면 노드는 새 직업의 시작점에 이어진 것만 남는다.</p>`,'xwide')}
+function advModal2(){const j=JOB[S.cls],lv=S.lv>=ADV_LV;
  const card=fk=>{const f=FAC[fk],a=ADVS.find(x=>x.b===S.cls&&x.f===fk),k=SK[a.sk],cur=S.adv===a.id;
   let act;if(cur)act='<button class="btn" disabled>지금 걷는 길</button>';else if(S.adv)act='<button class="btn" disabled>이미 다른 서약을 맺었다</button>';else if(!lv)act=`<button class="btn" disabled>Lv.${ADV_LV} 필요 (지금 Lv.${S.lv})</button>`;
   else if(advPend===a.id)act=`<p class="small" style="margin:0 0 8px">${f.n}의 서약은 되돌릴 수 없다. 맺겠습니까?</p><div class="acts" style="margin:0"><button class="btn pri" data-act="advok" data-arg="${a.id}">서약을 맺는다</button><button class="btn" data-act="advpend" data-arg="">취소</button></div>`;
@@ -3272,7 +3285,7 @@ function advModal(){const j=JOB[S.cls],lv=S.lv>=ADV_LV;
   return `<div class="fcard ${cur?'on':''}" style="--fc:${f.c}"><span class="fname">${f.n}</span><span class="small mut">${f.en}</span><p class="small" style="margin:6px 0">${f.d}</p><p class="small" style="margin:0">이익 · ${f.perk}</p><p class="small" style="margin:2px 0 10px;color:#e3a08a">대가 · ${f.cost}</p>
   <div class="fjob"><span class="th">${clsImg(a.id,S.sex)}</span><div><b style="font-size:18px">${a.n}</b><p class="small mut" style="margin:2px 0 4px">${a.d}</p><p class="small" style="margin:0">${a.md}</p></div></div>
   <p class="small" style="margin:10px 0 0">레이드 본업 · <b style="color:${ROLES[ADVROLE[a.id]].c}">${ROLES[ADVROLE[a.id]].n}</b></p><p class="small" style="margin:4px 0 0">전용 ${STYPE[k.t]} · <b>${k.n}</b> ${tagChip(k.tag)}</p><p class="small mut" style="margin:2px 0 0">${k.d}${k.ld?` <span class="amb">연계 · ${k.ld}</span>`:''}</p><div style="margin-top:12px">${act}</div></div>`};
- modal(`<h2>전직의 제단</h2><p class="small mut" style="margin:-6px 0 4px">"태양이 썩어가는 땅에서, 누가 영웅이 될 것인가"</p><p class="small" style="margin:0 0 14px">${j.n}의 길은 세 갈래로 나뉜다. 어느 세력에 서약하느냐에 따라 전용 스킬과 세력의 이익, 그리고 대가가 달라진다. 누군가의 구원은 다른 누군가의 파멸이다.</p>
+ modal(`<h2>전직의 제단${S.adv?'':' <span class="small mut">2 / 2 — 세력 서약</span>'}</h2><p class="small mut" style="margin:-6px 0 4px">"태양이 썩어가는 땅에서, 누가 영웅이 될 것인가"</p>${S.adv?'':`<div class="acts" style="margin:0 0 10px"><button class="btn sm" data-act="advback">← 기본 직업 다시 고르기 (지금 ${j.n})</button></div>`}<p class="small" style="margin:0 0 14px">${j.n}의 길은 세 갈래로 나뉜다. 어느 세력에 서약하느냐에 따라 전용 스킬과 세력의 이익, 그리고 대가가 달라진다. 누군가의 구원은 다른 누군가의 파멸이다.</p>
  <div class="fcards">${FKEYS.map(card).join('')}</div>${S.adv?`<div class="acts"><button class="btn" data-act="advreset">서약 되돌리기 (무료)</button></div>`:''}<p class="small mut" style="margin:12px 0 0">상위 직업 그림이 아직 없어 기본 직업 그림으로 표시된다.</p>`,'xwide')}
 function purgeX(){const B=S.build,P=POOL[S.cls];if(!allowed(B.basic,'basic'))B.basic=P.basic[0];if(!allowed(B.ult,'ult'))B.ult=P.ult[0];B.main=B.main.map(id=>allowed(id,'main')?id:null);B.sub=B.sub.map(id=>allowed(id,'sub')?id:null);if(!B.main.some(Boolean))B.main[0]=P.main[0];if(!B.sub.some(Boolean))B.sub[0]=P.sub[0];
  B.nodes=B.nodes.filter(n=>ND[n]);if(!B.nodes.includes(ROOT()))B.nodes.unshift(ROOT());const own=new Set(B.nodes),seen=new Set([ROOT()]),q=[ROOT()];while(q.length){const a=q.pop();(ADJ[a]||[]).forEach(b=>{if(own.has(b)&&!seen.has(b)){seen.add(b);q.push(b)}})}B.nodes=B.nodes.filter(n=>seen.has(n))}
@@ -3384,8 +3397,8 @@ nbuy:a=>{const n=ND[a];if(!n||!nodeAvail(a)||ptsInfo().left<n.c)return;nfPush();
  't-pts':()=>{S.bonusPts=(S.bonusPts||0)+10;save();renderAll();toast('노드 포인트 +10')},
  clsopen:()=>classModal(),
  cls:a=>{if(!JOB[a]||S.adv)return;S.cls=a;purgeX();fixSlots();if(S.skAuto!==false)autoSkills();save();classModal();renderAll()},
- advopen:()=>{advPend=null;advModal()},
- advpend:a=>{advPend=a||null;advModal()},
+ advopen:()=>{advPend=null;advStep=1;advModal()},
+ advcls:a=>{if(!JOB[a]||S.adv)return;if(S.cls!==a){S.cls=a;purgeX();fixSlots();if(S.skAuto!==false)autoSkills();save();renderAll()}advStep=1;advStep1()},advsex:a=>{S.sex=a==='f'?'f':'m';save();renderAll();advStep1()},advnext:()=>{advStep=2;advPend=null;advModal()},advback:()=>{advStep=1;advPend=null;advModal()},advpend:a=>{advPend=a||null;advModal()},
  advok:a=>{const x=ADV[a];if(!x||S.adv||x.b!==S.cls||S.lv<ADV_LV)return;S.adv=a;advPend=null;const k=SK[x.sk],B=S.build;if(k.t==='ult')B.ult=k.id;else{const arr=B[k.t];const i=arr.indexOf(null);arr[i>=0?i:arr.length-1]=k.id}if(S.skAuto!==false)autoSkills();save();advModal();renderAll();sys(`${S.name}님이 ${FAC[x.f].n}에 서약하고 ${x.n}의 길을 걷기 시작했다.`);toast(`전직 — ${x.n}. 전용 스킬 「${k.n}」을 장착했다`)},
  advreset:()=>{if(!confirm('서약을 되돌리고 기본 직업으로 돌아갈까? 비용은 들지 않고, 다시 원하는 세력에 서약할 수 있다.'))return;S.adv=null;purgeX();fixSlots();save();advModal();renderAll();toast('서약을 되돌렸다')},
  't-leg':()=>{addItem(mkItem(S.lv,4,'weapon'));addItem(mkItem(S.lv,5,'ring'));save();renderAll();toast('전설 무기와 신화 반지를 가방에 넣었다')},

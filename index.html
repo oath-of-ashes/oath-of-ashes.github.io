@@ -2392,9 +2392,13 @@ function rptDraw(){const now=Date.now(),op=RPT.filter(x=>!x.done).length,L=RPT.f
 async function rptDone(id){const x=RPT.find(r=>r.id===id);if(!x)return;try{const f=await fbLoad();await f.F.updateDoc(f.F.doc(f.db,'reports',id),{done:!x.done});x.done=!x.done;rptDraw()}catch(e){toast('바꾸지 못했다 — '+(e&&e.code||e))}}
 async function rptDel(id){if(!confirm('이 의견을 지울까?'))return;try{const f=await fbLoad();await f.F.deleteDoc(f.F.doc(f.db,'reports',id));RPT=RPT.filter(r=>r.id!==id);rptDraw()}catch(e){toast('지우지 못했다 — '+(e&&e.code||e))}}
 /* ══ 쿠폰 (베타판) — coupons/{번호} = {rw, msg, exp, on, g, t}, 쓴 기록 coupons/{번호}/used/{uid} (한 계정 한 번) ══ */
-const CPK=['gold','stone','ess','shard','ecl'];
+const CPK=['gold','stone','ess','shard','ecl','myb'];
+const CPCUR=['gold','stone','ess','shard','ecl'];
 const cpNorm=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9가-힣-]/g,'').slice(0,24);
-const cpRw=o=>{const r={};CPK.forEach(k=>{const v=Math.floor(+((o||{})[k])||0);if(v>0)r[k]=Math.min(v,1e12)});return r};
+const cpRw=o=>{const r={};CPK.forEach(k=>{const v=Math.floor(+((o||{})[k])||0);if(v>0)r[k]=Math.min(v,k==='myb'?10:1e12)});return r};
+const cpTxt=r=>{const c={};CPCUR.forEach(k=>{if(r[k])c[k]=r[k]});return [rwTxt(c),r.myb?`<span style="color:#ff7af0">신화 장비 랜덤 상자 ×${r.myb}</span>`:''].filter(Boolean).join(' · ')};
+/* 신화 장비 랜덤 상자 — 부위 무작위 신화 장비를 우편으로 (우편함이 가득 차도 넣는다) */
+function cpMyth(n,msg){for(let k=0;k<n;k++){const d=SLOTS[Math.floor(Math.random()*SLOTS.length)],it=mkItem(Math.max(1,Math.min(100,S.lv)),5,d.k);S.mail.unshift({id:'p'+(uid++),t:Date.now(),from:'잿더미의 서약 운영진',title:(msg||'쿠폰 보상')+' — 신화 장비 랜덤 상자',item:it})}}
 async function cpnUse(){const m=$('#cpm'),say=t=>{if(m)m.innerHTML=t};const code=cpNorm(($('#cpi')||{}).value);if(!code){say('쿠폰 번호를 적어 주세요.');return}
  if((S.cpn||[]).includes(code)){say('<span class="bad">이미 받은 쿠폰이다.</span>');return}say('확인하는 중…');
  try{const f=await fbLoad();if(f.auth.authStateReady)await f.auth.authStateReady();if(!f.auth.currentUser)await f.U.signInAnonymously(f.auth);const u=f.auth.currentUser;
@@ -2403,8 +2407,8 @@ async function cpnUse(){const m=$('#cpm'),say=t=>{if(m)m.innerHTML=t};const code
   if(c.g&&(u.isAnonymous||!u.email)){say('<span class="bad">구글 계정을 연결한 사람만 받을 수 있는 쿠폰이다.</span> 설정 → 저장 · 백업에서 구글 계정을 연결해 주세요.');return}
   const ur=f.F.doc(f.db,'coupons',code,'used',u.uid);const us=await f.F.getDoc(ur);if(us.exists()){(S.cpn||(S.cpn=[])).push(code);save();say('<span class="bad">이 계정은 이미 받은 쿠폰이다.</span>');return}
   await f.F.setDoc(ur,{t:f.F.serverTimestamp(),name:String(S.name||'').slice(0,24)});
-  const rw=cpRw(c.rw);(S.cpn||(S.cpn=[])).push(code);if(Object.keys(rw).length)sendRes(rw,'잿더미의 서약 운영진',String(c.msg||'쿠폰 보상').slice(0,40));save();renderHeader();
-  say(`<b class="ok">쿠폰을 받았다!</b> ${rwTxt(rw)} — 우편함에서 받아 주세요.`);toast('쿠폰 보상이 우편함에 도착했다');const i=$('#cpi');if(i)i.value=''}
+  const rw=cpRw(c.rw),msg=String(c.msg||'쿠폰 보상').slice(0,40),cur={};CPCUR.forEach(k=>{if(rw[k])cur[k]=rw[k]});(S.cpn||(S.cpn=[])).push(code);if(Object.keys(cur).length)sendRes(cur,'잿더미의 서약 운영진',msg);if(rw.myb)cpMyth(rw.myb,msg);save();renderHeader();
+  say(`<b class="ok">쿠폰을 받았다!</b> ${cpTxt(rw)} — 우편함에서 받아 주세요.`);toast('쿠폰 보상이 우편함에 도착했다');const i=$('#cpi');if(i)i.value=''}
  catch(e){say(/permission/.test(String(e&&e.code))?'<span class="bad">받을 수 없는 쿠폰이다</span> (이미 받았거나 기간이 끝났다).':'<span class="bad">확인하지 못했다 — '+esc(String(e&&e.code||e))+'</span>')}}
 function cpnBox(){return BETA?`<fieldset><legend>쿠폰 입력</legend><div style="display:flex;gap:8px"><input id="cpi" maxlength="24" placeholder="쿠폰 번호" style="flex:1;text-transform:uppercase" autocomplete="off"><button class="btn pri" data-act="cpnuse">받기</button></div><p class="small mut" id="cpm" style="margin:6px 0 0">보상은 우편함으로 온다. 쿠폰은 한 계정에 한 번만 받을 수 있다.</p></fieldset>`:''}
 let CPL=[];
@@ -2417,12 +2421,12 @@ function cpnDraw(){const now=Date.now(),inp=(k,l,w)=>`<label class="small" style
  $('#cpst').innerHTML=`쿠폰 ${CPL.length}개 <button class="btn sm" data-act="cpnadm">새로고침</button> <button class="btn sm" data-act="adminopen">모험가 명부</button> <button class="btn sm" data-act="rptopen">받은 의견</button>`;
  $('#cpbox').innerHTML=`<div class="panel" style="padding:10px 12px;margin:0 0 12px"><b class="amb">새 쿠폰 만들기</b>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:flex-end"><label class="small" style="display:flex;flex-direction:column;gap:2px">쿠폰 번호<input id="cpn_code" maxlength="24" style="width:170px;text-transform:uppercase" placeholder="예: XMAS2026"></label><button class="btn sm" data-act="cpnrnd">무작위 번호</button></div>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px">${inp('gold','골드',120)}${inp('stone','강화석')}${inp('ess','잿빛 정수')}${inp('shard','영혼 파편')}${inp('ecl','일식 파편')}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px">${inp('gold','골드',120)}${inp('stone','강화석')}${inp('ess','잿빛 정수')}${inp('shard','영혼 파편')}${inp('ecl','일식 파편')}${inp('myb','신화 장비 랜덤 상자 (최대 10)',150)}</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;align-items:flex-end"><label class="small" style="display:flex;flex-direction:column;gap:2px;flex:1;min-width:180px">우편 제목<input id="cpn_msg" maxlength="40" placeholder="예: 크리스마스 선물"></label><label class="small" style="display:flex;flex-direction:column;gap:2px">만료일 (비우면 무기한)<input id="cpn_exp" type="date"></label></div>
  <label class="fchk" style="margin:0 0 8px"><input type="checkbox" id="cpn_g"> 구글 계정을 연결한 사람만 (익명 계정은 데이터를 지우면 다시 받을 수 있어서)</label>
  <div class="acts" style="margin:0"><button class="btn pri" data-act="cpnmk">쿠폰 만들기</button></div><p class="small" id="cpnmsg" style="margin:6px 0 0"></p></div>
  ${CPL.length?CPL.map(c=>{const ex=c.exp&&c.exp<now;return `<div class="panel" style="padding:10px 12px;margin:0 0 8px;${!c.on||ex?'opacity:.55':''}"><div><b class="amb" style="font-size:16px;letter-spacing:1px">${esc(c.id)}</b> <span class="small mut">${c.on?(ex?'기간 끝남':'<span class="ok">사용 중</span>'):'꺼짐'} · 받은 사람 <b>${c.n}</b>명${c.g?' · 구글 연결만':''}</span></div>
-  <div class="small" style="margin:4px 0">${rwTxt(cpRw(c.rw))||'보상 없음'} · 「${esc(c.msg||'쿠폰 보상')}」 · ${c.exp?'~'+new Date(c.exp).toLocaleDateString('ko-KR'):'무기한'}</div>
+  <div class="small" style="margin:4px 0">${cpTxt(cpRw(c.rw))||'보상 없음'} · 「${esc(c.msg||'쿠폰 보상')}」 · ${c.exp?'~'+new Date(c.exp).toLocaleDateString('ko-KR'):'무기한'}</div>
   <div class="acts" style="margin:6px 0 0"><button class="btn sm" data-act="cpncopy" data-arg="${esc(c.id)}">번호 복사</button><button class="btn sm" data-act="cpntog" data-arg="${esc(c.id)}">${c.on?'끄기':'다시 켜기'}</button><button class="btn sm" data-act="cpndel" data-arg="${esc(c.id)}">지우기</button></div></div>`}).join(''):'<p class="small mut">만든 쿠폰이 없다.</p>'}`}
 async function cpnMk(){const m=$('#cpnmsg'),say=t=>{if(m)m.innerHTML=t},v=k=>($('#cpn_'+k)||{}).value;const code=cpNorm(v('code'));if(code.length<4){say('<span class="bad">쿠폰 번호는 4글자 이상</span>');return}
  const rw={};CPK.forEach(k=>rw[k]=v(k));const r=cpRw(rw);if(!Object.keys(r).length){say('<span class="bad">보상을 하나 이상 적어 주세요.</span>');return}

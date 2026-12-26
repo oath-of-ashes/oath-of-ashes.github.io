@@ -667,7 +667,8 @@ function resOf(it){if(!it)return null;const L=[it.o,...it.inj].filter(Boolean),s
  if(it.grade<3)return null;const r=RESO.find(x=>x.o===it.og&&x.e===it.eg);return r?{...r,str,key:r.o+':'+r.e}:null}
 function resMod(r){const m={};for(const k in r.mod){const v=r.mod[k];m[k]=v===1&&['burnOnUlt'].includes(k)?1:+(v*r.str).toFixed(1)}return m}
 const complete=it=>{const L=[it.o,...it.inj].filter(Boolean);return L.length?Math.round(L.reduce((a,l)=>a+l.v/lcap(l.k,it.lv,l===it.o),0)/L.length*100):0};
-const ZG=Array.from({length:10},(_,i)=>{const w=[0,.26+.004*i,.1+.01*i,.018+.004*i,.002+.0005*i,.0002*i/9];w[0]=1-w.slice(1).reduce((a,b)=>a+b,0);return w}).concat([[.47928,.33,.17,.02,.00062,.0001]]);
+/* 신화 — 최고 사냥터(심층)에서 하루 16시간 방치 기준 약 10일에 1개, B10F 약 2주에 1개 */
+const ZG=Array.from({length:10},(_,i)=>{const w=[0,.26+.004*i,.1+.01*i,.018+.004*i,.002+.0005*i,i<5?.0002*i/9:.0001+(i-5)*.0000375];w[0]=1-w.slice(1).reduce((a,b)=>a+b,0);return w}).concat([[.47903,.33,.17,.02,.00062,.00035]]);
 /* ══ 난이도 단계 (테섭) — 같은 사냥터를 더 어렵게: 권장 전투력 · 보상이 함께 오른다 ══ */
 const ZT=[{n:'일반',r:1,gold:1,exp:1,m:1,q:0,c:'var(--mut)'},{n:'어려움',r:4,gold:2.5,exp:2,m:2,q:1,c:'#e0b060'},{n:'악몽',r:15,gold:5,exp:3.5,m:3.5,q:2,c:'#e06a4a'},{n:'심연',r:50,gold:10,exp:6,m:6,q:3,c:'#c04aff'}];
 const ztOf=i=>(!BETA&&typeof S!=='undefined'&&S&&S.zt&&S.zt[i])|0;
@@ -681,7 +682,7 @@ function ztNeed(i,t){return !ztBase(i)?`${ZONES[i].boss?ZONES[i].boss.n+' 토벌
 function ztH(i,s,big){if(BETA||!zoneOpen(i))return '';const t=ztOf(i),T=ZT[t];
  return `<div class="ztw"${big?' style="margin:8px 0"':''}><div class="chips ztc">${ZT.map((x,k)=>{const ok=ztOpen(i,k,s.power);return `<button aria-pressed="${t===k}" data-act="ztier" data-arg="${i}:${k}" ${ok?'':'disabled'} title="${ok?'권장 '+fmt(zRecAt(i,k)):ztNeed(i,k)}" style="${t===k?'':`color:${x.c}`}">${ok?'':'🔒 '}${x.n}${big?` <span class="small">${fmt(zRecAt(i,k))}</span>`:''}</button>`}).join('')}</div>
  ${t?`<span class="small" style="color:${T.c}">${T.n} — 권장 ×${T.r} · 골드 ×${T.gold} · 경험치 ×${T.exp} · 재료 ×${T.m} · 희귀 이상 장비가 더 자주 나온다</span>`:big?'<span class="small mut">위 단계를 열면 같은 사냥터를 더 높은 권장 전투력과 보상으로 돌 수 있다</span>':''}</div>`}
-function rollGrade(zi){let w=ZG[Math.max(0,Math.min(ZG.length-1,zi|0))];{const q=ztM(zi|0).q;if(q){w=w.map((x,g)=>g>=3?x*1.8**q:g===2?x*1.3**q:x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}}const rm=TX('rare');if(rm!==1){w=w.map((x,g)=>g>=3?x*rm:g===2?x*Math.sqrt(rm):x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}let r=Math.random();for(let g=5;g>=0;g--){r-=w[g];if(r<0)return g}return 0}
+function rollGrade(zi){let w=ZG[Math.max(0,Math.min(ZG.length-1,zi|0))];{const q=ztM(zi|0).q;if(q){w=w.map((x,g)=>g===5?x*[1,1.3,1.7,2.3][q]:g>=3?x*1.8**q:g===2?x*1.3**q:x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}}const rm=TX('rare');if(rm!==1){w=w.map((x,g)=>g>=3?x*rm:g===2?x*Math.sqrt(rm):x);const t=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/t)}let r=Math.random();for(let g=5;g>=0;g--){r-=w[g];if(r<0)return g}return 0}
 const iname=it=>`${it.aw?'각성한 ':''}${it.name}${it.plus?' +'+it.plus:''}`;
 const _v=0,value=it=>Math.round((it.cx?1.3:1)*(20+it.lv*12)*2.1**it.grade*1.12**it.plus*(it.uq?1.6:1)*(.5+complete(it)/100)*(resOf(it)?1.5:1)*(it.aw?3:1)/10)*10;
 const gtag=g=>`<span class="tag" style="color:${RAR[g].c}">${RAR[g].t}</span>`;
@@ -2454,6 +2455,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:53,d:'12월 26일 오전',L:['<b>사냥 신화 확률 상향</b> — 가장 높은 사냥터(심층)에서 꾸준히 방치하면 <b>약 10일에 1개</b>, B10F는 약 2주에 1개 꼴로 나온다 (심층 0.011% → 0.035%, B10F 0.020% → 0.025%, B6~B9F도 조금씩)']},
  {v:52,d:'12월 26일 새벽 ③',L:['<b>전직의 제단</b> — 이제 <b>① 기본 직업</b>을 먼저 고르고 <b>② 세력 서약</b>으로 넘어간다. 세력 화면에서 「← 기본 직업 다시 고르기」로 돌아갈 수 있다']},
  {v:51,d:'12월 26일 새벽 ②',L:['<b>Lv.10 — 전직 안내</b>: 10레벨이 되면 「가방으로 이동」 안내가 뜨고, 가방에 들어서면 <b>전직의 제단</b> 연출이 펼쳐진다','<b>Lv.10 — 이름 정하기</b>: 기본 이름 「방랑자」로는 더 진행할 수 없고, 다른 방랑자와 <b>같은 이름은 쓸 수 없다</b> (이미 같은 이름을 쓰던 경우 먼저 접속한 사람이 갖고, 나머지는 새로 정한다)','<b>전투력 순위</b> — 위쪽 막대 아이콘에서 최근 7일 접속한 방랑자의 전투력 · 레벨 순위를 볼 수 있다 (본서버)']},
  {v:50,d:'12월 26일 새벽',L:['<b>노드 창 모바일 개편</b> — 오른쪽 아래 <b>＋ − ⌂</b> 버튼으로 확대 · 축소 · 시작점 이동','<b>⚡ 바로찍기</b> — 켜면 찍을 수 있는 노드를 한 번 누르는 것만으로 찍힌다 (끄면 예전처럼 한 번 누르면 설명, 한 번 더 누르면 찍기)','노드를 <b>꾹 누른 채 끌면</b> 「길찍기」 버튼 없이도 길 따라 한꺼번에 찍힌다','<b>「취소」</b> — 방금 찍기 · 회수 · 길 찍기를 되돌린다','위쪽 버튼이 좁은 화면에서 두 줄로 깨지던 것을 고쳤다','<b>검은 태양 · 잿빛 쌍둥이</b> — 패턴을 절반이나 못 막아도 전투력으로 밀어붙여 잡히던 문제를 고쳤다. 못 막은 패턴의 피해가 커져, 이제는 기믹을 풀어야 잡힌다 (모두 풀었을 때 난이도는 그대로)']},

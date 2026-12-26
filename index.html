@@ -442,7 +442,7 @@ const KEY='oath_of_ashes_v1';
 let uid=Date.now();
 
 /* ── 이미지 연결: 같은 폴더의 art/game/ 에 이 이름으로 넣으면 자동 적용 ── */
-const IMAGE_CONFIG={logo:'art/game/logo.png',sanctuary:'art/game/sanctuary.webp',dungeon:'art/game/icon-dungeon.png',forge:'art/game/icon-forge.png',raid:'art/game/icon-raid.png',quest:'art/game/icon-quest.png',gold:'art/game/cur-gold.png',stone:'art/game/cur-stone.png',shard:'art/game/cur-shard.png',fame:'art/game/cur-fame.png',ess:'art/game/cur-ess.png',ecl:'art/game/cur-ecl.png',heart:'art/game/cur-heart.png',charm:'art/game/cur-charm.png',tok:'art/game/cur-tok.png',settings:'art/game/icon-settings.png'};
+const IMAGE_CONFIG={m_shcry:'art/game/mat-shcry.webp',m_shfb:'art/game/mat-shfb.webp',m_lgf:'art/game/mat-lgf.webp',m_lgb:'art/game/mat-lgb.webp',m_myf:'art/game/mat-myf.webp',m_myb:'art/game/mat-myb.webp',logo:'art/game/logo.png',sanctuary:'art/game/sanctuary.webp',dungeon:'art/game/icon-dungeon.png',forge:'art/game/icon-forge.png',raid:'art/game/icon-raid.png',quest:'art/game/icon-quest.png',gold:'art/game/cur-gold.png',stone:'art/game/cur-stone.png',shard:'art/game/cur-shard.png',fame:'art/game/cur-fame.png',ess:'art/game/cur-ess.png',ecl:'art/game/cur-ecl.png',heart:'art/game/cur-heart.png',charm:'art/game/cur-charm.png',tok:'art/game/cur-tok.png',settings:'art/game/icon-settings.png'};
 const IMG_LABEL={logo:'타이틀 로고',sanctuary:'성소 일러스트',dungeon:'던전 아이콘',forge:'대장간 아이콘',raid:'레이드 아이콘',quest:'의뢰 아이콘',gold:'골드',stone:'강화석',shard:'영혼 파편',fame:'명성',ess:'잿빛 정수',ecl:'일식 파편',heart:'검은 태양의 심장',charm:'잿불 부적',tok:'세력 증표',settings:'설정 아이콘'};
 const IKEY='oath_of_ashes_img_v1',LOADED={};let PREV={},intro=false,chatMin=false;
 const img=(k,fb,alt)=>LOADED[k]?`<img src="${esc(LOADED[k])}" alt="${esc(alt||IMG_LABEL[k])}">`:fb;
@@ -2471,7 +2471,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
- {v:54,d:'12월 26일 오전 ②',L:['가방 → 재료 · 기타에 <b>그림자 결정 · 일식의 그림자 상자</b>가 Lv.70 전에는 보이지 않던 것을 고쳤다 (Lv.70 전에는 「Lv.70부터」로 표시)','<b>장비 파편 · 장비 상자</b> — 전설 장비를 분해하면 <b>전설 장비 파편</b>, 신화 장비를 분해하면 <b>신화 장비 파편</b>이 나온다. 전설 파편 8개 → 전설 장비 상자, 신화 파편 3개 → 신화 장비 상자 (가방 → 재료 · 기타에서 조합 · 열기, 세 부위 중 하나를 고른다)','<b>신화 장비 강화</b> — 전설과 확실히 다르게: ① <b>고유효과 ×1.5</b> (직업 일치 ×1.5와 함께 곱해진다) ② 기본 능력치 ×1.1 (전설보다 약 22% 높다) ③ 신화 전용 <b>「심연의 메아리」</b> — 신화 한 부위마다 모든 피해 +3% · 받는 피해 -1%','이미 가진 신화 장비에도 바로 적용된다. 장비 설명의 「신화 효과」 칸에서 확인']},
+ {v:54,d:'12월 26일 오전 ②',L:['재료 · 기타의 그림자 결정 · 일식의 그림자 상자 · 전설/신화 장비 파편 · 상자에 그림을 넣었다','가방 → 재료 · 기타에 <b>그림자 결정 · 일식의 그림자 상자</b>가 Lv.70 전에는 보이지 않던 것을 고쳤다 (Lv.70 전에는 「Lv.70부터」로 표시)','<b>장비 파편 · 장비 상자</b> — 전설 장비를 분해하면 <b>전설 장비 파편</b>, 신화 장비를 분해하면 <b>신화 장비 파편</b>이 나온다. 전설 파편 8개 → 전설 장비 상자, 신화 파편 3개 → 신화 장비 상자 (가방 → 재료 · 기타에서 조합 · 열기, 세 부위 중 하나를 고른다)','<b>신화 장비 강화</b> — 전설과 확실히 다르게: ① <b>고유효과 ×1.5</b> (직업 일치 ×1.5와 함께 곱해진다) ② 기본 능력치 ×1.1 (전설보다 약 22% 높다) ③ 신화 전용 <b>「심연의 메아리」</b> — 신화 한 부위마다 모든 피해 +3% · 받는 피해 -1%','이미 가진 신화 장비에도 바로 적용된다. 장비 설명의 「신화 효과」 칸에서 확인']},
  {v:53,d:'12월 26일 오전',L:['<b>사냥 신화 확률 상향</b> — 가장 높은 사냥터(심층)에서 꾸준히 방치하면 <b>약 10일에 1개</b>, B10F는 약 2주에 1개 꼴로 나온다 (심층 0.011% → 0.035%, B10F 0.020% → 0.025%, B6~B9F도 조금씩)']},
  {v:52,d:'12월 26일 새벽 ③',L:['<b>전직의 제단</b> — 이제 <b>① 기본 직업</b>을 먼저 고르고 <b>② 세력 서약</b>으로 넘어간다. 세력 화면에서 「← 기본 직업 다시 고르기」로 돌아갈 수 있다']},
  {v:51,d:'12월 26일 새벽 ②',L:['<b>Lv.10 — 전직 안내</b>: 10레벨이 되면 「가방으로 이동」 안내가 뜨고, 가방에 들어서면 <b>전직의 제단</b> 연출이 펼쳐진다','<b>Lv.10 — 이름 정하기</b>: 기본 이름 「방랑자」로는 더 진행할 수 없고, 다른 방랑자와 <b>같은 이름은 쓸 수 없다</b> (이미 같은 이름을 쓰던 경우 먼저 접속한 사람이 갖고, 나머지는 새로 정한다)','<b>전투력 순위</b> — 위쪽 막대 아이콘에서 최근 7일 접속한 방랑자의 전투력 · 레벨 순위를 볼 수 있다 (본서버)']},
@@ -2939,12 +2939,12 @@ const MATS=[
  {k:'heart',n:'검은 태양의 심장',ic:'heart',c:'#e2654f',d:'옵션 한 줄을 최고 단계 Ⅴ로 올리는 희귀 재료.',get:['레이드 「검은 태양의 심장」 주간 처치','방랑자 매물 (드물게)'],use:[['옵션 한 줄 Ⅴ단계로 올리기 (영웅 이상)','forge','대장간']]},
  {k:'charm',n:'잿불 부적',ic:'charm',c:'#f2b75a',d:'강화 단계를 다른 장비로 옮기는 부적.',get:['서약의 순례 (7 · 14일차 등)','세력 평판 상점 · 흑철 상인','레이드 완전 토벌','방랑자 매물'],use:[['강화 계승 — 높은 강화 장비를 재료로 소모','forge','대장간']]},
  {k:'tok',n:'세력 증표',ic:'tok',c:'#8fd48a',d:'서약한 세력의 평판과 함께 쌓이는 증표.',get:['요일 재료 던전 · 레이드 · 전선 보스','심연 하강 수문장 (10층마다)','길드 주간 목표','평판이 오를 때 같은 양만큼 쌓인다'],use:[['세력 평판 상점 — 재료 · 장비 상자','guild','길드/순위']]},
- {k:'shcry',n:'그림자 결정',c:'#a33a3a',v:()=>shS().cry,d:()=>(S.lv<SH_LV?'<b>Lv.70부터</b> · ':'')+'강한 그림자를 쓰러뜨린 증표. 5개를 모으면 일식의 그림자 상자(전설 확정)를 연다.',get:['지난날의 그림자 — Lv.100 이후 힘 120% 이상(승률 25% 이하)의 그림자를 이길 때 1개'],use:[['일식의 그림자 상자 — 5개, 일주일 1번','home','메인']]},
- {k:'shfb',n:'일식의 그림자 상자',c:'#ff4646',v:()=>shS().fb||0,d:()=>(S.lv<SH_LV?'<b>Lv.70부터</b> · ':'')+'전설 장비가 확정으로 든 상자. 열 때 3개 부위 중 하나를 고른다 (3% 신화).',get:['지난날의 그림자 — 힘 140% 이상(승률 7% 이하)의 그림자를 이기면 그 자리에서','그림자 결정 5개 (일주일 1번)'],use:[['메인 화면 그림자 카드에서 열기','home','메인']]},
- {k:'lgf',n:'전설 장비 파편',c:'#ff4646',d:`전설 장비를 분해하면 1개. ${FRAGN.lgf}개를 모으면 전설 장비 상자 1개로 바뀐다.`,get:['전설 장비 분해 (일괄 분해 · 자동 분해 포함)'],use:[[`전설 장비 상자로 바꾸기 (${FRAGN.lgf}개)`,'fcomb:lgf','조합']]},
- {k:'lgb',n:'전설 장비 상자',c:'#ff4646',d:'전설 장비가 확정으로 든 상자. 열 때 세 부위 중 하나를 고른다.',get:[`전설 장비 파편 ${FRAGN.lgf}개`],use:[['상자 열기','boxopen:lgb','열기']]},
- {k:'myf',n:'신화 장비 파편',c:'#ff7af0',d:`신화 장비를 분해하면 1개. ${FRAGN.myf}개를 모으면 신화 장비 상자 1개로 바뀐다.`,get:['신화 장비 분해'],use:[[`신화 장비 상자로 바꾸기 (${FRAGN.myf}개)`,'fcomb:myf','조합']]},
- {k:'myb',n:'신화 장비 랜덤 상자',c:'#ff7af0',d:'신화 장비가 확정으로 든 상자. 열 때 세 부위 중 하나를 고른다.',get:[`신화 장비 파편 ${FRAGN.myf}개`,'운영진 쿠폰'],use:[['상자 열기','boxopen:myb','열기']]},
+ {k:'shcry',ic:'m_shcry',n:'그림자 결정',c:'#a33a3a',v:()=>shS().cry,d:()=>(S.lv<SH_LV?'<b>Lv.70부터</b> · ':'')+'강한 그림자를 쓰러뜨린 증표. 5개를 모으면 일식의 그림자 상자(전설 확정)를 연다.',get:['지난날의 그림자 — Lv.100 이후 힘 120% 이상(승률 25% 이하)의 그림자를 이길 때 1개'],use:[['일식의 그림자 상자 — 5개, 일주일 1번','home','메인']]},
+ {k:'shfb',ic:'m_shfb',n:'일식의 그림자 상자',c:'#ff4646',v:()=>shS().fb||0,d:()=>(S.lv<SH_LV?'<b>Lv.70부터</b> · ':'')+'전설 장비가 확정으로 든 상자. 열 때 3개 부위 중 하나를 고른다 (3% 신화).',get:['지난날의 그림자 — 힘 140% 이상(승률 7% 이하)의 그림자를 이기면 그 자리에서','그림자 결정 5개 (일주일 1번)'],use:[['메인 화면 그림자 카드에서 열기','home','메인']]},
+ {k:'lgf',ic:'m_lgf',n:'전설 장비 파편',c:'#ff4646',d:`전설 장비를 분해하면 1개. ${FRAGN.lgf}개를 모으면 전설 장비 상자 1개로 바뀐다.`,get:['전설 장비 분해 (일괄 분해 · 자동 분해 포함)'],use:[[`전설 장비 상자로 바꾸기 (${FRAGN.lgf}개)`,'fcomb:lgf','조합']]},
+ {k:'lgb',ic:'m_lgb',n:'전설 장비 상자',c:'#ff4646',d:'전설 장비가 확정으로 든 상자. 열 때 세 부위 중 하나를 고른다.',get:[`전설 장비 파편 ${FRAGN.lgf}개`],use:[['상자 열기','boxopen:lgb','열기']]},
+ {k:'myf',ic:'m_myf',n:'신화 장비 파편',c:'#ff7af0',d:`신화 장비를 분해하면 1개. ${FRAGN.myf}개를 모으면 신화 장비 상자 1개로 바뀐다.`,get:['신화 장비 분해'],use:[[`신화 장비 상자로 바꾸기 (${FRAGN.myf}개)`,'fcomb:myf','조합']]},
+ {k:'myb',ic:'m_myb',n:'신화 장비 랜덤 상자',c:'#ff7af0',d:'신화 장비가 확정으로 든 상자. 열 때 세 부위 중 하나를 고른다.',get:[`신화 장비 파편 ${FRAGN.myf}개`,'운영진 쿠폰'],use:[['상자 열기','boxopen:myb','열기']]},
  {k:'fame',n:'명성',ic:'fame',c:'#ebe3d4',d:'방랑자로서 알려진 정도.',get:['지금은 처음 받은 양뿐 — 멀티플레이와 함께 얻는 곳이 늘어날 예정'],use:[['명성 순위','guild','길드/순위']]},
 ];
 const bagTabs=()=>`<div class="chips btabs">${[['eq',`장비 <span class="cn">${S.inv.length}</span>`],['wh',`창고 <span class="cn">${(S.wh||[]).length}</span>`],['mat','재료 · 기타']].map(([k,n])=>`<button aria-pressed="${btab===k}" data-act="btab" data-arg="${k}">${n}</button>`).join('')}</div>`;

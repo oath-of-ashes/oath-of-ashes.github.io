@@ -1066,7 +1066,10 @@ const DLV=lv=>{const T=DLVT;if(lv<=T[0][0])return T[0][1];for(let i=1;i<T.length
 /* 받는 피해는 내 체력이 아니라 레벨별 기준 체력에 묶는다 — 체력을 올리면 생존력도 오른다 (기준 체력에선 예전과 같은 값) */
 const HRT=[[1,2],[9,2.09],[30,2.44],[60,2.75],[100,3.64]];
 const HREF=lv=>{let r=HRT[HRT.length-1][1];for(let i=1;i<HRT.length;i++)if(lv<=HRT[i][0]){const [a,x]=HRT[i-1],[b2,y]=HRT[i];r=x+(y-x)*(lv-a)/(b2-a);break}return (100+Math.min(100,lv)*20)*r};
-function sim(s,M,B){const T=30,dt=.1,E=Math.max(8,.08*Math.pow(s.hp,.6)*Math.pow(HREF(S.lv),.4));let buffAmt=30,t=0,ember=0,dmg=0,links=0,ults=0,heal=0,cost=0,shield=0,buffT=0,next=0,chillT=0,freezeT=0,nb=0;
+/* 대장간 미리보기(SMOOTH)에서만 — 궁극기 시점 운에 따라 변화량이 튀지 않게 시작 잿불을 셋으로 나눠 돌린 평균, 남은 잿불은 궁극기 몫으로 환산. 실제 전투력 계산은 그대로 */
+let SMOOTH=0;
+function sim(s,M,B){if(!SMOOTH)return sim1(s,M,B,0,1);const UN=ultNeed(M,B.ult),R=[0,1,2,3,4,5,6,7].map(f=>sim1(s,M,B,UN*f/8)),a=R[0],o={...a};['dps','survive','tough','links','ults','taken','sustain','ultEvery'].forEach(k=>o[k]=R.reduce((x,r)=>x+r[k],0)/R.length);return o}
+function sim1(s,M,B,e0,raw){const T=30,dt=.1,E=Math.max(8,.08*Math.pow(s.hp,.6)*Math.pow(HREF(S.lv),.4));let buffAmt=30,t=0,ember=e0||0,dmg=0,uDmg=0,links=0,ults=0,heal=0,cost=0,shield=0,buffT=0,next=0,chillT=0,freezeT=0,nb=0;
  const st={burn:0,oil:0,bleed:0,bleedT:0,chill:0,mark:0,freeze:0},cd={},acc={},br={},rec=(k,d,n)=>{const o=br[k]||(br[k]={d:0,n:0});o.d+=d;o.n+=n};
  const aspd=Math.max(.3,1+(M.aspd||0)/100),critC=Math.min(.95,s.crit/100),critD=1.5+(M.critDmg||0)/100,LD=1+(M.linkDmg||0)/100;
  const tm=tag=>Math.max(.1,1+((M[tag]||0)+(M.dmg||0)+(buffT>0?buffAmt:0))/100);
@@ -1087,12 +1090,13 @@ function sim(s,M,B){const T=30,dt=.1,E=Math.max(8,.08*Math.pow(s.hp,.6)*Math.pow
   if(st.bleed>0){const lv=st.bleed*s.atk*DLV(S.lv)*.28*tm('bleed')*(1+(M.bleedPow||0)/100)*dt;dmg+=lv;rec('bleed',lv,dt);st.bleedT-=dt;if(st.bleedT<=0)st.bleed=0}
   if(st.chill>0){chillT+=dt;st.chill-=dt}if(st.freeze>0){freezeT+=dt;st.freeze-=dt}if(st.mark>0)st.mark-=dt;if(st.oil>0)st.oil-=dt;if(buffT>0)buffT-=dt;
   for(const k in cd)cd[k]-=dt;
-  if(us&&ember>=UN){ember-=UN;ults++;ember+=M.ultRefund||0;use(us,1+UEF(M.ultDmg||0)/100,false);if(M.burnOnUlt)apply({burn:4})}
+  if(us&&ember>=UN){ember-=UN;ults++;ember+=M.ultRefund||0;const d0=dmg;use(us,1+UEF(M.ultDmg||0)/100,false);uDmg+=dmg-d0;if(M.burnOnUlt)apply({burn:4})}
   for(const id of subs){if(cd[id]>0)continue;cd[id]=SK[id].cd*subCd*cdm(id);use(SK[id],1,false);if(M.subHaste)for(const m of mains)cd[m]=(cd[m]||0)-M.subHaste}
   for(const id of mains){if(cd[id]>0)continue;cd[id]=Math.max(1,SK[id].cd*cdm(id));const mul=1+next/100,lk=next>0;next=0;use(SK[id],mul,lk);const db=M['dbl:'+id];if(db){dbl[id]=(dbl[id]||0)+db/100;if(dbl[id]>=1){dbl[id]-=1;use(SK[id],1,false)}}break}
   nb-=dt;if(bs&&nb<=0){nb+=bInt;ember+=(bs.ember||10)*(1+EEF(M.ember||0)/100);hit(bs.tag,bs.cf*cfm(bs.id),1,false,false,bs.id);
    if(bs.apply){if(bs.p){acc[bs.id]=(acc[bs.id]||0)+bs.p;if(acc[bs.id]>=1){acc[bs.id]-=1;apply(bs.apply)}}else apply(bs.apply)}}
   t+=dt}
+ if(!raw&&ults&&UN>0)dmg+=uDmg/ults*(ember-(e0||0))/UN;
  const dps=dmg/T,hpEff=s.hp*(1+s.def/60),chillF=chillT/T,freezeF=freezeT/T;
  const taken=Math.max(.1,(1+(M.taken||0)/100)*(1-Math.min(75,M.dmgred||0)/100)*(1-chillF*(.15+(M.chillDR||0)/100))*(1-freezeF));
  const sustain=(M.leech||0)/100*dps*.25+(heal+shield-cost)*s.hp/T-(M.hpDrain||0)/100*s.hp;
@@ -2475,7 +2479,7 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
- {v:55,d:'12월 26일 오전 ③',L:['<b>대장간 보유 재료</b> — 위쪽에 골드 · 강화석 · 영혼 파편 · 잿빛 정수 · 일식 파편 · 심장 보유량이 늘 떠 있고, 강화 비용 옆에 「/ 보유」, 재설정 버튼에 「정수 7/92」처럼 남은 양이 나온다 (모자라면 빨강)','<b>장비 비교 정리</b> — 양쪽에 능력치를 20줄씩 늘어놓던 표를 없애고, <b>바뀌는 능력치만</b> 「지금 → 새 장비 (+차이)」로 보여 준다 (중요한 8줄, 나머지는 「더 보기」)','<b>옵션 전체 보기</b> — 「새 장비 / 지금 장비」 버튼으로 한 장씩 넓게 본다 (PC는 「나란히」도 가능)','<b>대장간 전투력 표시</b> — 강화 미리보기 · 접미사 재설정 결과(「바꾸면 전투력 ±」) · 최고 단계 올리기(「Ⅴ가 되면 약 +」)에 전투력 변화가 나온다. 장착하지 않은 장비는 꼈다고 가정해 계산한다']},
+ {v:55,d:'12월 26일 오전 ③',L:['<b>전투력 계산 안정화</b> — 잿불 획득처럼 좋아지는 옵션인데 전투력이 오히려 조금 내려가 보이던 문제. 대장간 미리보기는 궁극기가 터지는 시점의 운을 평균 내서 계산하고, 0.5% 안쪽 변화는 「거의 그대로」로 표시한다 (실제 전투력 계산은 그대로)','<b>대장간 보유 재료</b> — 위쪽에 골드 · 강화석 · 영혼 파편 · 잿빛 정수 · 일식 파편 · 심장 보유량이 늘 떠 있고, 강화 비용 옆에 「/ 보유」, 재설정 버튼에 「정수 7/92」처럼 남은 양이 나온다 (모자라면 빨강)','<b>장비 비교 정리</b> — 양쪽에 능력치를 20줄씩 늘어놓던 표를 없애고, <b>바뀌는 능력치만</b> 「지금 → 새 장비 (+차이)」로 보여 준다 (중요한 8줄, 나머지는 「더 보기」)','<b>옵션 전체 보기</b> — 「새 장비 / 지금 장비」 버튼으로 한 장씩 넓게 본다 (PC는 「나란히」도 가능)','<b>대장간 전투력 표시</b> — 강화 미리보기 · 접미사 재설정 결과(「바꾸면 전투력 ±」) · 최고 단계 올리기(「Ⅴ가 되면 약 +」)에 전투력 변화가 나온다. 장착하지 않은 장비는 꼈다고 가정해 계산한다']},
  {v:54,d:'12월 26일 오전 ②',L:['재료 · 기타의 그림자 결정 · 일식의 그림자 상자 · 전설/신화 장비 파편 · 상자에 그림을 넣었다','가방 → 재료 · 기타에 <b>그림자 결정 · 일식의 그림자 상자</b>가 Lv.70 전에는 보이지 않던 것을 고쳤다 (Lv.70 전에는 「Lv.70부터」로 표시)','<b>장비 파편 · 장비 상자</b> — 전설 장비를 분해하면 <b>전설 장비 파편</b>, 신화 장비를 분해하면 <b>신화 장비 파편</b>이 나온다. 전설 파편 8개 → 전설 장비 상자, 신화 파편 3개 → 신화 장비 상자 (가방 → 재료 · 기타에서 조합 · 열기, 세 부위 중 하나를 고른다)','<b>신화 장비 강화</b> — 전설과 확실히 다르게: ① <b>고유효과 ×1.5</b> (직업 일치 ×1.5와 함께 곱해진다) ② 기본 능력치 ×1.1 (전설보다 약 22% 높다) ③ 신화 전용 <b>「심연의 메아리」</b> — 신화 한 부위마다 모든 피해 +3% · 받는 피해 -1%','이미 가진 신화 장비에도 바로 적용된다. 장비 설명의 「신화 효과」 칸에서 확인']},
  {v:53,d:'12월 26일 오전',L:['<b>사냥 신화 확률 상향</b> — 가장 높은 사냥터(심층)에서 꾸준히 방치하면 <b>약 10일에 1개</b>, B10F는 약 2주에 1개 꼴로 나온다 (심층 0.011% → 0.035%, B10F 0.020% → 0.025%, B6~B9F도 조금씩)']},
  {v:52,d:'12월 26일 새벽 ③',L:['<b>전직의 제단</b> — 이제 <b>① 기본 직업</b>을 먼저 고르고 <b>② 세력 서약</b>으로 넘어간다. 세력 화면에서 「← 기본 직업 다시 고르기」로 돌아갈 수 있다']},
@@ -2869,8 +2873,9 @@ ${it.inj.map((l,i)=>pd&&pd.i===i?`<div class="pend"><div class="trow l-inj"><spa
 ${it.grade>=3?`<p class="fnote">검은 태양의 심장 1 · ${fmt(uqGold(it))} G — 접미사 한 줄을 Ⅴ단계로 올린다. 보유 심장 ${S.heart}</p>${it.inj.map((l,i)=>l.t<4?`<div class="injrow"><span class="l-inj">${STATN[l.k]} ${tb(l.t)}<br><span class="small mut">${(r=>`Ⅴ가 되면 약 ${r.d>=0?'+':'-'}${fmt(Math.abs(r.d))} 전투력${r.eq?'':' (장착 가정)'}`)(powDelta(it,c=>{c.inj[i]={...c.inj[i],t:4,v:+(lcap(l.k,it.lv)*(TQ[4][0]+TQ[4][1])/2).toFixed(1)}}))}</span></span><button class="btn sm" data-act="hv" data-arg="${i}" ${S.heart<1?'disabled':''}>Ⅴ로 올리기</button><span></span></div>`:'').join('')||'<p class="fnote" style="margin:0">모든 접미사가 이미 Ⅴ단계다.</p>'}`:'<p class="fnote" style="margin:0">영웅 이상 장비만 최고 단계로 올릴 수 있다.</p>'}</div>
 <p id="fres" class="fres"></p></div></div>`}
 /* 장비 하나를 바꿨을 때 전투력 변화 — 장착 중이 아니면 그 칸에 꼈다고 가정 */
-function powDelta(it,mod){const sl=it.slot,cur=S.eq[sl],c=JSON.parse(JSON.stringify(it));mod(c);S.eq[sl]=it;stC={k:'',v:null};const p0=stats().power;S.eq[sl]=c;stC={k:'',v:null};const p1=stats().power;S.eq[sl]=cur;stC={k:'',v:null};return{d:Math.round(p1-p0),eq:cur===it}}
-const pdTxt=r=>`전투력 <b style="color:${r.d>0?'#9be27a':r.d<0?'#ff8a6a':'inherit'}">${r.d>0?'+':r.d<0?'-':'±'}${fmt(Math.abs(r.d))}</b>${r.eq?'':' <span class="small mut">(장착했다고 가정)</span>'}`;
+function powDelta(it,mod){const sl=it.slot,cur=S.eq[sl],c=JSON.parse(JSON.stringify(it));mod(c);SMOOTH=1;S.eq[sl]=it;stC={k:'',v:null};const p0=stats().power;S.eq[sl]=c;stC={k:'',v:null};const p1=stats().power;SMOOTH=0;S.eq[sl]=cur;stC={k:'',v:null};return{d:Math.round(p1-p0),eq:cur===it,p:p0}}
+/* 0.5% 안쪽 변화는 궁극기 시점 등 계산 오차일 수 있어 「거의 그대로」로 보여 준다 */
+const pdTxt=r=>{const tiny=r.p&&Math.abs(r.d)<r.p*.005;return `전투력 ${tiny?`<b>거의 그대로</b> <span class="small mut">(${r.d>=0?'+':'-'}${fmt(Math.abs(r.d))})</span>`:`<b style="color:${r.d>0?'#9be27a':'#ff8a6a'}">${r.d>0?'+':'-'}${fmt(Math.abs(r.d))}</b>`}${r.eq?'':' <span class="small mut">(장착했다고 가정)</span>'}`};
 function enhPrev(it){if(!it||it.plus>=20)return null;const st=SLOT[it.slot].st,a=mainv(it),eq=isEq(it);stC={k:'',v:null};const p0=stats().power;it.plus++;const b=mainv(it);stC={k:'',v:null};const p1=stats().power;it.plus--;stC={k:'',v:null};return{n:STATN[st]||st,a,b,dp:eq?p1-p0:null,pd:powDelta(it,c=>c.plus++)}}
 const enhTxt=x=>x?`${x.n} ${fmt(x.a)} → <b class="amb">${fmt(x.b)}</b> (+${fmt(x.b-x.a)}) · ${pdTxt(x.pd)}`:'';
 function enhance(){const it=findItem(sel);if(!it||it.plus>=20||!gate('forge'))return;const c=ecost(it);if(S.gold<c.gold||S.stone<c.stone||S.shard<c.shard){toast('재화가 부족하다.');return}

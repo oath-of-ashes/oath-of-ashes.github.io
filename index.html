@@ -485,8 +485,17 @@ const ZONES=[
  {f:'B10F',n:'검은 해의 문턱',lv:[91,100],rec:11000,bp:17000,gold:48,exp:150,mon:['서약의 파수병','재가 된 순례자','문턱의 눈'],d:'모든 잿더미가 시작된 곳. 문 너머에서 맥박이 들린다.',
   boss:{n:'최초의 서약자',t:'삼백 년 전, 검은 해와 서약을 맺은 자',s:'wraith',d:'그는 제국을 구하겠다고 서약했다. 검은 해는 서약을 받아들였고, 대가로 태양을 가져갔다. 모든 잿더미는 이 서약에서 시작되었다.',win:'서약자가 재가 되어 흩어진다. 그러나 문 너머에서 누군가 그의 서약을 이어 부르고 있다. 일식은 끝나지 않았다. 문턱 너머의 길이 열린다.'}},
  {f:'심층',n:'서약자의 납골당',lv:[100,100],post:1,rec:9000,gold:30,exp:0,mon:['서약 기사단 망령','납골당 사제','재의 수호병'],d:'서약자를 따른 기사와 사제들이 잠든 곳. 그들이 남긴 장비는 아직 쓸 만하다. 100제 장비가 나온다.'}];
+/* ══ Lv.101~150 사냥터 (테섭) — 레벨이 닿으면 열린다 ══ */
+ZONES.push(
+ {f:'B11F',n:'서약자의 무덤 아래',lv:[101,110],hi:1,rec:50000,gold:46,exp:180,mon:['무덤 아래 순례자','재의 수호병','서약 기사단 망령'],d:'서약자가 묻힌 자리 아래로 또 하나의 길이 나 있었다. 누군가 먼저 내려간 발자국이 있다.'},
+ {f:'B12F',n:'검게 탄 기록 보관소',lv:[111,120],hi:1,rec:80000,gold:56,exp:220,mon:['탄 책의 서기','불붙은 문서 정령','봉인 감시자'],d:'일식 이전의 역사가 불타고 남은 곳. 재가 된 책장이 아직 무언가를 속삭인다.'},
+ {f:'B13F',n:'멈춘 시계의 성소',lv:[121,130],hi:1,rec:120000,gold:68,exp:270,mon:['시침 기사','멈춘 시간의 사제','태엽 망령'],d:'일식이 시작된 그 순간에 멈춰 버린 성소. 이곳의 망자는 같은 하루를 끝없이 산다.'},
+ {f:'B14F',n:'썩은 태양의 뿌리',lv:[131,140],hi:1,rec:150000,gold:82,exp:330,mon:['뿌리 감염체','검은 수액 골렘','태양 숭배자'],d:'검은 해가 땅 밑으로 내린 뿌리. 수액은 피처럼 붉고, 열매는 눈을 닮았다.'},
+ {f:'B15F',n:'일식의 심장부',lv:[141,150],hi:1,rec:200000,gold:98,exp:400,mon:['일식의 사도','심장을 지키는 자','검은 해의 파편'],d:'모든 서약이 시작된 곳. 검은 해의 고동이 발밑에서 울린다. 이 아래에는 아무것도 없다 — 아직은.'});
+
 const BOSSI=ZONES.filter(z=>z.boss).length;
 const MONS={
+ '무덤 아래 순례자':{k:'pilgrimx',s:'monk',d:'먼저 내려간 자의 발자국을 따라 걷는다.'},'탄 책의 서기':{k:'scribe',s:'monk',d:'타 버린 글자를 다시 쓰려 한다.'},'불붙은 문서 정령':{k:'pagefire',s:'slime',d:'불타는 책장이 모여 형체를 얻었다.'},'봉인 감시자':{k:'sealw',s:'watcher',d:'봉인이 풀리지 않게 영원히 지켜본다.'},'시침 기사':{k:'handknight',s:'knight',d:'멈춘 시계의 바늘을 창처럼 든다.'},'멈춘 시간의 사제':{k:'timepriest',s:'bishop',d:'같은 기도를 같은 순간에 끝없이 올린다.'},'태엽 망령':{k:'clockwraith',s:'wraith',d:'등 뒤의 태엽이 다 풀리면 다시 감긴다.'},'뿌리 감염체':{k:'rootthrall',s:'drowned',d:'검은 뿌리가 몸속을 파고들었다.'},'검은 수액 골렘':{k:'sapgolem',s:'slime',d:'피처럼 붉은 수액이 굳어 일어섰다.'},'태양 숭배자':{k:'sunzealot',s:'monk',d:'검은 해를 바라보다 눈이 탔다.'},'일식의 사도':{k:'eclapostle',s:'bishop',d:'검은 해의 말씀을 전한다.'},'심장을 지키는 자':{k:'heartguard',s:'knight',d:'고동치는 심장 앞을 떠난 적이 없다.'},'검은 해의 파편':{k:'sunshard',s:'watcher',d:'떨어져 나온 검은 해의 조각이 아직 뛰고 있다.'},
  '썩은 구울':{k:'ghoul',d:'묘지 흙을 파헤치며 산 자의 온기를 찾는다.'},'떠도는 해골병':{k:'skeleton',d:'끝나지 않은 순찰을 아직도 돌고 있다.'},'묘지 까마귀 떼':{k:'crows',d:'망자의 눈을 노리고 떼로 날아든다.'},
  '하수도 역병쥐':{k:'rat',d:'물리면 열병이 사흘을 간다.'},'오물 점액괴':{k:'slime',d:'삼킨 것을 천천히 녹인다. 녹슨 칼 몇 자루가 안에 비친다.'},'익사한 망자':{k:'drowned',d:'수로에 빠진 자들이 물을 토하며 일어선다.'},
  '잿불 기사':{k:'knight',d:'꺼지지 않는 불길 속에서 아직도 성채를 지킨다.'},'불타는 사냥개':{k:'hound',d:'지나간 자리마다 그을음이 남는다.'},'그을린 수도사':{k:'monk',d:'재로 된 기도문을 끝없이 읊조린다.'},
@@ -664,7 +673,7 @@ const mainv=it=>isFlat(it)?Math.round(baseOf(it)+enhVal(it)):+(baseOf(it)+enhVal
 function echoNew(it,i,hq,any){const used=new Set(it.inj.filter((o,j)=>o&&j!==i).map(o=>o.k)),pool=(any?ECHO_ALL:ECHO[it.eg].pool).filter(k=>!used.has(k));return mkLine(pick(pool),it.lv,rollTier(hq))}
 /* 대장간 재설정은 그룹과 상관없이 모든 접미사 옵션 중에서 (같은 장비 안 중복은 없음) */
 const ECHO_ALL=[...new Set(ECHOS.flatMap(e=>e.pool))];
-function mkItem(lv,grade,slot){lv=Math.max(1,Math.min(100,Math.round(lv)));grade=grade||0;const sd=slot?SLOT[slot]:pick(SLOTS),base=pick(sd.names),eg=pick(ECHOS).k;
+function mkItem(lv,grade,slot){lv=Math.max(1,Math.min(MAXLV(),Math.round(lv)));grade=grade||0;const sd=slot?SLOT[slot]:pick(SLOTS),base=pick(sd.names),eg=pick(ECHOS).k;
  const it={id:'i'+(uid++),slot:sd.k,lv,grade,plus:0,base:rollBase(sd,lv,grade),og:null,o:null,uq:null,eg,inj:[],fl:grade>=3?pick(FLAVOR):'',aw:false};
  if(grade>=4){const u=pick(UQS.filter(x=>x.g===UQG[sd.k]));it.uq=u.id}else if(grade>=1){const o=pick(OATHS);it.og=o.k;it.o=mkLine(o.st,lv,rollTier(false),true)}
  for(let i=0;i<ECN[grade];i++)it.inj.push(echoNew(it,i,false));
@@ -685,7 +694,7 @@ const ztM=i=>ZT[ztOf(i)];
 ZONES.forEach((z,i)=>{const b={rec:z.rec,gold:z.gold,exp:z.exp};z.base=b;Object.defineProperty(z,'rec',{get(){return Math.round(b.rec*ztM(i).r)},set(v){b.rec=v},configurable:true});Object.defineProperty(z,'gold',{get(){return b.gold*ztM(i).gold},set(v){b.gold=v},configurable:true});Object.defineProperty(z,'exp',{get(){return b.exp*ztM(i).exp},set(v){b.exp=v},configurable:true})});
 const zRecAt=(i,t)=>Math.round(ZONES[i].base.rec*ZT[t].r);
 const DR=i=>{const d=DR0(i),m=ztM(i).m;return{st:d.st*m,sh:d.sh*m,es:d.es*m}};
-const ztBase=i=>ZONES[i].post||i<S.bossW;
+const ztBase=i=>ZONES[i].post||ZONES[i].hi||i<S.bossW;
 function ztOpen(i,t,pw){if(!t)return true;if(BETA||!zoneOpen(i)||!ztBase(i))return false;return (pw==null?stats().power:pw)>=zRecAt(i,t-1)}
 function ztNeed(i,t){return !ztBase(i)?`${ZONES[i].boss?ZONES[i].boss.n+' 토벌 후':'잠김'}`:`${ZT[t-1].n} 권장 ${fmt(zRecAt(i,t-1))} 달성 시`}
 function ztH(i,s,big){if(BETA||!zoneOpen(i))return '';const t=ztOf(i),T=ZT[t];
@@ -737,7 +746,7 @@ function itemTip(it){const sd=SLOT[it.slot],r=RAR[it.grade],ok=S.lv>=it.lv,rs=re
  <hr><div class="trow"><b>최종 ${STATN[sd.st]}</b><b class="amb">${fmtS(sd.st,mainv(it))}</b></div>${it.fl?`<p class="tfl">"${it.fl}"</p>`:''}</div>`}
 function noteDrop(it){achDrop(it);if(!it||!S.resx)return;const r=resOf(it);if(r&&!S.resx.includes(r.key)){S.resx.push(r.key);sys(`새로운 특수효과 발견 — 「${r.n}」 (${iname(it)})`);toast(`새로운 특수효과 발견 — ${r.n}`)}
  if(it.aw)sys(`잿불이 타오른다. ${S.name}님이 각성한 장비 「${it.name}」을(를) 얻었다.`);else if(it.grade<4&&[it.o,...it.inj].filter(l=>l&&l.t===4).length>=2)sys(`${S.name}님이 Ⅴ단계 두 줄 장비 「${it.name}」을(를) 얻었다.`)}
-const ZLV=ZONES.map(z=>z.post?[100,100]:[Math.max(1,z.lv[0]-2),z.lv[1]]);
+const ZLV=ZONES.map(z=>z.post?[100,100]:z.hi?[z.lv[0],z.lv[1]]:[Math.max(1,z.lv[0]-2),z.lv[1]]);
 const zoneLv=i=>ri(ZLV[i][0],ZLV[i][1]);
 /* 레벨보다 깊은 층에서 사냥하면 — 경험치를 더 주어 레벨이 따라붙게 하고, 장비는 지금 레벨에 끼울 수 있게 떨어뜨린다 */
 let LVB=2.6;
@@ -996,7 +1005,8 @@ function awkShow(){AWKOFF=true;const a=stats().power;AWKOFF=false;const b=stats(
 function pumpCheck(){if(!PUMP()||(window.__NOPATCH&&!window.__CINE)||!GAMEON||document.hidden||document.getElementById('cine')||$('#mb').classList.contains('open'))return;
  if(S.lv>=ADV_LV&&nameNeed()){nameModal(true);return}
  if(S.lv>=ADV_LV&&!S.pk10){if(S.adv){S.pk10=2;save()}else{S.pk10=1;save();advCall();return}}
- if(S.lv>=AWK_LV&&!S.pk50){S.pk50=1;save();pumpCine(50);return}if(S.lv>=SIG_LV&&!S.pk80){S.pk80=1;save();pumpCine(80)}}
+ if(S.lv>=AWK_LV&&!S.pk50){S.pk50=1;save();pumpCine(50);return}
+ if(aw3On()){const nx=AW3M.find(x=>S.lv>=x.lv&&(S.pk3||0)<x.lv);if(nx){S.pk3=nx.lv;save();aw3Cine(nx.lv);return}}if(S.lv>=SIG_LV&&!S.pk80){S.pk80=1;save();pumpCine(80)}}
 /* ══ Lv.10 — 닉네임 정하기 · 전직 안내 · 전직 연출 ══ */
 const NAME_DEF='방랑자';
 const nameKey=v=>String(v||'').replace(/\s+/g,'').toLowerCase();
@@ -1033,6 +1043,35 @@ function advCine(){if(document.getElementById('cine')||S.adv)return;const L=ADVS
   <div class="cn-u">① 기본 직업 → ② 세력 서약 — 직업 고유 능력 · 세력 · 본업 역할이 정해진다</div>
   <div class="cn-b"><button class="btn pri" data-act="cinego" data-arg="adv">전직의 제단 열기</button><button class="btn" data-act="cinego" data-arg="">닫기</button></div></div>`;
  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
+/* ══ 3차 전직 — 각성 (테섭, Lv.100) · 10레벨마다 각성 단계 ══ */
+const L150=()=>{try{return !BETA}catch(e){return false}};
+const MAXLV=()=>L150()?150:100;
+const AW3={w_ash:['성좌의 화형관','성좌가 직접 불을 맡긴 처형인. 그가 지나간 자리에는 재만 남는다.'],w_iron:['금화의 학살자','값을 치르면 왕도 벤다. 값을 치르지 않으면 신도 벤다.'],w_spire:['해부된 거인','상아탑이 꿰매 붙인 몸. 이제 고통이라는 개념이 없다.'],
+ a_ash:['성화의 심판자','불붙은 화살 하나로 이단의 마을을 지운다.'],a_iron:['피의 계약 사냥꾼','현상금이 걸린 이름은 반드시 지워진다.'],a_spire:['역병의 화신','화살촉이 아니라 바람에 병을 싣는다.'],
+ r_ash:['침묵의 집행자','기도문이 끝나기 전에 목이 먼저 떨어진다.'],r_iron:['흑철의 그림자','계약서에 서명한 순간, 이미 등 뒤에 있다.'],r_spire:['살아 있는 해부도','상대의 몸을 이미 다 알고 있다. 어디를 갈라야 하는지도.'],
+ m_ash:['정화의 태양','그 자체가 하나의 작은 태양이 되었다.'],m_iron:['수은의 포병대장','쏟아지는 수은 포탄 아래 서 있을 곳은 없다.'],m_spire:['일식의 관측자','검은 해를 너무 오래 들여다본 자. 이제 해가 그를 본다.'],
+ p_ash:['성좌의 성벽','그가 서 있는 곳이 곧 성벽이다.'],p_iron:['황금 군단장','금화로 산 방패도 부서지지 않으면 그만이다.'],p_spire:['타락의 수호자','버림받은 성기사가 심연과 맺은 새 서약.'],
+ c_ash:['최후의 심문관','그 앞에서 거짓말을 할 수 있는 영혼은 없다.'],c_iron:['면죄의 대주교','모든 죄에는 가격이 있다. 그는 그 가격을 정한다.'],c_spire:['죽음의 대사제','망자는 그의 말에만 대답한다.']};
+const AW3M=[{lv:100,n:'각성',d:'모든 피해 +20% · 궁극형 계수 +20% · 최대 체력 +10%',mod:{dmg:20,hpPct:10},ult:20},
+ {lv:110,n:'각성 Ⅱ',d:'모든 피해 +10% · 최대 체력 +10%',mod:{dmg:10,hpPct:10}},
+ {lv:120,n:'각성 궁극기',d:'궁극형 계수 +30% · 궁극형 피해 +15%',mod:{ultDmg:15},ult:30},
+ {lv:130,n:'성흔 공명',d:'성흔 효과 ×1.5'},
+ {lv:140,n:'각성 Ⅲ',d:'치명타 피해 +20% · 받는 피해 -5%',mod:{critDmg:20,dmgred:5}},
+ {lv:150,n:'각성 완성',d:'모든 피해 +20% · 칭호 「각성한 자」',mod:{dmg:20}}];
+const aw3On=()=>L150()&&S.lv>=100&&S.adv&&AW3[S.adv];
+const aw3Name=()=>aw3On()?AW3[S.adv][0]:null;
+function aw3Mods(M,B){if(!aw3On())return;AW3M.forEach(x=>{if(S.lv<x.lv)return;if(x.mod)for(const k in x.mod)M[k]=(M[k]||0)+x.mod[k];if(x.ult&&B&&B.ult)M['cf:'+B.ult]=(M['cf:'+B.ult]||0)+x.ult})}
+const aw3Sig=()=>aw3On()&&S.lv>=130?1.5:1;
+function aw3H(){if(!aw3On())return L150()&&S.lv<100?`<section class="panel box"><h2>3차 전직 — 각성 <span class="small mut">Lv.100</span></h2><p class="small mut" style="margin:0">Lv.100이 되면 지금 전직이 한 단계 더 깨어난다. 10레벨마다 각성 단계가 열려 Lv.150에 완성된다.</p></section>`:'';
+ const a=AW3[S.adv];return `<section class="panel box aw3"><h2>3차 전직 — <span class="amb">${a[0]}</span></h2><p class="small mut" style="margin:-4px 0 10px">${a[1]}</p>${AW3M.map(x=>`<div class="aw3r${S.lv>=x.lv?' on':''}"><b>Lv.${x.lv}</b><span><b>${x.n}</b><br><span class="small">${x.d}</span></span><span class="small">${S.lv>=x.lv?'<span class="ok">열림</span>':'잠김'}</span></div>`).join('')}</section>`}
+function aw3Cine(L){const m=AW3M.find(x=>x.lv===L);if(!m||!aw3On())return;const a=AW3[S.adv];try{SFX.play('lvup');setTimeout(()=>SFX.play('win'),900)}catch(e){}
+ const el=document.createElement('div');el.id='cine';el.style.setProperty('--cc',L===150?'#ff7af0':'#e3a446');
+ el.innerHTML=`<div class="cn-in"><div class="cn-lv">LEVEL ${L}</div><div class="cn-t">${L===100?'3 차 &nbsp;전 직':esc(m.n).split('').join(' ')}</div>
+  <div class="cn-l">${L===100?`${esc(ADV[S.adv].n)}의 서약이 깨어난다. 이제 그대는 <b>${esc(a[0])}</b>이다.`:L===150?'각성이 완성되었다. 검은 해의 고동이 그대의 심장과 같은 박자로 뛴다.':'각성이 한 단계 더 깊어졌다.'}</div>
+  <div class="cn-e"><span>✦ ${esc(m.d)}</span></div>
+  ${L===100?`<div class="cn-u">${esc(a[1])}<br>Lv.101~150 사냥터 B11F~B15F가 차례로 열린다</div>`:''}
+  <div class="cn-b"><button class="btn pri" data-act="cinego" data-arg="build">각성 보기</button><button class="btn" data-act="cinego" data-arg="">닫기</button></div></div>`;
+ document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'))}
 function pumpCine(L){const aw=L===50;let a,b;if(aw){AWKOFF=true;a=stats().power;AWKOFF=false;b=stats().power}else{const k=S.sig;S.sig=null;a=stats().power;const best=SIGS.map(x=>{S.sig=x.id;return stats().power}).sort((x,y)=>y-x)[0];S.sig=k;b=best}
  const u=SK[S.build.ult],c=aw?'#ff7a2a':'#e3a446';try{SFX.play('lvup');setTimeout(()=>SFX.play('win'),900)}catch(e){}
  const el=document.createElement('div');el.id='cine';el.style.setProperty('--cc',c);
@@ -1049,8 +1088,8 @@ function pumpCine(L){const aw=L===50;let a,b;if(aw){AWKOFF=true;a=stats().power;
 
  setTimeout(()=>{const e=document.getElementById('cnpb');if(!e)return;const t0=performance.now(),D=1800;const st=t=>{const k=Math.min(1,(t-t0)/D),v=a+(b-a)*(1-Math.pow(1-k,3));e.textContent=fmt(Math.round(v));if(k<1)requestAnimationFrame(st);else e.classList.add('done')};requestAnimationFrame(st)},6000)}
 function cineGo(t){const el=document.getElementById('cine');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),400)}if(t==='adv'){setTimeout(()=>{advPend=null;advStep=1;advModal()},420);return}if(t==='build')go('build');else if(t==='sig'){btab='eq';go('bag');setTimeout(sigModal,450)}}
-function pumpMods(M,B){if(awkOn()&&B&&B.ult&&SK[B.ult]){M['cf:'+B.ult]=(M['cf:'+B.ult]||0)+AWK.cf;M.ultCost=(M.ultCost||0)+AWK.ultCost;M.dmg=(M.dmg||0)+AWK.dmg}
- if(sigOn()){const m=SIG[S.sig].mod;for(const k in m)M[k]=(M[k]||0)+m[k]}}
+function pumpMods(M,B){aw3Mods(M,B);if(awkOn()&&B&&B.ult&&SK[B.ult]){M['cf:'+B.ult]=(M['cf:'+B.ult]||0)+AWK.cf;M.ultCost=(M.ultCost||0)+AWK.ultCost;M.dmg=(M.dmg||0)+AWK.dmg}
+ if(sigOn()){const m=SIG[S.sig].mod,f=aw3Sig();for(const k in m)M[k]=(M[k]||0)+m[k]*f}}
 function buildMods(B){const M={},P={},src=[];
  [JOB[S.cls],S.adv&&ADV[S.adv],curFac()].forEach(c=>{if(c){addM(M,c.mod||{});addM(P,c.pen||{})}});
  B.traits.forEach(t=>{const x=TR[t];if(x){addM(M,x.mod||{});addM(P,x.pen||{})}});
@@ -1063,11 +1102,11 @@ function buildMods(B){const M={},P={},src=[];
 const EEF=E=>E<=40?E:40+(E-40)*.35,UEF=U=>U<=40?U:40+(U-40)*.6;
 const ultNeed=(M,u)=>Math.round(100*(1-Math.min(40,((M&&M['ec:'+u])||0)+((M&&M.ultCost)||0))/100));
 /* 레벨별 피해 보정 — 재조정 전과 같은 레벨의 평균 전투력이 같도록 (체감 난이도 유지) */
-let DLVT=[[1,.83],[9,.83],[30,1.25],[60,1.44],[100,2.07]];
+let DLVT=[[1,.83],[9,.83],[30,1.25],[60,1.44],[100,2.07],[150,2.69]];
 const DLV=lv=>{const T=DLVT;if(lv<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(lv<=T[i][0]){const [a,x]=T[i-1],[b,y]=T[i];return x+(y-x)*(lv-a)/(b-a)}return T[T.length-1][1]};
 /* 받는 피해는 내 체력이 아니라 레벨별 기준 체력에 묶는다 — 체력을 올리면 생존력도 오른다 (기준 체력에선 예전과 같은 값) */
-const HRT=[[1,2],[9,2.09],[30,2.44],[60,2.75],[100,3.64]];
-const HREF=lv=>{let r=HRT[HRT.length-1][1];for(let i=1;i<HRT.length;i++)if(lv<=HRT[i][0]){const [a,x]=HRT[i-1],[b2,y]=HRT[i];r=x+(y-x)*(lv-a)/(b2-a);break}return (100+Math.min(100,lv)*20)*r};
+const HRT=[[1,2],[9,2.09],[30,2.44],[60,2.75],[100,3.64],[150,4.0]];
+const HREF=lv=>{let r=HRT[HRT.length-1][1];for(let i=1;i<HRT.length;i++)if(lv<=HRT[i][0]){const [a,x]=HRT[i-1],[b2,y]=HRT[i];r=x+(y-x)*(lv-a)/(b2-a);break}return (100+Math.min(MAXLV(),lv)*20)*r};
 /* 대장간 미리보기(SMOOTH)에서만 — 궁극기 시점 운에 따라 변화량이 튀지 않게 시작 잿불을 셋으로 나눠 돌린 평균, 남은 잿불은 궁극기 몫으로 환산. 실제 전투력 계산은 그대로 */
 let SMOOTH=0;
 function sim(s,M,B){if(!SMOOTH)return sim1(s,M,B,0,1);const UN=ultNeed(M,B.ult),R=[0,1,2,3,4,5,6,7].map(f=>sim1(s,M,B,UN*f/8)),a=R[0],o={...a};['dps','survive','tough','links','ults','taken','sustain','ultEvery'].forEach(k=>o[k]=R.reduce((x,r)=>x+r[k],0)/R.length);return o}
@@ -1187,7 +1226,7 @@ function buildView(){fixSlots();if(!ND[selNode]||(ND[selNode].k==='start'&&selNo
 <section class="panel box"><div class="btiles">${tile('전투력',fmt(s.power))}${tile('초당 피해',fmt(s.dps))}${tile('생존 시간',s.survive>=60?'60초+':Math.round(s.survive)+'초','적 공격 기준')}${tile('연계 발동',s.links+'회','30초 동안')}${tile('궁극형 주기',s.ultEvery?s.ultEvery.toFixed(1)+'초':'—')}${tile('노드 포인트',p.left+' / '+p.total)}</div>
 <p class="small" style="margin:12px 0 0">직업 보정 — ${JOB[S.cls].n}: ${JOB[S.cls].md}${S.adv?` · ${ADV[S.adv].n}: ${ADV[S.adv].md}`:` <span class="mut">(Lv.${ADV_LV}에 전직)</span>`}${(c=>Math.abs(c-1)>.005?` · <span title="직업마다 같은 장비에서 비슷한 전투력이 나오도록 맞추는 보정 (장비 수준에 따라 조금씩 바뀐다)">직업 공명 피해 ×${c.toFixed(2)}</span>`:'')(cbal())}${curFac()?`<br>세력 — <span style="color:${curFac().c}">${curFac().n}</span>: ${curFac().perk} <span style="color:#e3a08a">/ ${curFac().cost}</span>`:''}</p>
 ${pr.length?`<div class="pens">${pr.map(([a,b,ok])=>`<div class="pen ${ok?'ok':''}"><span>${a}</span><span class="small mut">보완: ${b}</span><span class="tag">${ok?'보완됨':'보완 필요'}</span></div>`).join('')}</div>`:''}</section>
-${rankH()}<div class="two"><section class="panel box"><div class="nhead"><h2>스킬</h2><span class="small mut">${S.skAuto===false?'직접 고른 스킬':'추천 스킬 자동 장착 중'}</span><button class="btn sm" data-act="skauto">추천 스킬로 맞추기</button></div><div class="sks">${slot('basic',0)}${B.main.map((_,i)=>slot('main',i)).join('')}${B.sub.map((_,i)=>slot('sub',i)).join('')}${slot('ult',0)}</div>
+${aw3H()}${rankH()}<div class="two"><section class="panel box"><div class="nhead"><h2>스킬</h2><span class="small mut">${S.skAuto===false?'직접 고른 스킬':'추천 스킬 자동 장착 중'}</span><button class="btn sm" data-act="skauto">추천 스킬로 맞추기</button></div><div class="sks">${slot('basic',0)}${B.main.map((_,i)=>slot('main',i)).join('')}${B.sub.map((_,i)=>slot('sub',i)).join('')}${slot('ult',0)}</div>
 <p class="small mut" style="margin:10px 0 0">${JOB[S.cls].n} 스킬 ${['basic','main','sub','ult'].reduce((a,t)=>a+POOL[S.cls][t].length,0)}종${S.adv?` + ${ADV[S.adv].n} 전용 1종`:''} · 주 속성 ${JOB[S.cls].tags.map(t=>TAGN[t]).join(' · ')}. 기본형이 잿불을 모으고, 잿불 100이 차면 궁극형이 나간다. 서브형이 표식 · 화상 · 냉기를 깔면 메인형과 궁극형의 연계가 열린다.</p></section>
 <section class="panel box"><h2>특성</h2><div class="sks">${B.traits.map((t,i)=>{const x=TR[t],lock=S.lv<TSLOT[i];return `<button class="skslot" data-act="trslot" data-arg="${i}" ${lock?'disabled':''}><span class="small mut">특성 ${i+1}${lock?` — Lv.${TSLOT[i]}에 열림`:''}</span>${x?`<b>${x.n}</b><span class="small">${x.d}</span>${x.pd?`<span class="small" style="color:#e3a08a">대가 · ${x.pd}</span>`:''}`:`<b class="mut">${lock?'잠김':'비어 있음'}</b>`}</button>`}).join('')}</div>
 <h2 style="margin-top:18px">장비가 더하는 것</h2><p class="small mut" style="margin:0">장착 ${Object.values(S.eq).filter(Boolean).length} / ${SLOTS.length}부위. 퍼센트 부위와 접두사 · 접미사 · 고유효과 · 특수효과가 이 빌드 계산에 그대로 들어간다. 같은 특수효과는 한 번만 적용된다.</p>
@@ -1362,10 +1401,11 @@ function traitModal(i){const B=S.build,cur=B.traits[i];
  modal(`<h2>특성 ${i+1} 선택</h2><div class="picks">${list}</div><div class="acts"><button class="btn" data-act="trpick" data-arg="${i}:">비우기</button></div>`,true)}
 
 let NEEDK=0.8;let EFA=.02,EFP=2.2,EFL=40;const EF=lv=>lv>=EFL?1:EFA+(1-EFA)*Math.pow((lv-1)/(EFL-1),EFP);
-const need=lv=>Math.max(20,Math.round(NEEDK*ZONES[Math.min(9,Math.floor((lv-1)/10))].exp*(60+5.6*lv)*EF(lv)));
+const need=lv=>lv>=100?Math.round(need0(99)*2.2*Math.pow(1.05,lv-100)):need0(lv);
+const need0=lv=>Math.max(20,Math.round(NEEDK*ZONES[Math.min(9,Math.floor((lv-1)/10))].exp*(60+5.6*lv)*EF(lv)));
 const DR0=i=>i>=10?{st:.02,sh:.012,es:.006}:{st:.03+.003*i,sh:.012+.003*i,es:.006+.001*i};
-const lvCap=()=>S.bossW>=BOSSI?100:Math.min(100,ZONES[S.bossW].lv[1]);
-function addExp(x,quiet){x*=TX('exp')*(S.lv<100?LVB:1);const lv0=S.lv;if(S.lv>=100&&!BETA){const ru=rankGain(x);if(ru&&!quiet){toast(`잿불 계급 ${S.rk.r} — 포인트 +${ru}`);sys(`${S.name}의 잿불 계급이 ${S.rk.r}이 되었다.`)}return 0}S.exp+=x;let up=0;if(S.lv>=100)S.exp=0;while(S.lv<lvCap()&&S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;up++}if(S.lv>=lvCap()&&S.lv<100)S.exp=Math.min(S.exp,need(S.lv));if(up){autoSkSoon();autoNodesSoon()}if(up&&!quiet){sys(`${S.name}의 힘이 깊어졌다. Lv.${S.lv} 달성.`);toast(`레벨이 올랐다 — Lv.${S.lv}`);SFX.play('lvup');gateUp(lv0,S.lv,false)}if(S.lv>=100&&S.bossW>=BOSSI&&!S.t100)S.t100=Date.now();return up}
+const lvCap=()=>S.bossW>=BOSSI?MAXLV():Math.min(100,ZONES[S.bossW].lv[1]);
+function addExp(x,quiet){x*=TX('exp')*(S.lv<100?LVB:1);const lv0=S.lv;if(S.lv>=MAXLV()&&!BETA){const ru=rankGain(x);if(ru&&!quiet){toast(`잿불 계급 ${S.rk.r} — 포인트 +${ru}`);sys(`${S.name}의 잿불 계급이 ${S.rk.r}이 되었다.`)}return 0}S.exp+=x;let up=0;if(S.lv>=MAXLV())S.exp=0;while(S.lv<lvCap()&&S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;up++}if(S.lv>=lvCap()&&S.lv<MAXLV())S.exp=Math.min(S.exp,need(S.lv));if(up){autoSkSoon();autoNodesSoon()}if(up&&!quiet){sys(`${S.name}의 힘이 깊어졌다. Lv.${S.lv} 달성.`);toast(`레벨이 올랐다 — Lv.${S.lv}`);SFX.play('lvup');gateUp(lv0,S.lv,false)}if(S.lv>=100&&S.bossW>=BOSSI&&!S.t100)S.t100=Date.now();return up}
 const INV_MAX=400,MAIL_MAX=300,WH_MAX=300;let bsort='new',bfil='all',bslot='all',bpan=null;
 /* 우편함 거르기: 가방이 가득 차 우편함으로 가는 전리품 중 고른 등급 이하는 바로 분해하거나 버린다 */
 const MF0={g:-1,m:'salv',sp:true};
@@ -1578,7 +1618,7 @@ function isEq(it){return Object.values(S.eq).includes(it)}
 function removeItem(it){for(const k in S.eq)if(S.eq[k]===it)S.eq[k]=null;S.inv=S.inv.filter(i=>i!==it)}
 
 /* ── 공용 UI ── */
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+let tt;function toast(m){const t=$('#toast');t.textContent=String(m).replace(/<[^>]+>/g,'');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 function modal(h,w){$('#mc').innerHTML=h;$('#mb .md').classList.toggle('wide',!!w);$('#mb .md').classList.toggle('xwide',w==='xwide');$('#mb').classList.add('open')}
 function ago(t){const m=Math.floor((Date.now()-t)/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'}
 function openMail(){const L=S.mail;modal(`<h2>우편함 <span class="small mut">${L.length} / ${MAIL_MAX}</span></h2><p class="small mut" style="margin:0 0 12px">가방(${S.inv.length} / ${INV_MAX})이 가득 차면 새 전리품이 이곳으로 온다. 우편함도 가득 차면 강화석으로 분해된다.</p>${mfH()}
@@ -1594,7 +1634,7 @@ const cunread={};const chKey=ch=>ch==='sys'?'all':ch;const chShow=c=>cf==='all'?
 function addChat(ch,who,msg){const m={ch,who,msg,t:new Date()};chat.push(m);if(chat.length>250)chat.shift();if(!chShow(m)&&who!==S.name){cunread[chKey(ch)]=1;if($('#cfil'))renderCfil()}renderChat()}
 const sys=m=>addChat('sys','',m);
 
-function xpH(){if(S.lv>=100&&!BETA){const k=rkS(),n=rankNeed(k.r),pc=Math.min(100,k.x/n*100);return `<div class="xp" title="잿불 계급"><div class="xpb rk"><i style="width:${pc.toFixed(2)}%"></i></div><span class="small">잿불 계급 <b class="amb">${k.r}</b> — ${fmt(Math.floor(k.x))} / ${fmt(n)} (${pc.toFixed(1)}%)${k.pt?` · <b class="amb">포인트 ${k.pt}</b>`:''}</span></div>`}if(S.lv>=100)return `<div class="xp"><div class="xpb"><i style="width:100%"></i></div><span class="small">최고 레벨 — Lv.100</span></div>`;
+function xpH(){if(S.lv>=MAXLV()&&!BETA){const k=rkS(),n=rankNeed(k.r),pc=Math.min(100,k.x/n*100);return `<div class="xp" title="잿불 계급"><div class="xpb rk"><i style="width:${pc.toFixed(2)}%"></i></div><span class="small">잿불 계급 <b class="amb">${k.r}</b> — ${fmt(Math.floor(k.x))} / ${fmt(n)} (${pc.toFixed(1)}%)${k.pt?` · <b class="amb">포인트 ${k.pt}</b>`:''}</span></div>`}if(S.lv>=100)return `<div class="xp"><div class="xpb"><i style="width:100%"></i></div><span class="small">최고 레벨 — Lv.100</span></div>`;
  const n=need(S.lv),e=Math.min(Math.floor(S.exp),n),pct=n?e/n*100:0,cap=S.lv>=lvCap();
  return `<div class="xp" title="경험치 ${fmt(e)} / ${fmt(n)}"><div class="xpb${cap?' cap':''}" role="progressbar" aria-label="경험치" aria-valuenow="${pct.toFixed(1)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct.toFixed(2)}%"></i></div><span class="small">${cap?`<b class="bad">레벨 상한</b> — ${esc(ZONES[S.bossW].boss.n)} 토벌 필요 · `:''}경험치 <b>${fmt(e)}</b> / ${fmt(n)} (${pct.toFixed(1)}%)${cap?'':` · 다음 레벨까지 <b class="amb">${fmt(n-e)}</b>`}</span></div>`}
 const HSHOWN={};let hRAF=0;
@@ -2230,7 +2270,7 @@ let FB=null,FBT=null,FBST={n:0,ok:0,err:'',t:0};
 async function fbLoad(){if(FB)return FB;const [A,U,F]=await Promise.all([import(FBU('app')),import(FBU('auth')),import(FBU('firestore'))]);const app=A.initializeApp(FBCFG);FB={A,U,F,app,auth:U.getAuth(app),db:F.getFirestore(app)};return FB}
 function fbInfo(){let pw=0;try{pw=Math.round(stats().power)}catch(e){}if(S.lv>=100&&!S.l100At){S.l100At=Date.now();save()}
  const rk=id=>{const r=S.rd&&S.rd[id];return r?(r.clears||0)*10+r.kill.filter(Boolean).length:0};
- return{name:String(S.name||'').slice(0,24),job:String(S.adv?(ADVS.find(a=>a.id===S.adv)||{}).n||S.adv:jobName(S.cls)).slice(0,24),lv:S.lv|0,pw,zone:String((ZONES[S.zone]||{}).f||'').slice(0,40),ver:String(GAME_VER),
+ return{name:String(S.name||'').slice(0,24),job:String(aw3Name()||(S.adv?(ADVS.find(a=>a.id===S.adv)||{}).n||S.adv:jobName(S.cls))).slice(0,24),lv:S.lv|0,pw,zone:String((ZONES[S.zone]||{}).f||'').slice(0,40),ver:String(GAME_VER),
   bw:S.bossW|0,l100:Math.round(S.l100At||0),ses:S.sesN|0,play:Math.round((S.playMs||0)/60000),r1:rk('r1'),r2:rk('r2')}}
 async function fbBeat(force){try{const f=await fbLoad();const u=f.auth.currentUser;if(!u){FBST.err='로그인 전';return}if(document.hidden&&!force)return;{const n=Date.now();if(FBST.pb&&n-FBST.pb<10*60000)S.playMs=(S.playMs||0)+(n-FBST.pb);FBST.pb=n}FBST.n++;const ref=f.F.doc(f.db,'players',u.uid);const d={...fbInfo(),last:f.F.serverTimestamp()};{const I=fbInfo();f.F.setDoc(f.F.doc(f.db,'rank',u.uid),{name:I.name,job:I.job,lv:I.lv,pw:I.pw,last:f.F.serverTimestamp()}).catch(()=>{})}const nf=S.fbFirst!==u.uid;if(nf)d.first=f.F.serverTimestamp();try{await f.F.setDoc(ref,d,{merge:true})}catch(e){if(!/permission/.test(String(e&&e.code)))throw e;/* 서버 규칙이 아직 예전이면 예전 항목만 보낸다 */const o={};['name','job','lv','pw','zone','ver','last','first'].forEach(k=>{if(k in d)o[k]=d[k]});await f.F.setDoc(ref,o,{merge:true})}FBST.ok++;FBST.err='';FBST.t=Date.now();if(nf){S.fbFirst=u.uid;save()}}catch(e){FBST.err=String(e&&e.code||e)}}
 async function fbStart(){if(!BETA||FBT)return;FBT=1;try{const f=await fbLoad();if(f.auth.authStateReady)await f.auth.authStateReady();else await new Promise(r=>{const un=f.U.onAuthStateChanged(f.auth,()=>{un();r()})});if(!f.auth.currentUser)await f.U.signInAnonymously(f.auth);S.sesN=(S.sesN||0)+1;save();await nameCheck();fbBeat();await csSync(false);FBT=setInterval(()=>{fbBeat();csUp()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fbBeat();else csUp()});addEventListener('pagehide',()=>csUp())}catch(e){FBST.err='시작 실패 — '+String(e&&e.code||e)}}
@@ -2260,7 +2300,7 @@ async function adminOpen(){modal(`<h2>관리자 — 모험가 명부</h2><p clas
 
 
 /* ══════════ 잿불 계급 — Lv.100 이후 경험치가 쌓이는 무한 성장 (테섭) ══════════ */
-const RANKON=()=>!BETA&&S.lv>=100;
+const RANKON=()=>!BETA&&S.lv>=MAXLV();
 const rankNeed=r=>Math.round(80000*Math.pow(1.04,r));
 const RKB=[{k:'atk',n:'공격',c:'#e2652f',d:'최종 피해',per:.4,u:'%'},{k:'def',n:'생존',c:'#8fb8d4',d:'생존력',per:.6,u:'%'},{k:'loot',n:'수확',c:'#e3a446',d:'골드 · 전리품',per:.6,u:'%'},{k:'shd',n:'그림자',c:'#b0484a',d:'그림자 보따리 · 승률 보정',per:1,u:'%'}];
 const RKMAX=50;
@@ -2367,10 +2407,10 @@ const FRAGN={lgf:8,myf:3};
 const BOXG={lgb:4,myb:5};
 function boxOpen(k){if(!BOXG[k]||(S[k]||0)<1){toast('상자가 없다');return}const L=[...SLOTS].sort(()=>Math.random()-.5).slice(0,3),g=BOXG[k];
  modal(`<div class="story awkst"><span class="small amb">${MDN[k]}</span><h2 style="color:${RAR[g].c}">어느 부위를 받을까</h2><p class="small">${RAR[g].t} 장비가 확정으로 든 상자 — 세 부위 중 하나를 고른다. 접미사와 고유효과는 무작위.</p><div class="sigc">${L.map(d=>`<button data-act="boxpick" data-arg="${k}:${d.k}"><b>${d.n}</b></button>`).join('')}</div><p class="small mut">남은 상자 ${S[k]}개</p><div class="acts"><button class="btn" data-act="close">나중에</button></div></div>`)}
-function boxPick(a){const [k,sl]=String(a).split(':');if(!BOXG[k]||(S[k]||0)<1||!SLOT[sl])return;S[k]--;const g=BOXG[k],it=mkItem(Math.max(1,Math.min(100,S.lv)),g,sl);addItem(it,'장비 상자',MDN[k]);save();renderAll();try{SFX.play('win')}catch(e){}
+function boxPick(a){const [k,sl]=String(a).split(':');if(!BOXG[k]||(S[k]||0)<1||!SLOT[sl])return;S[k]--;const g=BOXG[k],it=mkItem(Math.max(1,Math.min(MAXLV(),S.lv)),g,sl);addItem(it,'장비 상자',MDN[k]);save();renderAll();try{SFX.play('win')}catch(e){}
  modal(`<div class="story awkst"><span class="small amb">${MDN[k]}</span><h2 style="color:${RAR[g].c}">${RAR[g].t} 장비</h2><p>${nm(it)}</p><p class="small mut">가방에 들어갔다.${S[k]?` 남은 상자 ${S[k]}개.`:''}</p><div class="acts"><button class="btn pri" data-act="item" data-arg="${it.id}">살펴보기</button>${S[k]?`<button class="btn" data-act="boxopen" data-arg="${k}">하나 더 열기</button>`:''}<button class="btn" data-act="close">닫기</button></div></div>`)}
 function fragComb(k){const n=FRAGN[k];if(!n)return;const b=k==='lgf'?'lgb':'myb';if((S[k]||0)<n){toast(`${MDN[k]} ${n}개가 필요하다`);return}const c=Math.floor(S[k]/n);S[k]-=c*n;S[b]=(S[b]||0)+c;save();renderAll();toast(`${MDN[b]} ${c}개를 만들었다`)}
-function shBoxPick(k){const s=shS();if((s.fb||0)>0)s.fb--;else{if(s.cry<5||(s.box.wk===shWk()&&s.box.n>=1))return;s.cry-=5;if(s.box.wk!==shWk())s.box={wk:shWk(),n:0};s.box.n++}const g=Math.random()<.03?5:4,it=mkItem(Math.min(100,S.lv),g,k);addItem(it,'지난날의 그림자','일식의 그림자 상자');save();closeM();renderAll();SFX.play('win');
+function shBoxPick(k){const s=shS();if((s.fb||0)>0)s.fb--;else{if(s.cry<5||(s.box.wk===shWk()&&s.box.n>=1))return;s.cry-=5;if(s.box.wk!==shWk())s.box={wk:shWk(),n:0};s.box.n++}const g=Math.random()<.03?5:4,it=mkItem(Math.min(MAXLV(),S.lv),g,k);addItem(it,'지난날의 그림자','일식의 그림자 상자');save();closeM();renderAll();SFX.play('win');
  modal(`<div class="story awkst"><span class="small amb">일식의 그림자 상자</span><h2 style="color:${RAR[g].c}">${RAR[g].t} 장비</h2><p>${nm(it)}</p><p class="small mut">가방에 들어갔다.</p><div class="acts"><button class="btn pri" data-act="item" data-arg="${it.id}">살펴보기</button><button class="btn" data-act="close">닫기</button></div></div>`)}
 function shCatch(){if(!shOn())return;const s=shS(),e=shMin();if(e<1){toast('그림자가 아직 아무것도 모으지 못했다');return}const res=shFight();renderAll();
  const pw=stats().power,sp=Math.round(pw*res.r),hero=clsImg(S.adv||S.cls,S.sex);
@@ -2420,7 +2460,7 @@ const cpNorm=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9가-힣-]/g,'').sli
 const cpRw=o=>{const r={};CPK.forEach(k=>{const v=Math.floor(+((o||{})[k])||0);if(v>0)r[k]=Math.min(v,k==='myb'?10:1e12)});return r};
 const cpTxt=r=>{const c={};CPCUR.forEach(k=>{if(r[k])c[k]=r[k]});return [rwTxt(c),r.myb?`<span style="color:#ff7af0">신화 장비 랜덤 상자 ×${r.myb}</span>`:''].filter(Boolean).join(' · ')};
 /* 신화 장비 랜덤 상자 — 부위 무작위 신화 장비를 우편으로 (우편함이 가득 차도 넣는다) */
-function cpMyth(n,msg){for(let k=0;k<n;k++){const d=SLOTS[Math.floor(Math.random()*SLOTS.length)],it=mkItem(Math.max(1,Math.min(100,S.lv)),5,d.k);S.mail.unshift({id:'p'+(uid++),t:Date.now(),from:'잿더미의 서약 운영진',title:(msg||'쿠폰 보상')+' — 신화 장비 랜덤 상자',item:it})}}
+function cpMyth(n,msg){for(let k=0;k<n;k++){const d=SLOTS[Math.floor(Math.random()*SLOTS.length)],it=mkItem(Math.max(1,Math.min(MAXLV(),S.lv)),5,d.k);S.mail.unshift({id:'p'+(uid++),t:Date.now(),from:'잿더미의 서약 운영진',title:(msg||'쿠폰 보상')+' — 신화 장비 랜덤 상자',item:it})}}
 async function cpnUse(){const m=$('#cpm'),say=t=>{if(m)m.innerHTML=t};const code=cpNorm(($('#cpi')||{}).value);if(!code){say('쿠폰 번호를 적어 주세요.');return}
  if((S.cpn||[]).includes(code)){say('<span class="bad">이미 받은 쿠폰이다.</span>');return}say('확인하는 중…');
  try{const f=await fbLoad();if(f.auth.authStateReady)await f.auth.authStateReady();if(!f.auth.currentUser)await f.U.signInAnonymously(f.auth);const u=f.auth.currentUser;
@@ -2481,6 +2521,8 @@ function csH(){if(!BETA)return '';const u=csUser();
 async function adminLogin(){try{const f=await fbLoad();await f.U.signInWithPopup(f.auth,new f.U.GoogleAuthProvider());adminOpen()}catch(e){toast('로그인하지 못했다 — '+(e&&e.code||e))}}
 /* ══ 패치 알림 — 새 소식이 있으면 입장할 때 한 번 띄운다 (새 번호를 위에 추가) ══ */
 const PATCH0=[
+ {v:58,d:'12월 26일 낮 ③',L:['분해할 때 뜨는 알림에 <b>「&lt;span style=…」 같은 글자가 그대로 보이던 문제</b>를 고쳤다']},
+ {v:57,d:'12월 26일 낮 ②',s:1,L:['<b>레벨 상한 150</b> (테섭) — Lv.100 이후에도 레벨이 오른다. 잿불 계급은 Lv.150부터 쌓인다','<b>3차 전직 — 각성</b> (Lv.100) — 18개 전직마다 각성한 이름과 힘이 생긴다. 10레벨마다 각성 단계가 열려 Lv.150에 완성 (빌드 탭에서 확인)','<b>새 사냥터 B11F~B15F</b> — Lv.101~150, 레벨이 닿으면 열리고 그 레벨의 장비(최대 150제)가 나온다 (던전 → 일식의 아래)','<b>장비 연성</b> (대장간) — 영웅 이상 옛 장비의 레벨을 지금 레벨까지 올린다. 옵션 · 단계 · 고유효과 · 강화는 그대로, 수치만 새 레벨에 맞춘다']},
  {v:56,d:'12월 26일 낮',L:['<b>접미사 재설정 — 모든 옵션 중에서</b>: 대장간의 옵션 재설정이 이제 접미사 그룹(사냥꾼의 · 순례자의 …)과 상관없이 <b>모든 접미사 옵션</b> 가운데서 굴린다. 예전에는 그룹 옵션이 4개뿐이라 3줄 장비는 2개, 신화 4줄은 같은 옵션만 다시 나왔다 (같은 장비 안 중복은 여전히 없다)']},
  {v:55,d:'12월 26일 오전 ③',L:['<b>전투력 계산 안정화</b> — 잿불 획득처럼 좋아지는 옵션인데 전투력이 오히려 조금 내려가 보이던 문제. 대장간 미리보기는 궁극기가 터지는 시점의 운을 평균 내서 계산하고, 0.5% 안쪽 변화는 「거의 그대로」로 표시한다 (실제 전투력 계산은 그대로)','<b>대장간 보유 재료</b> — 위쪽에 골드 · 강화석 · 영혼 파편 · 잿빛 정수 · 일식 파편 · 심장 보유량이 늘 떠 있고, 강화 비용 옆에 「/ 보유」, 재설정 버튼에 「정수 7/92」처럼 남은 양이 나온다 (모자라면 빨강)','<b>장비 비교 정리</b> — 양쪽에 능력치를 20줄씩 늘어놓던 표를 없애고, <b>바뀌는 능력치만</b> 「지금 → 새 장비 (+차이)」로 보여 준다 (중요한 8줄, 나머지는 「더 보기」)','<b>옵션 전체 보기</b> — 「새 장비 / 지금 장비」 버튼으로 한 장씩 넓게 본다 (PC는 「나란히」도 가능)','<b>대장간 전투력 표시</b> — 강화 미리보기 · 접미사 재설정 결과(「바꾸면 전투력 ±」) · 최고 단계 올리기(「Ⅴ가 되면 약 +」)에 전투력 변화가 나온다. 장착하지 않은 장비는 꼈다고 가정해 계산한다']},
  {v:54,d:'12월 26일 오전 ②',L:['재료 · 기타의 그림자 결정 · 일식의 그림자 상자 · 전설/신화 장비 파편 · 상자에 그림을 넣었다','가방 → 재료 · 기타에 <b>그림자 결정 · 일식의 그림자 상자</b>가 Lv.70 전에는 보이지 않던 것을 고쳤다 (Lv.70 전에는 「Lv.70부터」로 표시)','<b>장비 파편 · 장비 상자</b> — 전설 장비를 분해하면 <b>전설 장비 파편</b>, 신화 장비를 분해하면 <b>신화 장비 파편</b>이 나온다. 전설 파편 8개 → 전설 장비 상자, 신화 파편 3개 → 신화 장비 상자 (가방 → 재료 · 기타에서 조합 · 열기, 세 부위 중 하나를 고른다)','<b>신화 장비 강화</b> — 전설과 확실히 다르게: ① <b>고유효과 ×1.5</b> (직업 일치 ×1.5와 함께 곱해진다) ② 기본 능력치 ×1.1 (전설보다 약 22% 높다) ③ 신화 전용 <b>「심연의 메아리」</b> — 신화 한 부위마다 모든 피해 +3% · 받는 피해 -1%','이미 가진 신화 장비에도 바로 적용된다. 장비 설명의 「신화 효과」 칸에서 확인']},
@@ -2620,7 +2662,7 @@ function infoModal(sec){if(sec)infoSec=sec;const tb=(h,rows)=>`<div class="itw">
    <div class="grm"><span class="small mut">기본 수치</span><b style="color:${r.c}">×${r.m}</b></div>
    <div class="grp">${g>=1?`<span>접두사 ${g>=4?'<em class="u">고유효과</em>':'1줄'}</span>`:'<span class="off">접두사 없음</span>'}<span>접미사 ${ECN[g]}줄</span>${g>=3?'<span>특수효과</span><span>전직 각인</span>':''}${g>=3?'<span>각성</span>':''}</div>
    <div class="small mut grs">${src[g]}</div></div>`).join('')}</div><p class="inote">각성 — 영웅 이상 장비가 떨어질 때 <b>${pc(.001,1)}</b> 확률로 모든 줄이 Ⅴ단계로 나온다.</p>`}
- if(infoSec==='drop'){const z=ZONES[infoZ],w=ZG[infoZ],d=DR(infoZ);b=`<div class="chips">${ZONES.map((x,i)=>`<button aria-pressed="${i===infoZ}" data-act="infoz" data-arg="${i}">${x.f}</button>`).join('')}</div>
+ if(infoSec==='drop'){const z=ZONES[infoZ],w=ZG[Math.min(infoZ,ZG.length-1)],d=DR(infoZ);b=`<div class="chips">${ZONES.map((x,i)=>x.hi&&!L150()?'':`<button aria-pressed="${i===infoZ}" data-act="infoz" data-arg="${i}">${x.f}</button>`).join('')}</div>
  <p class="inote"><b>${z.f} ${z.n}</b> · 장비 Lv.${ZLV[infoZ][0]}~${ZLV[infoZ][1]} · 처치당 장비 <b>1%</b> (전리품 확률 옵션만큼 증가)</p>`+`<div class="dlist"><div class="dlh"><span>등급</span><span>장비가 떨어질 때</span><span>처치 1번당</span><span>하루 기대</span></div>${RAR.map((r,g)=>{const v=w[g],day=v*.01*28800;return `<div class="dlr" style="--gc:${r.c}"><b class="dlg" style="color:${r.c}">${r.t}</b><b class="dlp">${pc(v,3)}</b><span>${pc(v*.01,4)}</span><span class="dld">${day<1?day.toFixed(2):fmt(Math.round(day))}개</span></div>`}).join('')}</div><p class="inote">처치할 때마다 장비가 1% 확률로 떨어지고(전리품 확률 옵션만큼 증가), 그 장비의 등급이 위 확률로 정해진다. 하루 기대는 효율 100%로 24시간 사냥했을 때다.</p>`+tb(['재료','처치당 확률','하루 24시간 기대'],[['강화석',pc(d.st,1),fmt(d.st*28800)],['영혼 파편',pc(d.sh,1),fmt(d.sh*28800)],['잿빛 정수',pc(d.es,1),fmt(d.es*28800)],['골드',z.gold+' G (±20%)',fmt(z.gold*28800)+' G']])+`<p class="inote">하루 기대값은 효율 100%(전투력 = 권장 전투력) 기준이다. 효율은 최대 160%까지 오른다. 오프라인 중에는 일반 · 고급이 자동 분해된다.</p>`}
  if(infoSec==='tier'){const hw=[0,0,50,35,15],nw=[34,30,20,12,4];b=`<p class="inote">모든 접두사 · 접미사 줄은 Ⅰ~Ⅴ 단계로 나온다. 단계는 그 옵션 상한(장비 레벨에 따라 커짐) 중 몇 %가 붙는지를 정한다.</p>`+tb(['단계','상한 대비 수치','드랍 · 잿빛 정수 재설정','일식 파편 재설정'],TIER.map((t,i)=>[`<span class="tier" style="--tc:${TC[i]}">${t}</span>`,`${Math.round(TQ[i][0]*100)}~${Math.round(TQ[i][1]*100)}%`,nw[i]+'%',hw[i]?hw[i]+'%':'—']))+tb(['조건','확률'],[['영웅 장비 4줄이 모두 Ⅴ',pc(.04**4,6)],['전설 장비 접미사 3줄이 모두 Ⅴ',pc(.04**3,5)],['각성 (영웅 이상, 모든 줄 Ⅴ)',pc(.001,1)],['최고 단계 올리기 (검은 태양의 심장)','100% — 한 줄을 Ⅴ로']])+`<p class="inote">특수효과 강도 = 장비 줄들의 평균 단계 ÷ Ⅴ. 강도가 높을수록 특수효과 수치가 커진다.</p>`}
  if(infoSec==='affix'){const lv=Math.min(100,Math.max(1,S.lv));b=`<p class="inote">수치 상한은 Lv.${lv} 장비 기준이다. 접두사는 접미사보다 상한이 1.5배 높다.</p><h3 class="ih">접두사 7종 <span class="small mut">고급 ~ 영웅 장비에 1줄 · 각 1/7</span></h3>`+tb(['접두사','옵션','상한'],OATHS.map(o=>[`<b class="l-oath">${o.n}</b>`,STATN[o.st],'+'+lcap(o.st,lv,true)+'%']))+
@@ -2637,7 +2679,7 @@ function infoModal(sec){if(sec)infoSec=sec;const tb=(h,rows)=>`<div class="itw">
 const REPL=[0,300,1000,2500,5000,10000],REPN=['이방인','동조자','서약자','수호자','영웅','전설'];
 const repLv=()=>{let l=0;REPL.forEach((v,i)=>{if(S.rep>=v)l=i});return l};
 function gainRep(n){S.rep=(S.rep||0)+n;S.tok=(S.tok||0)+n}
-const FSHOP=[{id:'st',n:'강화석 30',c:20,l:0,g:()=>{S.stone+=30}},{id:'es',n:'잿빛 정수 10',c:30,l:1,g:()=>{S.ess+=10}},{id:'ch',n:'잿불 부적 1',c:70,l:2,g:()=>{S.charm++}},{id:'ec',n:'일식 파편 3',c:90,l:3,g:()=>{S.ecl+=3}},{id:'hb',n:'영웅 장비 상자 (100제)',c:300,l:4,g:()=>{addItem(mkItem(Math.min(100,S.lv),3),'세력 보급관','평판 상점 구매')}},{id:'lb',n:'전설 장비 상자 (100제)',c:1200,l:5,g:()=>{addItem(mkItem(Math.min(100,S.lv),4),'세력 보급관','평판 상점 구매')}}];
+const FSHOP=[{id:'st',n:'강화석 30',c:20,l:0,g:()=>{S.stone+=30}},{id:'es',n:'잿빛 정수 10',c:30,l:1,g:()=>{S.ess+=10}},{id:'ch',n:'잿불 부적 1',c:70,l:2,g:()=>{S.charm++}},{id:'ec',n:'일식 파편 3',c:90,l:3,g:()=>{S.ecl+=3}},{id:'hb',n:'영웅 장비 상자 (100제)',c:300,l:4,g:()=>{addItem(mkItem(Math.min(MAXLV(),S.lv),3),'세력 보급관','평판 상점 구매')}},{id:'lb',n:'전설 장비 상자 (100제)',c:1200,l:5,g:()=>{addItem(mkItem(Math.min(MAXLV(),S.lv),4),'세력 보급관','평판 상점 구매')}}];
 function fbuy(id){const f=curFac(),x=FSHOP.find(y=>y.id===id);if(!f||!x)return;if(repLv()<x.l){toast(`${REPN[x.l]} 평판이 필요하다.`);return}if(S.tok<x.c){toast('세력 증표가 부족하다.');return}S.tok-=x.c;x.g();toast(`${x.n} 구입`);save();renderHeader();render()}
 function factionH(){const f=curFac(),l=repLv(),nx=REPL[l+1];
  if(!f)return `<h2>세력 평판</h2><p class="small mut" style="margin:0">Lv.${ADV_LV}에 전직하며 세력에 서약하면 평판 상점이 열린다. 그 전에 쌓은 평판도 그대로 이어진다. (현재 ${fmt(S.rep||0)})</p>`;
@@ -2645,7 +2687,7 @@ function factionH(){const f=curFac(),l=repLv(),nx=REPL[l+1];
 <p class="small mut" style="margin:0 0 8px">재료 던전 +15 · 레이드 도전 +25 · 전선 보스 +30 · 레이드 페이즈 돌파 +80</p>
 <div class="fshop">${FSHOP.map(x=>`<div class="fsr${l<x.l?' lk':''}"><span>${x.n}<br><span class="small mut">${REPN[x.l]} 이상</span></span><button class="btn sm" data-act="fbuy" data-arg="${x.id}" ${l<x.l||S.tok<x.c?'disabled':''}>증표 ${x.c}</button></div>`).join('')}</div>`}
 /* ══════════ 서약의 순례 — 30일 출석 ══════════ */
-function pilRw(d){const L=Math.min(100,S.lv);if(d===7)return{t:'영웅 장비',big:1,g:()=>addItem(mkItem(L,3),'순례의 사제','서약의 순례 7일차')};if(d===14)return{t:'잿불 부적 3 · 일식 파편 10',big:1,g:()=>{S.charm+=3;S.ecl+=10}};if(d===21)return{t:'영웅 장비 · 강화석 100',big:1,g:()=>{addItem(mkItem(L,3),'순례의 사제','서약의 순례 21일차');S.stone+=100}};if(d===28)return{t:'전설 장비',big:1,g:()=>addItem(mkItem(L,4),'순례의 사제','서약의 순례 28일차')};if(d===30)return{t:'검은 태양의 심장 1',big:1,g:()=>{S.heart++}};
+function pilRw(d){const L=Math.min(MAXLV(),S.lv);if(d===7)return{t:'영웅 장비',big:1,g:()=>addItem(mkItem(L,3),'순례의 사제','서약의 순례 7일차')};if(d===14)return{t:'잿불 부적 3 · 일식 파편 10',big:1,g:()=>{S.charm+=3;S.ecl+=10}};if(d===21)return{t:'영웅 장비 · 강화석 100',big:1,g:()=>{addItem(mkItem(L,3),'순례의 사제','서약의 순례 21일차');S.stone+=100}};if(d===28)return{t:'전설 장비',big:1,g:()=>addItem(mkItem(L,4),'순례의 사제','서약의 순례 28일차')};if(d===30)return{t:'검은 태양의 심장 1',big:1,g:()=>{S.heart++}};
  const c=d%6;const gold=1000+L*60;return [{t:`${fmt(gold)} G`,g:()=>{S.gold+=gold}},{t:'강화석 30',g:()=>{S.stone+=30}},{t:'영혼 파편 20',g:()=>{S.shard+=20}},{t:'잿빛 정수 10',g:()=>{S.ess+=10}},{t:'잿불 부적 1',g:()=>{S.charm++}},{t:'일식 파편 3',g:()=>{S.ecl+=3}}][c]}
 let pilShow=false;
 function pilH(){const p=S.pil,can=p.got<p.n;if(!can&&!pilShow){const nr=pilRw(Math.min(30,p.n+1));return `<button class="pilmini" data-act="pilfold"><span class="pmck">✓</span><span><b>서약의 순례 ${p.n}일차 완료</b><span class="small mut">${p.n<30?`내일 ${p.n+1}일차 — ${nr.t}`:'30일 순례를 모두 마쳤다'}</span></span><span class="small amb">펼치기 ▾</span></button>`}return `<h2>서약의 순례${!can?' <button class="btn sm" data-act="pilfold" style="float:right">접기 ▴</button>':''} <span class="small mut">${p.n} / 30일</span></h2><p class="small mut" style="margin:-4px 0 8px">하루 한 번 접속하면 한 칸씩 나아간다. 7 · 14 · 21 · 28일째에 큰 보상.</p>
@@ -2694,7 +2736,7 @@ function huntH(){const s=stats(),z=ZONES[S.zone],eff=Math.max(.15,Math.min(1.6,s
  <p class="small mut" style="margin:12px 0 0">폰을 꺼 두어도 수색은 그대로 이어진다. 최대 24시간까지 접속 중과 같은 효율로 쌓이고, 더 강한 장비는 자동 장착, 일반 · 고급 등급은 자동 분해된다. 이길 수 있는 전선 보스는 자동으로 토벌하고 다음 전선으로 내려간다.</p>`}
 
 let zbN=0;
-const ZHUE=[0,0,0,0,200,330,80,250,170,300,40];
+const ZHUE=[0,0,0,0,200,330,80,250,170,300,40,120,20,280,90,310];
 function zbg(i){const u='z'+(zbN++);if(LOADED['zone'+i])return `<img src="${esc(LOADED['zone'+i])}" alt="">`;
  if(i>3){const b=zbg(i===10?3:(i-4)%4);return b.replace(/^<(svg|img) /,`<$1 style="filter:hue-rotate(${ZHUE[i]}deg) saturate(.75) brightness(${i>=9?.8:.9})" `)}
  const pre=`<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`;
@@ -2781,15 +2823,16 @@ function traitChips(i){const T=ZTR[i]||ZTR[0],w=elemShare();const c=[];for(const
 const zeff=i=>Math.max(.15,Math.min(1.6,effPow(i,false)/ZONES[i].rec));
 function rates(i){const s=stats(),z=ZONES[i],kh=1200*zeff(i);return{kh,xh:kh*z.exp*expCatch(i)*TX('exp')*(S.lv<100?LVB:1),gh:kh*z.gold*(1+s.gold/100),sh:kh*DR(i).st,ph:kh*DR(i).sh,ih:kh*.01*(1+s.drop/100)}}
 V.dungeon=()=>dview===null?dungeonList():dungeonRoom(dview);
-function zcard(z,i,s){const e=zeff(i),open=zoneOpen(i),need=z.post?'Lv.100 · 검은 해의 문턱 토벌 후':`${ZONES[i-1]?ZONES[i-1].boss.n+' 토벌 후':''}`;
+function zcard(z,i,s){const e=zeff(i),open=zoneOpen(i),need=z.hi?`Lv.${z.lv[0]-1} 달성 시`:z.post?'Lv.100 · 검은 해의 문턱 토벌 후':`${ZONES[i-1]?ZONES[i-1].boss.n+' 토벌 후':''}`;
  return `<div class="panel zcard zt${i} zh${ztOf(i)} ${i===S.zone?'on':''}${open?'':' lk'}"><div class="zb">${zbg(i)}${i===S.zone?'<span class="tag">수색 중</span>':''}${ztOf(i)?`<span class="tag" style="color:${ztM(i).c};border-color:${ztM(i).c}">${ztM(i).n}</span>`:''}${z.boss&&i<S.bossW?'<span class="tag done">토벌 완료</span>':''}</div><div class="zi"><span class="f">${z.f} · ${z.post?'Lv.100':'Lv.'+z.lv[0]+'~'+z.lv[1]} · 권장 ${fmt(z.rec)}</span><h3>${z.n}</h3><span class="small mut zd">${z.d}</span>
  ${open?`<span class="small ${s.power<z.rec*.7?'':'amb'}">${s.power<z.rec*.7?'위험 — ':''}효율 ${Math.round(e*100)}% · 시간당 ${fmt(rates(i).gh)} G · 경험치 ${fmt(rates(i).xh)}</span>${ztH(i,s)}<button class="btn ${i===S.zone?'pri':''}" data-act="denter" data-arg="${i}">입장</button>`:`<span class="small mut">잠김 — ${need}</span>`}</div></div>`}
-const zoneOpen=i=>ZONES[i].post?S.lv>=100&&S.bossW>=BOSSI:i<=S.bossW;
+const zoneOpen=i=>ZONES[i].hi?L150()&&S.bossW>=BOSSI&&S.lv>=ZONES[i].lv[0]-1:ZONES[i].post?S.lv>=100&&S.bossW>=BOSSI:i<=S.bossW;
 function dungeonList(){const s=stats(),post=S.lv>=100&&S.bossW>=BOSSI,b=S.bossW<BOSSI?ZONES[S.bossW]:null;return `<h2 style="font-size:24px;margin-bottom:4px">던전 — 하강의 길</h2><p class="small mut" style="margin:0 0 12px">전선을 따라 아래로 내려간다. 각 전선의 보스를 쓰러뜨리면 더 깊은 전선이 열린다. 수색은 한 번에 한 구역에서만 이어진다.</p>
 ${b?`<button class="route rboss" data-act="denter" data-arg="${S.bossW}"><span class="rbp">${monSvg(b.boss.n)}</span><span class="rbt"><span class="small amb">다음 전선 보스</span><b>${b.boss.n}</b><span class="small mut">${b.f} ${b.n} · ${bossReady(S.bossW)?'지금 쓰러뜨릴 수 있다':'전투력 '+fmt(bossP(S.bossW))+'이면 자동 토벌'}</span><span class="rbar"><i style="width:${S.bossW/BOSSI*100}%"></i></span><span class="small mut">하강 진행 ${S.bossW} / ${BOSSI}</span></span></button>`:''}
-<div class="zcards">${ZONES.map((z,i)=>z.post?'':zcard(z,i,s)).join('')}</div>
+<div class="zcards">${ZONES.map((z,i)=>z.post||z.hi?'':zcard(z,i,s)).join('')}</div>
 <h2 style="font-size:22px;margin:22px 0 4px">문턱 너머 <span class="small mut">Lv.100</span></h2><p class="small mut" style="margin:0 0 12px">서약자가 쓰러진 뒤에 열리는 길. 100제 장비와 강화 재료를 모아 레이드에 대비한다.</p>
 <div class="zcards">${ZONES.map((z,i)=>z.post?zcard(z,i,s):'').join('')}${mdCard(s,post)}${echoH()}</div>
+${L150()?`<h2 style="font-size:22px;margin:22px 0 4px">일식의 아래 <span class="small mut">Lv.101~150</span></h2><p class="small mut" style="margin:0 0 12px">3차 전직을 마친 자만 내려갈 수 있는 길. 레벨이 닿으면 열리고, 그 레벨의 장비가 나온다.</p><div class="zcards">${ZONES.map((z,i)=>z.hi?zcard(z,i,s):'').join('')}</div>`:''}
 <section class="panel box" style="margin-top:16px"><h2>심연 하강</h2><p class="small mut" style="margin:0 0 8px">끝없이 이어지는 심연의 계단. 10층마다 수문장이 기다린다. 매주 월요일 순위에 따라 보상이 우편으로 온다.</p>
 <div class="kv" style="margin-bottom:10px"><span class="mut">다음 층</span><span class="amb">${S.abyss}층${S.abyss%10===0?' — 수문장':''}</span><span class="mut">위협도</span><span>${fmt(abyssMon(S.abyss))} (내 전투력 ${fmt(s.power)})</span><span class="mut">최고 기록</span><span>${S.best}층 · 이번 주 ${S.abW.best}층</span></div>
 <button class="btn pri" data-act="abyss" ${abyssCd?'disabled':''}>${S.abyss}층으로 내려간다</button><div class="log" id="alog" style="margin-top:10px;max-height:200px"></div>${abRankH()}</section>`}
@@ -2872,7 +2915,7 @@ ${src.length?`<div class="inh"><p class="fnote" style="margin:10px 0 6px">강화
 <div class="fcard"><div class="fhd"><b>옵션 재설정</b><span class="l-inj">접미사 ${ECHO[it.eg].n} · ${it.inj.length}줄</span></div>
 ${!gate('inject')?`<p class="fnote" style="margin:0">Lv.${GL.inject}에 열린다.</p>`:`<p class="fnote">접미사 한 줄을 골라 <b>모든 접미사 옵션 ${ECHO_ALL.length}종</b> 가운데서 다시 굴린다 (같은 장비에 이미 있는 옵션은 빼고). 결과를 보고 고른다. 접두사는 바뀌지 않는다. 정수 — Ⅰ~Ⅴ 무작위 · 파편 — Ⅲ 이상 보장 · 보유 정수 ${S.ess} · 파편 ${S.ecl}</p>
 ${it.inj.map((l,i)=>pd&&pd.i===i?`<div class="pend"><div class="trow l-inj"><span class="small mut">지금</span><span>${lineTxt(l)}</span></div><div class="trow l-inj"><span class="small amb">새 옵션</span><span><b>${STATN[pd.line.k]} +${pd.line.v}%</b> ${tb(pd.line.t)}</span></div><div class="small" style="margin:4px 0 0">바꾸면 ${pdTxt(powDelta(it,c=>{c.inj[pd.i]=pd.line}))}</div><div class="acts" style="margin:6px 0 0"><button class="btn sm pri" data-act="pok">새 옵션 적용</button><button class="btn sm" data-act="pno">기존 유지</button></div></div>`:`<div class="injrow"><span class="l-inj">${STATN[l.k]} +${l.v}% ${tb(l.t)}</span><button class="btn sm${S.ess<ce.ess?' lackb':''}" data-act="inj" data-arg="${i}:0" ${pd?'disabled':''}>정수 ${ce.ess}<span class="small">/${fmt(S.ess)}</span></button><button class="btn sm${S.ecl<ch.ecl?' lackb':''}" data-act="inj" data-arg="${i}:1" ${pd?'disabled':''}>파편 ${ch.ecl}<span class="small">/${fmt(S.ecl)}</span></button></div>`).join('')}`}</div>
-<div class="fcard"><div class="fhd"><b>최고 단계 올리기</b><span>${rainbow('Ⅴ')}</span></div>
+${upH(it)}<div class="fcard"><div class="fhd"><b>최고 단계 올리기</b><span>${rainbow('Ⅴ')}</span></div>
 ${it.grade>=3?`<p class="fnote">검은 태양의 심장 1 · ${fmt(uqGold(it))} G — 접미사 한 줄을 Ⅴ단계로 올린다. 보유 심장 ${S.heart}</p>${it.inj.map((l,i)=>l.t<4?`<div class="injrow"><span class="l-inj">${STATN[l.k]} ${tb(l.t)}<br><span class="small mut">${(r=>`Ⅴ가 되면 약 ${r.d>=0?'+':'-'}${fmt(Math.abs(r.d))} 전투력${r.eq?'':' (장착 가정)'}`)(powDelta(it,c=>{c.inj[i]={...c.inj[i],t:4,v:+(lcap(l.k,it.lv)*(TQ[4][0]+TQ[4][1])/2).toFixed(1)}}))}</span></span><button class="btn sm" data-act="hv" data-arg="${i}" ${S.heart<1?'disabled':''}>Ⅴ로 올리기</button><span></span></div>`:'').join('')||'<p class="fnote" style="margin:0">모든 접미사가 이미 Ⅴ단계다.</p>'}`:'<p class="fnote" style="margin:0">영웅 이상 장비만 최고 단계로 올릴 수 있다.</p>'}</div>
 <p id="fres" class="fres"></p></div></div>`}
 /* 장비 하나를 바꿨을 때 전투력 변화 — 장착 중이 아니면 그 칸에 꼈다고 가정 */
@@ -2892,11 +2935,26 @@ function inject(a){const it=findItem(sel);if(!it||!gate('inject')||pend)return;c
  if(hq?S.ecl<c.ecl:S.ess<c.ess){toast(hq?'일식 파편이 부족하다. 레이드와 재료 던전에서 얻는다.':'잿빛 정수가 부족하다. 사냥과 재료 던전에서 얻는다.');return}
  if(hq)S.ecl-=c.ecl;else S.ess-=c.ess;pend={id:it.id,i,line:echoNew(it,i,hq,true)};save();renderHeader();render()}
 function pendOk(keep){const it=pend&&findItem(pend.id);if(it&&keep){it.inj[pend.i]=pend.line;noteDrop(it)}pend=null;save();render();if(it)$('#fres').innerHTML=keep?'새 옵션을 적용했다.':'기존 옵션을 지켰다.'}
+/* ══ 장비 연성 (테섭) — 옛 장비의 레벨을 지금 레벨까지 올린다. 옵션 · 단계 · 강화는 그대로, 수치만 새 레벨에 맞춘다 ══ */
+const upTo=it=>Math.min(S.lv,MAXLV());
+const upOk=it=>L150()&&it&&it.grade>=3&&it.lv<upTo(it);
+function upCost(it){const n=upTo(it)-it.lv,g=it.grade;return{gold:Math.round(n*(3000+it.lv*60)*(g>=5?2:g>=4?1.4:1)),stone:Math.round(n*(6+g*3)),ecl:g>=4?Math.ceil(n/5)*(g>=5?2:1):0}}
+function upApply(it,to){const sd=SLOT[it.slot],lv0=it.lv;if(to<=lv0)return it;
+ if(sd.f){it.base=Math.round(it.base*baseB(to)/baseB(lv0))}else{const [a,b]=sd.p,f0=a+(b-a)*(lv0-1)/99,f1=a+(b-a)*(to-1)/99;it.base=+(it.base*f1/f0).toFixed(1)}
+ const sc=(l,o)=>l?{...l,v:+(l.v*lcap(l.k,to,o)/lcap(l.k,lv0,o)).toFixed(1)}:l;it.o=sc(it.o,true);it.inj=it.inj.map(l=>sc(l,false));it.lv=to;return it}
+function upLv(){const it=findItem(sel);if(!upOk(it))return;const c=upCost(it);if(S.gold<c.gold||S.stone<c.stone||S.ecl<c.ecl){toast('재료가 부족하다.');return}
+ const pd=powDelta(it,x=>upApply(x,upTo(x)));S.gold-=c.gold;S.stone-=c.stone;S.ecl-=c.ecl;const l0=it.lv;upApply(it,upTo(it));save();renderHeader();render();$('#fres').innerHTML=`연성 — ${l0}제 → <b class="amb">${it.lv}제</b> · ${pdTxt(pd)}`}
+function upH(it){if(!L150()||!it||it.grade<3)return '';const to=upTo(it);
+ if(it.lv>=to)return `<div class="fcard"><div class="fhd"><b>장비 연성</b><span class="small mut">${it.lv}제</span></div><p class="fnote" style="margin:0">${it.lv>=MAXLV()?'이미 최고 레벨이다.':'지금 레벨까지 이미 올라와 있다. 레벨이 오르면 다시 올릴 수 있다.'}</p></div>`;
+ const c=upCost(it),ok=S.gold>=c.gold&&S.stone>=c.stone&&S.ecl>=c.ecl;
+ return `<div class="fcard"><div class="fhd"><b>장비 연성</b><span class="amb">${it.lv}제 → ${to}제</span></div><p class="fnote">옛 장비를 지금 레벨까지 끌어올린다. 등급 · 접두사 · 접미사 · 단계 · 고유효과 · 강화는 그대로, 수치만 새 레벨에 맞춘다 (영웅 이상).</p><p class="small" style="margin:0 0 6px">${pdTxt(powDelta(it,x=>upApply(x,to)))}</p>
+ <div class="fcost"><span class="${S.gold>=c.gold?'':'lack'}">골드 ${fmt(c.gold)} <span class="small mut">/ 보유 ${fmt(S.gold)}</span></span><span class="${S.stone>=c.stone?'':'lack'}">강화석 ${fmt(c.stone)} <span class="small mut">/ ${fmt(S.stone)}</span></span>${c.ecl?`<span class="${S.ecl>=c.ecl?'':'lack'}">일식 파편 ${c.ecl} <span class="small mut">/ ${fmt(S.ecl)}</span></span>`:''}</div>
+ <button class="btn pri fbtn" data-act="uplv" ${ok?'':'disabled'}>연성한다</button></div>`}
 function heartV(a){const it=findItem(sel),i=+a;if(!it||it.grade<3||!it.inj[i]||it.inj[i].t>=4)return;const g=uqGold(it);if(S.heart<1||S.gold<g){toast('검은 태양의 심장이나 골드가 부족하다.');return}
  S.heart--;S.gold-=g;it.inj[i]=mkLine(it.inj[i].k,it.lv,4);sys(`${S.name}님이 「${it.name}」의 접미사를 Ⅴ단계로 올렸다.`);save();renderHeader();render();$('#fres').innerHTML=`<span class="l-inj">${lineTxt(it.inj[i])}</span> — Ⅴ단계로 올렸다.`}
 function mkListing(){const r=Math.random(),seller=pick(NAMES);
  if(r<.3){const m=Math.random()<.04?{k:'heart',n:'검은 태양의 심장',q:1,u:30000}:pick([{k:'stone',n:'강화석',q:10,u:28},{k:'shard',n:'영혼 파편',q:5,u:70},{k:'charm',n:'잿불 부적',q:1,u:1500},{k:'ess',n:'잿빛 정수',q:10,u:45},{k:'ecl',n:'일식 파편',q:2,u:700}]);return{id:'m'+(uid++),seller,mat:m.k,mn:m.n,q:m.q,price:Math.round(m.q*m.u*rnd(.85,1.3)/10)*10}}
- const lv=Math.max(1,Math.min(100,(S?S.lv:1)+ri(-6,4))),it=mkItem(lv,rollGrade(1));if(Math.random()<.5)it.plus=ri(1,Math.min(12,3+it.grade*2));
+ const lv=Math.max(1,Math.min(MAXLV(),(S?S.lv:1)+ri(-6,4))),it=mkItem(lv,rollGrade(1));if(Math.random()<.5)it.plus=ri(1,Math.min(12,3+it.grade*2));
  return{id:'m'+(uid++),seller,item:it,price:Math.round(value(it)*rnd(.85,1.35)/10)*10}}
 let mtab='p';
 const sellable=()=>S.inv.filter(i=>!i.bound);
@@ -2969,7 +3027,7 @@ const bagTabs=()=>`<div class="chips btabs">${[['eq',`장비 <span class="cn">${
 function matsH(){return `<div class="mlistm">${MATS.filter(m=>!m.show||m.show()).map(m=>{const v=m.v?m.v():S[m.k]||0,op=matOpen===m.k,ic=m.ic?img(m.ic,'',''):'';return `<div class="matc${op?' open':''}" style="--mc:${m.c}"><button class="math" data-act="matop" data-arg="${m.k}"><span class="mic">${ic||`<i style="background:${m.c}"></i>`}</span><span class="mnm"><b>${m.n}</b><span class="small mut">${typeof m.d==='function'?m.d():m.d}</span></span><b class="mv"${m.v?'':` data-live="${m.k}"`}>${fmt(v)}</b><span class="mar">${op?'▴':'▾'}</span></button>${op?`<div class="matb"><div><h4>얻는 곳</h4><ul>${m.get.map(g=>`<li>${g}</li>`).join('')}</ul></div><div><h4>쓰는 곳</h4>${m.use.map(([u,t,tn])=>`<div class="muse"><span>${u}</span>${t.includes(':')?`<button class="btn sm pri" data-act="${t.split(':')[0]}" data-arg="${t.split(':')[1]}">${tn}</button>`:`<button class="btn sm" data-act="tab" data-arg="${t}">${tn} ›</button>`}</div>`).join('')}</div></div>`:''}</div>`}).join('')}</div>`}
 
 V.bag=()=>{const s=stats(),j=JOB[S.cls],a=S.adv&&ADV[S.adv],f=curFac();return `<h2 style="font-size:24px;margin-bottom:12px">가방</h2>
-<section class="panel box"><div class="pc" style="grid-template-columns:1fr"><div><span class="small amb">${a?`상위 직업 · <span style="color:${f.c}">${f.n}</span>`:`기본 직업 · Lv.${ADV_LV}에 전직`}</span><h2 style="font-size:26px;margin:2px 0 4px">${esc(S.name)} · ${a?a.n:j.n}</h2><p class="small mut" style="margin:0 0 12px">${a?a.d:j.d}</p><div class="acts" style="margin:0"><button class="btn pri" data-act="stat">상태창</button><button class="btn" data-act="clsopen">기본 직업 · 외형</button><button class="btn" data-act="advopen">전직의 제단</button></div></div></div>${bagTabs()}
+<section class="panel box"><div class="pc" style="grid-template-columns:1fr"><div><span class="small amb">${a?`상위 직업 · <span style="color:${f.c}">${f.n}</span>`:`기본 직업 · Lv.${ADV_LV}에 전직`}</span><h2 style="font-size:26px;margin:2px 0 4px">${esc(S.name)} · ${aw3Name()?`<span class="amb">${aw3Name()}</span>`:a?a.n:j.n}</h2><p class="small mut" style="margin:0 0 12px">${a?a.d:j.d}</p><div class="acts" style="margin:0"><button class="btn pri" data-act="stat">상태창</button><button class="btn" data-act="clsopen">기본 직업 · 외형</button><button class="btn" data-act="advopen">전직의 제단</button></div></div></div>${bagTabs()}
 <div class="eqhd"><h2>장착 장비</h2><span style="display:flex;gap:6px"><button class="btn sm" data-act="premod" data-arg="eq">프리셋</button><button class="btn pri sm" data-act="eqrec">추천 장착</button></span></div><label class="small aeqb" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px"><span class="mut">오프라인 시 자동 장착</span><select data-aeq="1">${[['up','더 강하면 바꿔 낀다'],['empty','빈 칸만 채운다'],['off','끈다']].map(([k,n])=>`<option value="${k}" ${aeqMode()===k?'selected':''}>${n}</option>`).join('')}</select><span class="mut" title="직접 장착한 장비 · 잠긴 · 강화된 · 고유 · 특수 · 각인 · 프리셋 장비는 벗기지 않는다">— 직접 낀 · 잠긴 · 강화된 · 고유 장비는 지킨다</span></label>
 <div class="eqw">${EQL.map(([k,c,r])=>{const sd=SLOT[k],it=S.eq[k],st=`grid-column:${c};grid-row:${r}`;if(!it)return `<div class="eqs empty${['weapon','offhand','relic'].includes(k)?' wpn':''}" style="${st}"><span class="sl">${sd.n}</span><span class="in mut">비어 있음</span></div>`;const rs=resOf(it);return `<button class="eqs${it.aw?' aw':''}${['weapon','offhand','relic'].includes(k)?' wpn':''}" style="${st};--c:${RAR[it.grade].c}" data-act="item" data-arg="${it.id}" title="${esc(iname(it))}">${it.plus?`<span class="pl">+${it.plus}</span>`:''}<span class="sl">${sd.n}</span>${icoH(it,"eqi")}<span class="in">${esc(it.bn||it.name)}</span><span class="mk">${it.uq?'<i style="background:#c77dff" title="고유효과"></i>':''}${rs?'<i style="background:linear-gradient(90deg,#ff6b6b,#ffd43b,#74c0fc)" title="특수효과"></i>':''}${it.cx?`<i style="background:${cxOn(it)?'#8ce99a':'#5a5248'}" title="전직 각인"></i>`:''}</span></button>`}).join('')}
 <div class="eqc"><div class="portrait">${clsImg(S.adv||S.cls,S.sex)}</div><b style="font-size:15px">${esc(S.name)}</b><span class="small mut">${a?a.n:j.n} · Lv.${S.lv}</span><span class="small amb">전투력 ${fmt(s.power)}</span></div>
@@ -3384,7 +3442,7 @@ const A={
  nqgo:a=>{if(!ND[a])return;selNode=a;if(NF.on){nfRefresh();nfCenter(a)}else{render();nmapScroll()}},
  mtrain:a=>{partyS();const i=+a,c=MTRAIN();if((S.mlv[i]||1)>=2||S.gold<c.gold||S.ecl<c.ecl)return;S.gold-=c.gold;S.ecl-=c.ecl;S.mlv[i]=2;save();render();toast(`${i+1}번 자리 용병 훈련 완료`)},role:a=>{if(ROLES[a]){S.role=a;stC.k='';save();render();toast(`전투 역할 — ${ROLES[a].n}`)}},
  tab:a=>go(a), quick:a=>{if(a==='quests'){go('home');setTimeout(()=>$('#qbox')?.scrollIntoView({behavior:'smooth'}),50)}else{if(a==='dungeon'){dview=S.zone;dsess={z:S.zone,t0:Date.now(),kills:0,gold:0,stone:0,shard:0,items:0}}go(a)}},
- settings, close:closeM, adminopen:()=>adminOpen(), cpnuse:()=>cpnUse(), cpnadm:()=>cpnAdm(), cpnmk:()=>cpnMk(), cpntog:a=>cpnTog(a), cpndel:a=>cpnDel(a), cpnrnd:()=>{const C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<10;i++)r+=C[Math.floor(Math.random()*C.length)];const i=$('#cpn_code');if(i)i.value=r}, cpncopy:a=>{try{navigator.clipboard.writeText(a);toast('복사했다 — '+a)}catch(e){toast(a)}}, admlogin:()=>adminLogin(), cslink:()=>csLink(), csout:()=>csOut(), csup:async()=>{await csUp(true);settings('save');toast(CS.err?'올리지 못했다 — '+CS.err:'클라우드에 올렸다.')}, cspull:()=>csSync(true), csload:async()=>{const c=window.__csd;if(!c)return;try{const s=await readCode(c.d);CS.last=c.d;csApply(s,'클라우드 기록으로 이어서 한다.')}catch(e){toast('클라우드 기록을 읽지 못했다.')}}, cskeep:async()=>{closeM();await csUp(true);toast('이 기기 기록을 클라우드에 올렸다.')}, admbeat:async()=>{if(!FBT)await fbStart();await fbBeat(true);adminOpen()}, patchall:()=>patchShow(true), claim, buy, sell, enh:enhance, inj:inject, inh:inherit, pok:()=>pendOk(true), pno:()=>pendOk(false), hv:heartV, abyss, rattack:a=>raidRun(a), scene:a=>{const [kk,v]=a.split('|'),m=kk.match(/^(r\d)(\d+)_(\d+)$/);if(!m)return;const id=m[1],i=+m[2],j=+m[3],sc=((S.gscene||{})[kk]||{})[v];if(!sc)return;const P=partyS(),mem=rlMembers(P,S.role);
+ settings, close:closeM, adminopen:()=>adminOpen(), cpnuse:()=>cpnUse(), cpnadm:()=>cpnAdm(), cpnmk:()=>cpnMk(), cpntog:a=>cpnTog(a), cpndel:a=>cpnDel(a), cpnrnd:()=>{const C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<10;i++)r+=C[Math.floor(Math.random()*C.length)];const i=$('#cpn_code');if(i)i.value=r}, cpncopy:a=>{try{navigator.clipboard.writeText(a);toast('복사했다 — '+a)}catch(e){toast(a)}}, admlogin:()=>adminLogin(), cslink:()=>csLink(), csout:()=>csOut(), csup:async()=>{await csUp(true);settings('save');toast(CS.err?'올리지 못했다 — '+CS.err:'클라우드에 올렸다.')}, cspull:()=>csSync(true), csload:async()=>{const c=window.__csd;if(!c)return;try{const s=await readCode(c.d);CS.last=c.d;csApply(s,'클라우드 기록으로 이어서 한다.')}catch(e){toast('클라우드 기록을 읽지 못했다.')}}, cskeep:async()=>{closeM();await csUp(true);toast('이 기기 기록을 클라우드에 올렸다.')}, admbeat:async()=>{if(!FBT)await fbStart();await fbBeat(true);adminOpen()}, patchall:()=>patchShow(true), claim, buy, sell, enh:enhance, inj:inject, inh:inherit, pok:()=>pendOk(true), pno:()=>pendOk(false), hv:heartV, uplv:upLv, abyss, rattack:a=>raidRun(a), scene:a=>{const [kk,v]=a.split('|'),m=kk.match(/^(r\d)(\d+)_(\d+)$/);if(!m)return;const id=m[1],i=+m[2],j=+m[3],sc=((S.gscene||{})[kk]||{})[v];if(!sc)return;const P=partyS(),mem=rlMembers(P,S.role);
   const draw=()=>{const e=$('#scbox');if(e)e.innerHTML=arenaSVG({id,i,j,v:+v,cfg:sc.cfg,pct:sc.pct,mem,hold:holdIdx(id,i,j,P),dur:3200})};
   modal(`<h2>「${RPAT[id][i][j].n}」 — 지켜본 장면</h2><p class="small">⚠ ${esc(vTell(id,i,j,+v))}</p><p class="small mut">그때 쓴 규칙 — ${cfgName(sc.cfg)}</p><div id="scbox" class="scbox"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-act="scenere">다시 재생</button><button class="btn pri" data-act="close">닫기</button></div>`);window.__scd=draw;draw()}, scenere:()=>{if(window.__scd)window.__scd()}, tacload:a=>{const [id,i]=a.split(':'),D=S.gdone&&S.gdone[id+i];if(!D)return;S.role=D.role;S.party=[...D.party];S.ptac[id+i]=JSON.parse(JSON.stringify(D.ptac));RODC={};save();render();toast('완성 공략을 불러왔다 — 역할 · 공략대 · 전술')}, rsweep:a=>{if(RL)return;RSWEEP=true;let res=null;try{res=raidRun(a,false,true)}finally{RSWEEP=false}if(res){runModal(res);render()}}, boss:bossFight, md:mdRun, pil:pilClaim, goal:()=>{closeM();goGoal()}, codex:()=>codexModal(), fbuy, gwc:gwClaim,
  ztier:a=>{const [i,t]=String(a).split(':').map(Number);if(!ZT[t]||!ztOpen(i,t)){toast('아직 열리지 않은 단계 — '+ztNeed(i,t));return}(S.zt||(S.zt={}))[i]=t;save();renderHeader();render();toast(`${ZONES[i].f} ${ZONES[i].n} — ${ZT[t].n} (권장 ${fmt(ZONES[i].rec)})`)},
@@ -3929,6 +3987,7 @@ body.nfon #chatfab,body.nfon .chatsec{display:none!important}
 .nfdet h3{font-size:16px!important;margin:2px 0 6px!important}
 .nfdet .btn{width:100%;min-height:46px;font-size:15px!important}
 .nfhint{margin:10px 0 0!important;text-align:center}
+.aw3r{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed #2a241b;opacity:.55}.aw3r.on{opacity:1}.aw3r>b{color:var(--amb)}
 .cmhs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0}
 .cmh{display:flex;gap:8px;align-items:center;background:#15120e;border:1px solid #3a3125;border-radius:10px;padding:8px;position:relative;padding-top:20px;min-width:0}
 .cmh>.small.mut{position:absolute;top:4px;left:8px;font-size:11px}.cmh b{word-break:keep-all}
